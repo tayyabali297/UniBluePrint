@@ -114,9 +114,12 @@ function BoardDetailInner({ navigation, route }) {
   const { colors } = useTheme()
   const styles = __gs_styles(colors)
   const { boardKey, openPostForm, openProblemId, registry = 'campus' } = route.params ?? {}
-  const board = registry === 'course' ? getCourseBoard(boardKey)
+  const foundBoard = registry === 'course' ? getCourseBoard(boardKey)
     : registry === 'marketplace' ? getMarketplaceBoard(boardKey)
     : getBoard(boardKey)
+  // A coming soon board has no table, so it can never open here (an old link or
+  // a notification must not reach it). It shows the not found state instead.
+  const board = foundBoard && !foundBoard.coming ? foundBoard : null
   const backLabel = registry === 'course' ? 'Course Connect' : registry === 'marketplace' ? 'Marketplace' : 'Campus Connect'
   // Matches backLabel above — the same board this screen is "back" to when
   // there IS history, used as the safe fallback when there isn't (e.g. a
@@ -241,6 +244,23 @@ function BoardDetailInner({ navigation, route }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openProblemId, board?.key, rows])
+
+  // Filters. Declared before the not found return below so the hook order never changes.
+  const filteredRows = useMemo(() => {
+    return rows.filter(item => !blockedIds.has(item.user_id ?? item.created_by)).filter(item => {
+      return (board?.filters || []).every(filter => {
+        const fv = filterValues[filter.key]
+        if (!fv) return true
+        // A filter can bring its own predicate (e.g. Buy & Sell's price-range
+        // buckets, which compare a numeric column against a labelled range
+        // rather than an equality match) — checked before the generic paths.
+        if (filter.matches) return filter.matches(item, fv)
+        if (filter.type === 'search') return String(item[filter.key] ?? '').toLowerCase().includes(String(fv).toLowerCase())
+        if (filter.key === 'is_ticketed') return fv === 'Ticketed' ? !!item.is_ticketed : !item.is_ticketed
+        return item[filter.key] === fv
+      })
+    })
+  }, [rows, filterValues, board?.filters, blockedIds])
 
   if (!board) {
     return (
@@ -446,23 +466,6 @@ function BoardDetailInner({ navigation, route }) {
     if (Platform.OS === 'web') window.open(item.file_url, '_blank')
     else Linking.openURL(item.file_url)
   }
-
-  // ── Filters ──────────────────────────────────────────────────────────────
-  const filteredRows = useMemo(() => {
-    return rows.filter(item => !blockedIds.has(item.user_id ?? item.created_by)).filter(item => {
-      return (board.filters || []).every(filter => {
-        const fv = filterValues[filter.key]
-        if (!fv) return true
-        // A filter can bring its own predicate (e.g. Buy & Sell's price-range
-        // buckets, which compare a numeric column against a labelled range
-        // rather than an equality match) — checked before the generic paths.
-        if (filter.matches) return filter.matches(item, fv)
-        if (filter.type === 'search') return String(item[filter.key] ?? '').toLowerCase().includes(String(fv).toLowerCase())
-        if (filter.key === 'is_ticketed') return fv === 'Ticketed' ? !!item.is_ticketed : !item.is_ticketed
-        return item[filter.key] === fv
-      })
-    })
-  }, [rows, filterValues, board.filters, blockedIds])
 
   const posterLine = item => {
     const anon = item.anonymous

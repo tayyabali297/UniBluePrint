@@ -14,6 +14,7 @@ import { useComingSoonEnabled } from '../constants/comingSoon'
 import { useWallet } from '../lib/walletStore'
 import { usePartnerUpdates } from '../hooks/usePartnerUpdates'
 import { getCardConfig } from '../data/partnerCards'
+import { UBP_CARD_PARTNER, ubpCardVisible } from '../data/ubpCard'
 import { pillarTint } from '../constants/pillarTints'
 import {
   FEATURED_DEALS, HERO, GRID, DealTile, ProductPlaceholder, getCollectionStyles,
@@ -276,6 +277,7 @@ export default function LifestyleScreen({ navigation, route }) {
           wallet={wallet}
           hiddenId={open?.id}
           onOpen={openCard}
+          ubp={filter === 'all' && !q && ubpCardVisible() ? { partner: UBP_CARD_PARTNER, cfg: getCfg(UBP_CARD_PARTNER), onPress: () => navigation.navigate('Pricing') } : null}
         />
 
         <View style={styles.content}>

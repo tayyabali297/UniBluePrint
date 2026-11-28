@@ -24,6 +24,7 @@ import { pillarTint } from '../constants/pillarTints'
 import { useBrandFollow } from '../hooks/useBrandFollow'
 import SharePrompt from '../components/feed/SharePrompt'
 import Button from '../components/ui/Button'
+import ReportLink from '../components/safety/ReportLink'
 import ProUpgradeGate from '../components/ui/ProUpgradeGate'
 import { coachBookingUrl } from '../constants/site'
 import { NATIVE_NEUTRAL_BILLING, isRealWorldCoach } from '../constants/platformPolicy'
@@ -687,6 +688,7 @@ export default function CoachProfileScreen({ route, navigation }) {
             </ProfileSection>
           )}
         </BrandProfile>
+        <ReportLink target={{ contentType: 'coach_profile', contentId: coachSlug(baseCoach?.id ?? 0), noun: 'coach profile' }} />
       </ScrollView>
 
       <EnquiryModal
@@ -726,7 +728,6 @@ function __gs_styles(colors) {
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   body: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 23 },
   quote: { borderWidth: 1, borderRadius: radius.card, padding: 16 },
-  quoteText: { fontFamily: fonts.serifItalic, fontSize: 17, lineHeight: 25 },
   crossLink: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderRadius: radius.card, paddingHorizontal: 14, paddingVertical: 10 },
   // Explicit flex:1 (not just contentContainerStyle) so the ScrollView
   // reliably fills the space below the fixed navy header on native — without

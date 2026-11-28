@@ -46,7 +46,7 @@ function Section({ title, children }) {
 
 function RetentionTable() {
   const rows = [
-    ['Account data',             'Name, email, profile information',                   'Duration of account, plus 2 years after closure'],
+    ['Account data',             'Name, email, profile information',                   'Duration of account. Deleted when you delete your account'],
     ['Usage data',               'Page views, feature interactions, session logs',     '26 months'],
     ['Calendar, Live and notes', 'Calendar events, Live moments, award votes, time capsule notes, Split the bill entries', 'Duration of account, and removed when you delete it. Live moments are visible for 24 hours, then private to you'],
     ['Payment records',          'Transaction amounts, dates, Stripe references',      '7 years (Irish tax and accounting law)'],
@@ -323,10 +323,12 @@ export default function PrivacyPage() {
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Service request data:</strong> CV content, essays, cover letters, application materials, and coaching notes you submit for Foundation Blueprint or Elevation Blueprint services.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Community data:</strong> posts, replies, and messages you create in Campus Connect or Course Connect, and listings, boards, questions and answers you post.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Safety data:</strong> reports you make about content or people, reports made about you, and the members you block. We use these to keep the community safe and to act on reports.</li>
-                <li style={LI}><strong style={{ color: '#1E3A5F' }}>Payment data:</strong> processed by Stripe on our behalf. We do not store your card number, CVV, or full payment details, only a Stripe customer reference.</li>
+                <li style={LI}><strong style={{ color: '#1E3A5F' }}>Payment data:</strong> processed by Stripe on our behalf. We do not store your card number, CVV, or full payment details, only a Stripe customer reference. Payments are made on the website only. The iOS and Android apps do not take payments.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Usage data:</strong> pages visited, features used, session duration, and in-app interactions such as which partner offers and cards you open.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Budget goals:</strong> if you use the Budgeting tool, the goals and amounts you choose to save to your account.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Photos and clips:</strong> pictures and short videos you choose from your photo library for your profile, posts or listings. We only access the ones you pick.</li>
+                <li style={LI}><strong style={{ color: '#1E3A5F' }}>Follows:</strong> the people you follow, and, when that option is switched on, the partners and coaches you follow. Others cannot see who follows a partner or coach. They only see a total.</li>
+                <li style={LI}><strong style={{ color: '#1E3A5F' }}>Saved on your phone only (mobile app):</strong> your favourite discount cards, the deals you mark as used, the hidden extras you have found, your member codes (worked out on your phone from your account, never sent to us) and any Foundation answers you save before ordering. These stay on your phone and are not sent to our servers. Deleting the app removes them.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Date of birth:</strong> collected at sign up to confirm you are 18 or over.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Location (mobile app, optional):</strong> only when you tap Find Near Me, and only while the app is open. It is read on your phone to sort partners by distance and is not sent to our servers or stored.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Calendar:</strong> events you type into the UniBlueprint Calendar, the names of your calendars, and events you bring in from a calendar link are saved to your account and are private to you. If you choose to bring in your phone calendar, the app reads the calendars you pick, only after you say yes, and only to show them to you. It never writes to your phone calendar. Events read from your phone stay on your phone and are not sent to us.</li>
@@ -390,7 +392,7 @@ export default function PrivacyPage() {
             <Section title="7. Data Retention">
               <p style={P}>We keep your personal data only for as long as necessary for the purposes set out in this policy or as required by law. The table below sets out our standard retention periods by data category.</p>
               <RetentionTable />
-              <p style={{ ...P, marginTop: '16px' }}>When a retention period expires, we securely delete or anonymise the data. If you delete your Account, your profile and service data will be purged within 30 days, except where retention is required by law (for example, 7-year financial record retention).</p>
+              <p style={{ ...P, marginTop: '16px' }}>When a retention period expires, we securely delete or anonymise the data. If you delete your Account, your profile, service data and the files you uploaded (pictures, clips and Live photos) are deleted straight away, and are removed from our backups within 30 days, except where retention is required by law (for example, 7-year financial record retention).</p>
             </Section>
 
             <Section title="8. Your Rights Under GDPR">

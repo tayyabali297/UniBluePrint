@@ -19,7 +19,7 @@
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { supabase } from '../lib/supabase'
+import { supabase, uniqueChannel } from '../lib/supabase'
 import { assertTextClean } from '../lib/moderation'
 
 export function useChat({
@@ -140,8 +140,7 @@ export function useChat({
   useEffect(() => {
     if (!roomId) return
 
-    const channel = supabase
-      .channel(`chat_room_${roomId}`)
+    const channel = uniqueChannel(`chat_room_${roomId}`)
       .on(
         'postgres_changes',
         {

@@ -12,8 +12,13 @@ import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold'
 // Partner-brand fonts — not UniBlueprint's own type, loaded globally so any
 // partner-branded screen (CourseCompass today, Priority later) can use them
 // without each screen managing its own font loading.
-import { CrimsonPro_600SemiBold, CrimsonPro_700Bold } from '@expo-google-fonts/crimson-pro'
-import { Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold } from '@expo-google-fonts/outfit'
+// These two packages are flat (no per-weight folders), so each face is imported
+// from its own file. The package root would bundle every weight (about 1.7MB).
+import CrimsonPro_600SemiBold from '@expo-google-fonts/crimson-pro/CrimsonPro_600SemiBold.ttf'
+import CrimsonPro_700Bold from '@expo-google-fonts/crimson-pro/CrimsonPro_700Bold.ttf'
+import Outfit_400Regular from '@expo-google-fonts/outfit/Outfit_400Regular.ttf'
+import Outfit_500Medium from '@expo-google-fonts/outfit/Outfit_500Medium.ttf'
+import Outfit_600SemiBold from '@expo-google-fonts/outfit/Outfit_600SemiBold.ttf'
 import { useFonts } from 'expo-font'
 import { NavigationContainer } from '@react-navigation/native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
@@ -37,6 +42,10 @@ const CardGallery = (__DEV__ && Platform.OS === 'web') ? require('./src/dev/Card
 function isGalleryPath() {
   try { return typeof window !== 'undefined' && window.location.pathname.startsWith('/__cards') } catch { return false }
 }
+
+// DEV ONLY (web dev server): lets browser tests drive navigation from the console,
+// for example window.__nav.navigate('Home', { screen: 'Notifications' }).
+if (__DEV__ && Platform.OS === 'web' && typeof window !== 'undefined') window.__nav = navigationRef
 
 // Alert.alert does nothing on the web build. This gives it a browser fallback.
 installWebAlert()

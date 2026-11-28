@@ -62,9 +62,7 @@ export default function ProUpgradeGate({
           variant="primary"
           style={styles.cta}
         />
-      ) : (
-        <Text style={styles.iosNote}>Manage your plan on uniblueprint.ie</Text>
-      )}
+      ) : null}
     </View>
   )
 }

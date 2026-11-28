@@ -3,7 +3,7 @@ import { Heart, Ticket } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { pillarTint } from '../../constants/pillarTints'
-import { useWallet, SECRETS, SECRET_COUNT } from '../../lib/walletStore'
+import { useWallet, SECRETS, SECRET_COUNT, SECRET_KEYS } from '../../lib/walletStore'
 
 // Two private rows on the member's Profile, only ever shown to them:
 //   Deals used     how many times they tapped "I used this deal" in the wallet
@@ -28,7 +28,7 @@ export default function WalletStats() {
         <View style={{ flex: 1 }}>
           <Text style={[s.label, { color: colors.textPrimary }]}>Secrets found {secretsFound} of {SECRET_COUNT}</Text>
           <View style={s.badges}>
-            {Array.from({ length: SECRET_COUNT }, (_, i) => i + 1).map(n => (
+            {SECRET_KEYS.map(n => (
               <View
                 key={n}
                 accessibilityLabel={secrets[n] ? `Found: ${SECRETS[n]}` : 'Not found yet'}

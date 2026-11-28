@@ -306,43 +306,6 @@ function groupPopularCourses(rows) {
   return Object.values(counts).sort((a, b) => b.count - a.count).slice(0, 8)
 }
 
-// Small tile grid for the popular-courses cards below — same measured-width,
-// flex-wrap tile pattern Campus Connect's board grid uses (see
-// CampusConnectScreen.jsx's BoardTileGrid), adapted to 2 columns since these
-// tiles carry a full course name rather than a single emoji + short label.
-const POPULAR_TILE_COLUMNS = 2
-const POPULAR_TILE_GAP = 10
-
-function PopularCourseGrid({ items, onPress }) {
-  const { colors } = useTheme()
-  const styles = __gs_styles(colors)
-  const [containerWidth, setContainerWidth] = useState(0)
-  const tileWidth = containerWidth > 0
-    ? (containerWidth - POPULAR_TILE_GAP * (POPULAR_TILE_COLUMNS - 1)) / POPULAR_TILE_COLUMNS
-    : 0
-
-  return (
-    <View style={styles.popularGrid} onLayout={e => setContainerWidth(e.nativeEvent.layout.width)}>
-      {containerWidth > 0 && items.map(item => (
-        <TouchableOpacity
-          key={item.label}
-          style={[styles.popularTile, { width: tileWidth }]}
-          activeOpacity={0.82}
-          onPress={() => onPress(item.label)}
-          accessibilityRole="button"
-          accessibilityLabel={`Open ${item.label} Course Board`}
-        >
-          <View style={styles.popularTileTop}>
-            <TrendingUp size={13} color={colors.goldDeep} strokeWidth={2.2} />
-            <Text style={styles.popularTileCount}>{item.count} post{item.count !== 1 ? 's' : ''}</Text>
-          </View>
-          <Text style={styles.popularTileLabel} numberOfLines={2}>{item.label}</Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  )
-}
-
 // ─── Course Discussions ───────────────────────────────────────────────────────
 
 const DISCUSSIONS = [

@@ -205,8 +205,8 @@ export default function AboutScreen({ navigation }) {
 
         {/* Launch CTA */}
         <View style={[styles.launchCta, { backgroundColor: colors.chromeBg }]}>
-          <Text style={[styles.launchTitle, { color: colors.chromeFg }]}>Launching 26 December 2026.</Text>
-          <Text style={styles.launchSub}>Across Ireland, on the App Store and Google Play.</Text>
+          <Text style={[styles.launchTitle, { color: colors.chromeFg }]}>Built in Ireland, for everyone on the same course.</Text>
+          <Text style={styles.launchSub}>Across Ireland.</Text>
         </View>
 
         <Text style={[styles.legalText, { color: colors.textTertiary }]}>{LEGAL_ENTITY_LINE}</Text>

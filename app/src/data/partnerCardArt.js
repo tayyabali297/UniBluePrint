@@ -4,6 +4,7 @@
 // To add one for a new partner: put <id>.jpg (about 816 by 514) in assets/cardart and add a line here.
 // A partner without an entry here still gets a plain brand colour card.
 export const CARD_ART = {
+  ubp:                require('../../assets/cardart/ubp.jpg'),
   camila:             require('../../assets/cardart/camila.jpg'),
   claras:             require('../../assets/cardart/claras.jpg'),
   coded69studios:     require('../../assets/cardart/coded69studios.jpg'),

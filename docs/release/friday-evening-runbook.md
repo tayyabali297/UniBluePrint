@@ -39,9 +39,7 @@ Realistic plan: Friday pay and start the build. Saturday and Sunday test on Test
 
 ## Part 0. Before you pay (do this on Wednesday or Thursday)
 
-1. Fix the package file. In `app/package.json`, in the `overrides` block, change
-   `"@xmldom/xmldom": "0.9.12"` to `"@xmldom/xmldom": "0.8.15"`.
-   Why: with the old value the iPhone build fails at its first step with an error that mentions `DOMParser.parseFromString` and `mimeType`. This was tested. Ask whoever is editing that file to include the change.
+1. The package file fix is already done. `app/package.json` has `"@xmldom/xmldom": "0.8.15"` in `overrides` (checked 28 November). Check it still says 0.8.15. With 0.9.12 the iPhone build fails at its first step with an error that mentions `DOMParser.parseFromString` and `mimeType`.
 2. Open a terminal in the project, then:
    ```
    cd app

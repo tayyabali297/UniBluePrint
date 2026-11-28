@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Animated, Platform } from 'react-native'
+import { SENSOR_SECRETS_ON } from '../../../lib/walletStore'
 
 // Tilt and shake for the open card, from the phone's accelerometer (expo-sensors,
 // part of Expo Go). Does nothing on web, and nothing when reduced motion is on.
@@ -8,7 +9,7 @@ import { Animated, Platform } from 'react-native'
 //   onShake   fires on a firm shake (at most every 1.5 seconds)
 // Tilt and shake are switched off until they have been tested on a real phone.
 // Set this to true to bring them back.
-const SENSORS_ON = false
+const SENSORS_ON = SENSOR_SECRETS_ON
 
 export function useCardMotion({ enabled, onTiltFar, onShake }) {
   const tilt = useRef(new Animated.Value(0)).current

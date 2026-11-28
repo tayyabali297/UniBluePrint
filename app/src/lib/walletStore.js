@@ -11,7 +11,11 @@ import { useAuth } from '../context/AuthContext'
 // One AsyncStorage key per account. Signed out falls back to a "guest" key.
 // Every read and write is wrapped, so a storage problem never breaks a screen.
 
-export const SECRET_COUNT = 6
+// Tilt and shake are switched off until tested on a real phone, so the two secrets that need
+// them (2 and 4) are left out of the count. Set this to true to bring them back.
+export const SENSOR_SECRETS_ON = false
+export const SECRET_KEYS = SENSOR_SECRETS_ON ? [1, 2, 3, 4, 5, 6] : [1, 3, 5, 6]
+export const SECRET_COUNT = SECRET_KEYS.length
 export const SECRETS = {
   1: 'Scratch or hold to reveal',
   2: 'Hidden slogan',
@@ -108,7 +112,7 @@ export function useWallet() {
   const markHint = useCallback(k => update(s => (s.hints[k] ? s : { ...s, hints: { ...s.hints, [k]: true } })), [update])
 
   const dealsUsed = Object.values(state.uses).reduce((a, b) => a + (Number(b) || 0), 0)
-  const secretsFound = Object.keys(state.secrets).filter(k => state.secrets[k]).length
+  const secretsFound = SECRET_KEYS.filter(k => state.secrets[k]).length
 
   return {
     ready,
