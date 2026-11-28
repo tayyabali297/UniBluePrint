@@ -221,6 +221,12 @@ function HomeStack() {
       <Stack.Screen name="LifestylePartners" component={LifestylePartnersScreen} />
       <Stack.Screen name="LifestyleFeaturedDeals" component={LifestyleFeaturedDealsScreen} />
       <Stack.Screen name="PartnerProfile" component={PartnerProfileScreen} />
+      {/* The UBP card in the Lifestyle wallet opens Pricing, Course Compass links to For parents,
+          and Home suggestions open a member profile. Each lives in another tab's stack, and an
+          unmounted tab cannot receive the action, so they are registered here too. */}
+      <Stack.Screen name="Pricing" component={PricingScreen} />
+      <Stack.Screen name="ParentInfo" component={ParentInfoScreen} />
+      <Stack.Screen name="StudentProfile" component={StudentProfileScreen} />
       <Stack.Screen name="LifestyleWellbeing" component={LifestyleWellbeingScreen} />
       <Stack.Screen name="LifestyleBudgetingPreview" component={LifestyleBudgetingPreviewScreen} />
       <Stack.Screen name="Budgeting"     component={BudgetingScreen}    />
@@ -302,6 +308,7 @@ function AdBoardStack() {
       <Stack.Screen name="Marketplace"  component={MarketplaceScreen} />
       <Stack.Screen name="BoardDetail"  component={BoardDetailScreen} />
       <Stack.Screen name="Article"      component={ArticleScreen} />
+      <Stack.Screen name="RoomyPartner" component={RoomyPartnerScreen} />
       <Stack.Screen name="ChatRoom"     component={ChatRoomScreen} />
     </Stack.Navigator>
   )
