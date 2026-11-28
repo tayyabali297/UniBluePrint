@@ -9,7 +9,7 @@ import {
   View, Text, TouchableOpacity, TextInput,
   Modal, KeyboardAvoidingView, Platform, ScrollView, Alert, StyleSheet,
 } from 'react-native'
-import { X, Globe, Building2, ShoppingBag } from 'lucide-react-native'
+import { X, Globe, ShoppingBag } from 'lucide-react-native'
 import ImageUploader from '../ui/ImageUploader'
 import BoardListingCheckoutModal from '../boards/BoardListingCheckoutModal'
 import { supabase } from '../../lib/supabase'
@@ -23,8 +23,7 @@ import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 
 function __gs_BOARDS(colors) {
   return [
-  { key: 'cross-ireland', label: 'Cross-Ireland',  Icon: Globe,       color: colors.navy },
-  { key: 'campus',        label: 'Campus Connect',  Icon: Building2,   color: '#C96A42'   },
+  { key: 'cross-ireland', label: 'Across Ireland', Icon: Globe,       color: colors.navy },
   { key: 'course',        label: 'Course Connect',  Icon: Globe,       color: '#4FA3AC'   },
   { key: 'marketplace',   label: 'Marketplace',     Icon: ShoppingBag, color: '#6D28D9'   },
   ]
