@@ -38,6 +38,14 @@ if (IS_PRODUCTION_BUILD) {
   }
 }
 
+// Push on Android needs google-services.json. The build still works without it
+// (the app just cannot get a push token and carries on), so this is a warning,
+// not a stop.
+if (IS_PRODUCTION_BUILD && BUILD_PLATFORM === 'android' && !String(process.env.GOOGLE_SERVICES_JSON || '').trim()) {
+  // eslint-disable-next-line no-console
+  console.warn('[UBP] GOOGLE_SERVICES_JSON is not set. This Android build will not receive push notifications.')
+}
+
 const googleMapsKey = String(process.env.GOOGLE_MAPS_ANDROID_API_KEY || '').trim()
 
 const PHOTO_LIBRARY_TEXT =
@@ -177,6 +185,7 @@ module.exports = {
   },
   web: {
     bundler: 'metro',
+    favicon: './assets/favicon.png',
   },
   extra: {
     eas: {
@@ -198,6 +207,9 @@ module.exports = {
     [
       'expo-notifications',
       {
+        // Android status bar icon: white mark on a clear background. Without it
+        // Android shows the app icon as a grey square.
+        icon: './assets/notification-icon.png',
         color: '#1E3A5F',
         // aps-environment: "production" for store builds, "development" otherwise.
         mode: IS_PRODUCTION_BUILD ? 'production' : 'development',
