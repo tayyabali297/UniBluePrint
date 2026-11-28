@@ -306,7 +306,7 @@ export default function HomeScreen({ navigation }) {
     try {
       const text = post.body || 'Check this out on UniBlueprint'
       await Share.share({ message: `${text}\n\nShared from UniBlueprint` })
-    } catch { /* cancelled or unavailable — nothing to recover from */ }
+    } catch { /* cancelled or unavailable, nothing to recover from */ }
   }
 
   async function handleToggleSave(postId) {
@@ -466,7 +466,7 @@ export default function HomeScreen({ navigation }) {
   const calendarSummary = useCalendarSummary(user?.id)
   const calendarValue = calendarSummary.todayCount > 0
     ? `${calendarSummary.todayCount} today`
-    : calendarSummary.weekCount > 0 ? `${calendarSummary.weekCount} this week` : '–'
+    : calendarSummary.weekCount > 0 ? `${calendarSummary.weekCount} this week` : 'None yet'
   const personalStats = [
     goalSummary ? {
       key: 'goals', label: 'Goals', Icon: Target,
@@ -477,9 +477,9 @@ export default function HomeScreen({ navigation }) {
     } : null,
     {
       key: 'calendar', label: 'Calendar', Icon: CalendarDays, value: calendarValue,
-      caption: calendarReady && calendarValue === '–' ? 'Add your timetable' : undefined,
+      caption: calendarReady && calendarValue === 'None yet' ? 'Add your timetable' : undefined,
       onPress: calendarReady ? () => openInHomeStack(navigation, 'Calendar') : undefined,
-      accessibilityLabel: calendarValue === '–'
+      accessibilityLabel: calendarValue === 'None yet'
         ? (calendarReady ? 'No events yet. Add your timetable' : 'No events yet')
         : `${calendarValue}. Open Calendar`,
     },

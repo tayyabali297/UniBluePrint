@@ -187,15 +187,15 @@ export default function OperationsPortalScreen({ navigation }) {
               <View style={styles.queueRow}>
                 <StatTile
                   icon={Inbox} iconBg="#EFF6FF" iconColor={colors.textPrimary}
-                  value={queue?.queued != null ? formatNumber(queue.queued) : '—'} label="Queued" border
+                  value={queue?.queued != null ? formatNumber(queue.queued) : 'n/a'} label="Queued" border
                 />
                 <StatTile
                   icon={Clock} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-                  value={queue?.in_progress != null ? formatNumber(queue.in_progress) : '—'} label="In Progress" border
+                  value={queue?.in_progress != null ? formatNumber(queue.in_progress) : 'n/a'} label="In Progress" border
                 />
                 <StatTile
                   icon={CheckCircle2} iconBg="#F0FDF4" iconColor={colors.success}
-                  value={queue?.completed_today != null ? formatNumber(queue.completed_today) : '—'} label="Completed Today"
+                  value={queue?.completed_today != null ? formatNumber(queue.completed_today) : 'n/a'} label="Completed Today"
                 />
               </View>
               <View style={styles.urgencyRow}>
@@ -212,11 +212,11 @@ export default function OperationsPortalScreen({ navigation }) {
 
         <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
           <Receipt size={14} color={colors.textPrimary} />
-          <Text style={styles.sectionEyebrow}>FOUNDATION PAYMENTS — OPEN A TICKET</Text>
+          <Text style={styles.sectionEyebrow}>FOUNDATION PAYMENTS: OPEN A TICKET</Text>
         </View>
         <Card style={styles.lookupCard}>
           <Text style={styles.lookupHint}>
-            Paste a submission id to open its ticket — issue a refund from there (Refund action, under PAYMENT).
+            Paste a submission id to open its ticket, issue a refund from there (Refund action, under PAYMENT).
           </Text>
           <View style={styles.lookupRow}>
             <TextInput
@@ -254,7 +254,7 @@ export default function OperationsPortalScreen({ navigation }) {
           ) : gdprError ? (
             <View style={styles.gdprStateRow}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.gdprErrorText}>Couldn't load GDPR requests. This may be hiding a real backlog — please retry.</Text>
+                <Text style={styles.gdprErrorText}>Couldn't load GDPR requests. This may be hiding a real backlog, please retry.</Text>
               </View>
               <TouchableOpacity style={styles.retryBtn} activeOpacity={0.8} onPress={loadGdpr}>
                 <RotateCcw size={13} color={colors.textPrimary} strokeWidth={2} />
@@ -273,7 +273,7 @@ export default function OperationsPortalScreen({ navigation }) {
                     {r.name || r.email || 'Registered app user'} · Requested {new Date(r.requested_at).toLocaleDateString()}
                   </Text>
                   <Text style={[styles.dueText, overdue && styles.dueTextOverdue]}>
-                    {overdue ? 'Overdue — was due' : 'Due'} {new Date(r.due_at).toLocaleDateString()}
+                    {overdue ? 'Overdue: was due' : 'Due'} {new Date(r.due_at).toLocaleDateString()}
                   </Text>
                 </View>
                 <TouchableOpacity style={styles.markDoneBtn} activeOpacity={0.8} onPress={() => openMarkDone(r)}>

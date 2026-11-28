@@ -4,7 +4,7 @@ import {
   ScrollView, Dimensions,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { FileText, Target, Users, Heart, Calculator } from 'lucide-react-native'
+import { FileText, TrendingUp, Building2, Heart, Calculator } from 'lucide-react-native'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useLightBackgroundStatusBar } from '../../hooks/useStatusBarStyle'
@@ -21,10 +21,10 @@ const ALL_SLIDES = [
     color: '#1E3A5F',
     eyebrow: 'FOUNDATION BLUEPRINT',
     title: 'Your career\ndocuments, done right.',
-    sub: 'Professional CVs, cover letters, personal statements and LinkedIn profiles. Crafted by verified writers, built for young people across Ireland.',
+    sub: 'Professional CVs, cover letters, personal statements and LinkedIn profiles. Written with you and checked by a real person, built for young people across Ireland.',
   },
   {
-    icon: Target,
+    icon: TrendingUp,
     color: '#5B4B8A',
     eyebrow: 'ELEVATION BLUEPRINT',
     title: 'Coaches who\nget you.',
@@ -34,11 +34,11 @@ const ALL_SLIDES = [
       : 'Book coaches in fitness, career, branding, nutrition, creative skills and more. Starting from €25.',
   },
   {
-    icon: Users,
+    icon: Building2,
     color: '#C96A42',
-    eyebrow: 'CAMPUS AND COURSE CONNECT',
-    title: 'Your campus.\nYour community.',
-    sub: 'Connect with classmates, share notes, find project teammates, post on campus boards, and split carpools.',
+    eyebrow: 'COURSE CONNECT AND CAMPUS CONNECT',
+    title: 'Your people.\nYour community.',
+    sub: 'Meet people across Ireland on Course Connect, and people in the same situation as you on Campus Connect. Share notes, find teammates and split carpools.',
   },
   {
     icon: Heart,
@@ -52,7 +52,7 @@ const ALL_SLIDES = [
     color: '#B4923A',
     eyebrow: 'BUDGETING TOOL',
     title: 'Know where\nyour money goes.',
-    sub: 'Track your spending, set savings goals, and see every grant, wage support or scheme you could be owed. Built around what life actually costs, student, apprentice, or working.',
+    sub: 'Track your spending, set savings goals, and see every grant, wage support or scheme you could be owed. Built around what life actually costs, whether you are a student, an apprentice or working.',
   },
 ]
 

@@ -118,7 +118,7 @@ const URGENCY_COLOR = { green: '#16A34A', amber: '#F59E0B', red: '#DC2626' }
 // is euro-only today (foundation_payments.currency defaults to 'eur' and
 // nothing sets another value), same assumption that file already makes.
 function formatCents(cents) {
-  if (cents == null) return '—'
+  if (cents == null) return 'n/a'
   return `€${(cents / 100).toFixed(2)}`
 }
 
@@ -315,7 +315,7 @@ export default function TicketDetailScreen({ navigation, route }) {
       const copy = {
         approved: 'Delivered to the student.',
         flagged: 'Flagged to Operations.',
-        incomplete: 'Marked incomplete — the student has been notified.',
+        incomplete: 'Marked incomplete, the student has been notified.',
       }[decision]
       Alert.alert('Done', copy, [{ text: 'OK', onPress: safeGoBack }])
     } catch (e) {
@@ -477,7 +477,7 @@ export default function TicketDetailScreen({ navigation, route }) {
         {/* Operations/Founder only — see this screen's own header comment */}
         {canRefund && submission.paid && (
           <>
-            <Text style={styles.sectionLabel}>OPERATIONS — PAYMENT</Text>
+            <Text style={styles.sectionLabel}>OPERATIONS: PAYMENT</Text>
             <Card style={styles.sectionCard}>
               <View style={styles.metaGrid}>
                 <View style={styles.metaRow}>
@@ -510,7 +510,7 @@ export default function TicketDetailScreen({ navigation, route }) {
             <View style={styles.inlineNotice}>
               <AlertCircle size={16} color={colors.destructive} />
               <Text style={[styles.inlineNoticeText, { color: colors.destructive }]}>
-                Couldn't load the student's submitted answers — the linked document record may be missing or inaccessible. Flag this to Operations rather than delivering blind.
+                Couldn't load the student's submitted answers, the linked document record may be missing or inaccessible. Flag this to Operations rather than delivering blind.
               </Text>
             </View>
           )}
@@ -540,12 +540,12 @@ export default function TicketDetailScreen({ navigation, route }) {
         </Card>
 
         {/* AI-generated draft */}
-        <Text style={styles.sectionLabel}>AI-GENERATED DRAFT — FOR YOUR REVIEW</Text>
+        <Text style={styles.sectionLabel}>AI-GENERATED DRAFT: FOR YOUR REVIEW</Text>
         <Card style={styles.sectionCard}>
           <View style={styles.inlineNotice}>
             <Sparkles size={15} color={colors.goldDeep} />
             <Text style={styles.inlineNoticeText}>
-              Written by the generator from the submission above, not by you — your job is to check it against that submission, not to write it yourself.
+              Written by the generator from the submission above, not by you, your job is to check it against that submission, not to write it yourself.
             </Text>
           </View>
           {docStatus === 'ok' && <ContentBlock text={generatedText} emptyLabel="Nothing generated yet for this submission." />}
@@ -558,7 +558,7 @@ export default function TicketDetailScreen({ navigation, route }) {
             <Card style={styles.sectionCard}>
               <View style={styles.inlineNotice}>
                 <FileText size={15} color={colors.textPrimary} />
-                <Text style={styles.inlineNoticeText}>Handler-only — never shown to the student. Use this to run the advisory session.</Text>
+                <Text style={styles.inlineNoticeText}>Handler-only: never shown to the student. Use this to run the advisory session.</Text>
               </View>
               <ContentBlock text={handlerGuideText} emptyLabel="No session guide on record." />
             </Card>
@@ -591,7 +591,7 @@ export default function TicketDetailScreen({ navigation, route }) {
                 </View>
               ))}
 
-              <FieldLabel hint="At least two sentences — this is recorded against the ticket and, for a flag or incomplete, sent to the student or Operations.">
+              <FieldLabel hint="At least two sentences, this is recorded against the ticket and, for a flag or incomplete, sent to the student or Operations.">
                 Handler note
               </FieldLabel>
               <FormTextArea
@@ -661,7 +661,7 @@ export default function TicketDetailScreen({ navigation, route }) {
             </View>
             <Text style={styles.modalSub}>
               This refunds {formatCents(submission.amount_cents)} to the student via Stripe. This is real money leaving the
-              account and cannot be undone — explain why before continuing.
+              account and cannot be undone, explain why before continuing.
             </Text>
             <TextInput
               style={styles.modalInput}

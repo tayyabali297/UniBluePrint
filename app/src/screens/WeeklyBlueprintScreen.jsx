@@ -405,7 +405,7 @@ function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
           ) : (
             <>
               <Text style={styles.storyQuote}>"{s.featuredTeaser}"</Text>
-              <Text style={styles.storyByline}>— {s.featuredName}</Text>
+              <Text style={styles.storyByline}>{s.featuredName}</Text>
               <View style={{ flex: 1 }} />
               <Text style={styles.needHelpLabel}>Want to read the rest?</Text>
               <TouchableOpacity
@@ -569,7 +569,7 @@ function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
           ) : (
             <>
               <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}><Text style={styles.bodyText}>{mm.tip}</Text></ScrollView>
-              <Text style={styles.coachExpertise}>— {mm.coachName || 'UniBlueprint Investment Coach'}</Text>
+              <Text style={styles.coachExpertise}>{mm.coachName || 'UniBlueprint Investment Coach'}</Text>
             </>
           )}
           <View style={{ flex: 1 }} />
@@ -597,7 +597,7 @@ function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
                 <View key={i} style={styles.quoteCard}>
                   <Text style={styles.quoteRole}>{(role || '').toUpperCase()}</Text>
                   <Text style={styles.quoteText}>{quote}</Text>
-                  <Text style={styles.quoteName}>— {name}</Text>
+                  <Text style={styles.quoteName}>{name}</Text>
                 </View>
               )
             })}
@@ -652,7 +652,7 @@ function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
           <Text style={styles.pageHeading}>The Ad Board</Text>
           <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 14 }}>
             {[...curatedAds, ...liveBoardAds].length === 0 ? (
-              <EmptyNote>No ads live right now — be the first to post one.</EmptyNote>
+              <EmptyNote>No ads live right now. Be the first to post one.</EmptyNote>
             ) : [...curatedAds, ...liveBoardAds].map(ad => {
               const cat = ad.category ? CATEGORY[ad.category] : null
               return (

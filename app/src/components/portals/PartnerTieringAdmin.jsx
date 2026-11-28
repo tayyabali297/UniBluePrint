@@ -109,7 +109,7 @@ export default function PartnerTieringAdmin() {
       </View>
       <Text style={styles.sectionCaption}>
         Access/Plus/Signature tier, Option A/B payment choice, and the Founding Partner Badge for
-        every marketplace partner and Elevation coach. Tier is always your own judgment call — nothing
+        every marketplace partner and Elevation coach. Tier is always your own judgment call, nothing
         here is computed from a formula.
       </Text>
 
@@ -272,7 +272,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
       return
     }
     if (!rateRationale.trim()) {
-      setRateError('A rationale is required — this is the documentation discipline the framework depends on.')
+      setRateError('A rationale is required. This is the documentation discipline the framework depends on.')
       return
     }
     setRateError(null)
@@ -374,7 +374,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
 
             <Text style={styles.fieldLabel}>Founding Partner Badge</Text>
             <Text style={styles.fieldHint}>
-              Timing only — live before public launch, regardless of tier or payment option.
+              Timing only: live before public launch, regardless of tier or payment option.
             </Text>
             <TouchableOpacity
               style={[styles.pill, entity.founding_badge && styles.pillActive, { alignSelf: 'flex-start' }]}
@@ -386,7 +386,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 <ActivityIndicator size="small" color={colors.textPrimary} />
               ) : (
                 <Text style={[styles.pillText, entity.founding_badge && styles.pillTextActive]}>
-                  {entity.founding_badge ? 'Granted — tap to revoke' : 'Not granted — tap to grant'}
+                  {entity.founding_badge ? 'Granted: tap to revoke' : 'Not granted: tap to grant'}
                 </Text>
               )}
             </TouchableOpacity>
@@ -410,7 +410,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 <Text style={[styles.fieldLabel, { marginTop: 22 }]}>Record a negotiated rate (Option B)</Text>
                 <Text style={styles.fieldHint}>
                   Finance/founder only. Every rate recorded here is appended to a permanent, append-only
-                  log — a rationale is required and this also sets Payment option to Negotiated.
+                  log, a rationale is required and this also sets Payment option to Negotiated.
                 </Text>
                 {entity.negotiated_commission_pct != null && (
                   <View style={styles.currentRateBox}>
@@ -437,7 +437,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 <TextInput
                   value={rateRationale}
                   onChangeText={t => { setRateRationale(t); setRateSaved(false) }}
-                  placeholder="Rationale — why this rate, for this partner/coach, right now (required)"
+                  placeholder="Rationale: why this rate, for this partner/coach, right now (required)"
                   placeholderTextColor={colors.light}
                   multiline
                   numberOfLines={3}

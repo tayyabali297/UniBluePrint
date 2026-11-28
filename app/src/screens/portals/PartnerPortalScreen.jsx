@@ -193,7 +193,7 @@ export default function PartnerPortalScreen({ navigation }) {
 
             <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
               <BarChart3 size={14} color={colors.textPrimary} />
-              <Text style={styles.sectionEyebrow}>ENGAGEMENT TREND — LAST {TREND_DAYS} DAYS</Text>
+              <Text style={styles.sectionEyebrow}>ENGAGEMENT TREND: LAST {TREND_DAYS} DAYS</Text>
             </View>
             {trendLoading ? (
               <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 8 }} />

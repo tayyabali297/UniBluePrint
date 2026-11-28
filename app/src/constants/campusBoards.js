@@ -390,7 +390,7 @@ export const CAMPUS_BOARDS = [
     title: 'Erasmus',
     Icon: Plane,
     color: colors.infoBg,
-    tagline: 'Study abroad and exchange — swap notes with other Erasmus students and find your community before and during your semester away.',
+    tagline: 'Study abroad and exchange. Swap notes with other Erasmus students and find your community before and during your semester away.',
     coming: true,
   },
   {
@@ -398,7 +398,7 @@ export const CAMPUS_BOARDS = [
     title: 'Life as an International Student',
     Icon: Globe2,
     color: colors.infoBg,
-    tagline: 'For international students navigating college life in Ireland — settling in, visas, culture, and finding your people.',
+    tagline: 'For international students navigating college life in Ireland: settling in, visas, culture, and finding your people.',
     coming: true,
   },
 ]

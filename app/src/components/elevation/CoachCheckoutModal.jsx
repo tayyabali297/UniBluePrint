@@ -35,7 +35,7 @@ import { formatEuro } from '../../lib/coachPricing'
 // (see that table's migration comment) — until stripe-webhook has flipped
 // it to 'paid'.
 const POLL_INTERVAL_MS = 3000
-const POLL_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes — generous for a Checkout page, not infinite
+const POLL_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes, generous for a Checkout page, not infinite
 
 const CoachCheckoutModal = forwardRef(function CoachCheckoutModal(_props, ref) {
   const { colors } = useTheme()

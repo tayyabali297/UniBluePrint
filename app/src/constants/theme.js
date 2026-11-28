@@ -26,11 +26,11 @@ export const lightColors = {
   navy: '#1E3A5F',
   cream: '#F5F0E8',
   white: '#FFFFFF',
-  muted: '#6B7280',
-  light: '#9CA3AF',
+  muted: '#5B6270',      // looks audit 2026-11-28: was #6B7280 (4.3:1 on cream), now 5.5:1
+  light: '#868D9B',
   border: 'rgba(30,58,95,0.12)',
-  success: '#16A34A',
-  destructive: '#DC2626',
+  success: '#15803D',    // was #16A34A (3.0:1 on cream as text), now 4.5:1
+  destructive: '#C81E1E', // was #DC2626 (4.3:1), now 5.2:1
   gold: '#C9A24B',
   goldDeep: '#A5813B',
   goldLight: '#E4C77E',
@@ -51,15 +51,15 @@ export const lightColors = {
   accentBg: '#1E3A5F',     // primary button / active-state fill
   accentFg: '#F5F0E8',     // text/icons on accentBg
   textPrimary: '#1E3A5F',  // headings/body ink on background/surface
-  textSecondary: '#6B7280', // muted/secondary text
-  textTertiary: '#9CA3AF', // placeholders, disabled, least-emphasis text
+  textSecondary: '#5B6270', // muted/secondary text, 5.5:1 on cream
+  textTertiary: '#686F7E', // placeholders, disabled, least-emphasis text, 4.5:1 on cream (was #9CA3AF at 2.3:1)
   divider: 'rgba(30,58,95,0.09)',
   overlay: 'rgba(11,22,35,0.5)', // modal/sheet backdrop
   // Rare "little detail" gold accent — timestamps only, never a workhorse
   // UI color. Mode-aware (separate from the brand-invariant `gold` swatch
   // above) because dark mode needs a lighter, more-yellow value to read
   // against navy than light mode needs against cream.
-  goldText: '#B4923A',
+  goldText: '#8A6A1F', // was #B4923A (2.7:1 on cream), now 4.5:1. Money only.
   // Shell v2 tab bar (2026-11-13): the flat fill behind an active bottom-tab
   // slot (icon+label together) — no elevation, no dot, just this wash. A
   // navy-tinted wash in light mode; see darkColors for the cream-tinted
@@ -81,7 +81,7 @@ export const darkColors = {
   // beating the old blue-grey values' own ratios (~4.3-4.4:1 against navy
   // for `light`, ~6:1/4.8:1 against navy/surface for `muted`).
   muted: '#C4BCA8',
-  light: '#A89F8A',
+  light: '#B8AF99',
   border: 'rgba(245,240,232,0.14)',
   success: '#4ADE80',
   destructive: '#FCA5A5',
@@ -132,7 +132,7 @@ export const darkColors = {
   accentFg: '#1E3A5F',
   textPrimary: '#FBF6E8',
   textSecondary: '#C4BCA8',
-  textTertiary: '#A89F8A',
+  textTertiary: '#B8AF99',
   divider: 'rgba(251,246,232,0.2)',
   overlay: 'rgba(0,0,0,0.65)',
   // See light mode's `goldText` — dark mode's version, more yellow than

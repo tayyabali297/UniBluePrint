@@ -25,6 +25,15 @@ import LifestyleScreen from '../screens/LifestyleScreen'
 import PartnerProfileScreen from '../screens/PartnerProfileScreen'
 import ElevationScreen, { COACHES } from '../screens/ElevationScreen'
 import CoachProfileScreen from '../screens/CoachProfileScreen'
+import RootNavigator from '../navigation'
+import WelcomeScreen from '../screens/auth/WelcomeScreen'
+import SignInScreen from '../screens/auth/SignInScreen'
+import SignUpScreen from '../screens/auth/SignUpScreen'
+import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen'
+import VerifyEmailScreen from '../screens/auth/VerifyEmailScreen'
+import OnboardingScreen from '../screens/OnboardingScreen'
+import BlueprintTourScreen from '../screens/BlueprintTourScreen'
+import { navigationRef } from '../navigation/navigationRef'
 
 const PREVIEW_USER = 'preview-member'
 const MOCK_AUTH = {
@@ -36,7 +45,67 @@ const MOCK_AUTH = {
   hasRole: () => false,
 }
 
+// Looks audit helper: a fuller signed in member so the real navigator can be shown on web.
+// Unknown keys fall back to a harmless async function, so screens never crash on a missing field.
+const APP_AUTH_BASE = {
+  user: { id: PREVIEW_USER, email: 'aoife@example.ie', email_confirmed_at: '2026-01-01T00:00:00Z', user_metadata: { full_name: 'Aoife Murphy' } },
+  loading: false,
+  isPro: false,
+  hasRealPro: false,
+  subscriptionLoading: false,
+  roles: [],
+  hasRole: () => false,
+  profileLoading: false,
+  userType: 'student',
+  interests: ['Music', 'Fitness', 'Travel'],
+  profile: { id: PREVIEW_USER, full_name: 'Aoife Murphy', user_type: 'student', institution: 'University College Dublin', course: 'Computer Science', year_of_study: 2, interests: ['Music', 'Fitness', 'Travel'] },
+}
+function makeAppAuth(pro) {
+  const base = { ...APP_AUTH_BASE, isPro: !!pro, hasRealPro: !!pro }
+  return new Proxy(base, { get: (t, k) => (k in t ? t[k] : (typeof k === 'string' && k !== 'then' ? async () => ({}) : undefined)) })
+}
+
+function AppView({ tab, screen, params }) {
+  useEffect(() => { transparentPage() }, [])
+  let parsed = {}
+  try { parsed = params ? JSON.parse(params) : {} } catch { parsed = {} }
+  return (
+    <View nativeID="shot" testID="shot" style={{ flex: 1 }}>
+      <NavigationContainer
+        ref={navigationRef}
+        onReady={() => {
+          if (!screen) { if (tab && tab !== 'Home') navigationRef.navigate('MainTabs', { screen: tab }); return }
+          const t = tab || 'Home'
+          navigationRef.navigate('MainTabs', { screen: t, params: { screen, params: parsed } })
+        }}
+      >
+        <RootNavigator />
+      </NavigationContainer>
+    </View>
+  )
+}
+
 const Stack = createNativeStackNavigator()
+
+// Signed out screens, for the looks audit: /__cards?view=auth&name=SignIn
+function AuthView({ name }) {
+  useEffect(() => { transparentPage() }, [])
+  if (name === 'Onboarding') return <View nativeID="shot" testID="shot" style={{ flex: 1 }}><OnboardingScreen onFinish={() => {}} /></View>
+  if (name === 'Tour') return <View nativeID="shot" testID="shot" style={{ flex: 1 }}><BlueprintTourScreen onFinish={() => {}} /></View>
+  return (
+    <View nativeID="shot" testID="shot" style={{ flex: 1 }}>
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName={name || 'Welcome'} screenOptions={{ headerShown: false, animation: 'none' }}>
+          <Stack.Screen name="Welcome" component={WelcomeScreen} />
+          <Stack.Screen name="SignIn" component={SignInScreen} />
+          <Stack.Screen name="SignUp" component={SignUpScreen} />
+          <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+          <Stack.Screen name="VerifyEmail" component={VerifyEmailScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </View>
+  )
+}
 
 function q() {
   try { return Object.fromEntries(new URLSearchParams(window.location.search)) } catch { return {} }
@@ -121,6 +190,22 @@ function ScreenView({ name }) {
 
 export default function CardGallery() {
   const p = q()
+  const signedOutAuth = useMemo(() => new Proxy({ user: null, loading: false, roles: [], hasRole: () => false }, { get: (t, k) => (k in t ? t[k] : (typeof k === 'string' && k !== 'then' ? async () => ({}) : undefined)) }), [])
+  const appAuth = useMemo(() => makeAppAuth(p.pro === '1'), [p.pro])
+  if (p.view === 'auth') {
+    return (
+      <AuthContext.Provider value={signedOutAuth}>
+        <AuthView name={p.name} />
+      </AuthContext.Provider>
+    )
+  }
+  if (p.view === 'app') {
+    return (
+      <AuthContext.Provider value={appAuth}>
+        <AppView tab={p.tab} screen={p.screen} params={p.params} />
+      </AuthContext.Provider>
+    )
+  }
   return (
     <AuthContext.Provider value={MOCK_AUTH}>
       {p.view === 'card' && <CardView id={p.id} side={p.side} />}

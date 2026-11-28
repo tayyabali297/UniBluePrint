@@ -88,7 +88,7 @@ export default function PostAdModal({ visible, onClose }) {
         const amountCents = isPro ? AD_BOARD_PRICE_CENTS.pro : AD_BOARD_PRICE_CENTS.free
         const ok = await confirmAsync(
           'Payment required',
-          `This is your ${ordinal(nth)} ad this month — ${formatEuro(amountCents)}. Your first ad each calendar month is free; this one isn't.`,
+          `This is your ${ordinal(nth)} ad this month and it costs ${formatEuro(amountCents)}. Your first ad each calendar month is free; this one isn't.`,
         )
         if (!ok) { setSubmitting(false); return }
       }

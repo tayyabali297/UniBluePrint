@@ -132,7 +132,7 @@ export const ALL_POSTS = [
       { type: 'heading', text: 'What Campus Handlers do' },
       { type: 'paragraph', text: 'Campus Handlers are enrolled at Irish universities and colleges, they have been trained and onboarded by the UniBlueprint team. They review every Foundation Blueprint submission against a quality checklist before it is delivered. They are not AI tools. They are people who understand the Irish context, the courses you are applying for, and the employers you are targeting.' },
       { type: 'heading', text: 'Standard and Premium' },
-      { type: 'paragraph', text: 'Foundation Blueprint services come in two tiers. Standard includes delivery within 48 hours and one revision request. Premium includes delivery within 24 hours (subject to Handler availability), two revision requests, and priority queue. Both tiers are open to every user at the listed service prices — Pro subscribers get a discount and priority queue on top. Through the launch trial (26 November 2026), all services are 50% off.' },
+      { type: 'paragraph', text: 'Foundation Blueprint services come in two tiers. Standard includes delivery within 48 hours and one revision request. Premium includes delivery within 24 hours (subject to Handler availability), two revision requests, and priority queue. Both tiers are open to every user at the listed service prices. Pro subscribers get a discount and priority queue on top. All services are half price during the free trial.' },
       { type: 'heading', text: 'How to submit a request' },
       { type: 'list', items: [
         'Log in to your UniBlueprint account and navigate to Foundation Blueprint',
@@ -176,7 +176,7 @@ export const ALL_POSTS = [
     sections: [
       { type: 'paragraph', text: 'Discounts for young people in Ireland are more extensive than most people realise, but they are not always easy to find. Some require a physical student card, others need your college email, and a few are hidden in places you would rarely think to look. Here is a practical guide to what is available and how to access it.' },
       { type: 'heading', text: 'Start with your student or Young Adult card' },
-      { type: 'paragraph', text: 'Your student ID is your first tool. Most shops, cinemas, restaurants, and transport providers will accept it for a discount. Bring it everywhere. In Dublin, the Leap Card young adult and student fares give you significantly reduced fares on buses and Luas. Most cinemas offer 20–30% off, and many museums across Ireland are free.' },
+      { type: 'paragraph', text: 'Your student ID is your first tool. Most shops, cinemas, restaurants, and transport providers will accept it for a discount. Bring it everywhere. In Dublin, the Leap Card young adult and student fares give you significantly reduced fares on buses and Luas. Most cinemas offer 20 to 30% off, and many museums across Ireland are free.' },
       { type: 'heading', text: 'Digital discounts' },
       { type: 'list', items: [
         'Spotify, Apple Music, and YouTube Premium all offer discounted plans for young people and students',

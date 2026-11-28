@@ -342,11 +342,11 @@ export default function FounderPortalScreen({ navigation }) {
         <StatTileRow>
           <StatTile
             icon={Users} iconBg="#EFF6FF" iconColor={colors.textPrimary}
-            value={userCount != null ? formatNumber(userCount) : '—'} label="Total Users" border
+            value={userCount != null ? formatNumber(userCount) : 'n/a'} label="Total Users" border
           />
           <StatTile
             icon={Sparkles} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-            value={proCount != null ? formatNumber(proCount) : '—'} label="Active Pro Members"
+            value={proCount != null ? formatNumber(proCount) : 'n/a'} label="Active Pro Members"
           />
         </StatTileRow>
         <View style={styles.pillWrap}>
@@ -368,15 +368,15 @@ export default function FounderPortalScreen({ navigation }) {
           <View style={styles.queueRow}>
             <StatTile
               icon={Inbox} iconBg="#EFF6FF" iconColor={colors.textPrimary}
-              value={queue?.queued != null ? formatNumber(queue.queued) : '—'} label="Queued" border
+              value={queue?.queued != null ? formatNumber(queue.queued) : 'n/a'} label="Queued" border
             />
             <StatTile
               icon={Clock} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-              value={queue?.in_progress != null ? formatNumber(queue.in_progress) : '—'} label="In Progress" border
+              value={queue?.in_progress != null ? formatNumber(queue.in_progress) : 'n/a'} label="In Progress" border
             />
             <StatTile
               icon={CheckCircle2} iconBg="#F0FDF4" iconColor={colors.success}
-              value={queue?.completed_today != null ? formatNumber(queue.completed_today) : '—'} label="Completed Today"
+              value={queue?.completed_today != null ? formatNumber(queue.completed_today) : 'n/a'} label="Completed Today"
             />
           </View>
           <View style={styles.urgencyRow}>
@@ -391,11 +391,11 @@ export default function FounderPortalScreen({ navigation }) {
 
         <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
           <Receipt size={14} color={colors.textPrimary} />
-          <Text style={styles.sectionEyebrow}>FOUNDATION PAYMENTS — OPEN A TICKET</Text>
+          <Text style={styles.sectionEyebrow}>FOUNDATION PAYMENTS: OPEN A TICKET</Text>
         </View>
         <Card>
           <Text style={styles.lookupHint}>
-            Paste a submission id to open its ticket — issue a refund from there (Refund action, under PAYMENT).
+            Paste a submission id to open its ticket, issue a refund from there (Refund action, under PAYMENT).
           </Text>
           <View style={styles.lookupRow}>
             <TextInput
@@ -450,12 +450,12 @@ export default function FounderPortalScreen({ navigation }) {
           <Text style={styles.sectionEyebrow}>HOME SPOTLIGHT CAROUSEL</Text>
         </View>
         <Text style={styles.sectionCaption}>
-          What rotates on the Home dashboard's Spotlight carousel — every item is real,
+          What rotates on the Home dashboard's Spotlight carousel. Every item is real,
           live-pulled content (a real service, coach, partner, or board), never a placeholder.
         </Text>
 
         {!featuredLoading && featuredList.length === 0 && (
-          <Text style={styles.emptyText}>Nothing pinned yet — the carousel is hidden on Home until you add something.</Text>
+          <Text style={styles.emptyText}>Nothing pinned yet. The carousel is hidden on Home until you add something.</Text>
         )}
 
         {featuredList.map(row => (
@@ -540,7 +540,7 @@ export default function FounderPortalScreen({ navigation }) {
                 <X size={18} color={colors.muted} />
               </TouchableOpacity>
             </View>
-            <Text style={pm.sub}>Pick a real item already in the app — nothing here is fabricated.</Text>
+            <Text style={pm.sub}>Pick a real item already in the app. Nothing here is fabricated.</Text>
 
             <ScrollView showsVerticalScrollIndicator={false}>
               <Text style={styles.addLabel}>Type</Text>

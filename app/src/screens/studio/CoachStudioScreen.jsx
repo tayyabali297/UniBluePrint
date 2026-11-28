@@ -359,11 +359,11 @@ function IntroCallOfferSection({ userId }) {
     const parsedPrice = Math.round(parseFloat(String(priceEuros).replace(',', '.')) * 100)
     const parsedDuration = parseInt(durationMinutes, 10)
     if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
-      setSaveError('Enter a valid price — 0 or more (0 for a free intro call).')
+      setSaveError('Enter a valid price, 0 or more (0 for a free intro call).')
       return
     }
     if (!Number.isInteger(parsedDuration) || parsedDuration <= 0) {
-      setSaveError('Enter a valid duration in minutes — more than 0.')
+      setSaveError('Enter a valid duration in minutes, more than 0.')
       return
     }
     setSaving(true)
@@ -411,7 +411,7 @@ function IntroCallOfferSection({ userId }) {
         ) : (
           <>
             <Text style={styles.introCallIntro}>
-              Offer students a short intro / taster call at a price you set. Off by default — you decide
+              Offer students a short intro / taster call at a price you set. Off by default, you decide
               whether to turn it on, what to charge (including free), and how long it runs.
             </Text>
 
@@ -424,7 +424,7 @@ function IntroCallOfferSection({ userId }) {
               />
             </View>
 
-            <Text style={styles.editLabel}>Price (EUR — 0 for a free intro call)</Text>
+            <Text style={styles.editLabel}>Price (EUR, 0 for a free intro call)</Text>
             <TextInput
               style={styles.introCallInput}
               value={priceEuros}
@@ -462,7 +462,7 @@ function IntroCallOfferSection({ userId }) {
             </TouchableOpacity>
             {saved && (
               <Text style={styles.editSavedText}>
-                Saved{active ? ' — now visible to students on your profile and booking page.' : ' — currently hidden from students.'}
+                Saved{active ? ', now visible to students on your profile and booking page.' : ', currently hidden from students.'}
               </Text>
             )}
           </>
@@ -739,7 +739,7 @@ function PayoutAccountSection({ userId }) {
           <Text style={styles.editUnlinkedText}>Couldn't load your payout account status right now. Pull to refresh or check back shortly.</Text>
         ) : unlinked ? (
           <Text style={styles.editUnlinkedText}>
-            Your coach profile hasn't been linked yet. Contact Operations first — once that's done you can
+            Your coach profile hasn't been linked yet. Contact Operations first, once that's done you can
             set up automatic payouts here.
           </Text>
         ) : (
@@ -747,12 +747,12 @@ function PayoutAccountSection({ userId }) {
             <View style={styles.payoutStatusRow}>
               <View style={[styles.payoutStatusDot, verified ? styles.payoutStatusDotVerified : started ? styles.payoutStatusDotPending : styles.payoutStatusDotNotStarted]} />
               <Text style={styles.payoutStatusText}>
-                {verified ? 'Verified — payouts are active' : started ? 'Pending verification with Stripe' : 'Not started'}
+                {verified ? 'Verified: payouts are active' : started ? 'Pending verification with Stripe' : 'Not started'}
               </Text>
             </View>
             <Text style={styles.introCallIntro}>
               {verified
-                ? 'Your Stripe payout account is verified. Your share of every new paid booking is transferred automatically — no further action needed.'
+                ? 'Your Stripe payout account is verified. Your share of every new paid booking is transferred automatically, no further action needed.'
                 : started
                 ? 'You started Stripe onboarding but it isn\'t fully verified yet. Continue where you left off to finish bank/identity verification with Stripe.'
                 : 'Connect a bank account via Stripe so your share of each booking payment can be paid out to you automatically, as soon as it\'s collected.'}
@@ -798,19 +798,19 @@ function describeTransferReason(row) {
   if (row.status === 'pending') {
     switch (row.pending_reason) {
       case 'pending_tier_assignment':
-        return 'Pending — your Partner Tier / payment option hasn\'t been assigned yet.'
+        return 'Pending: your Partner Tier / payment option hasn\'t been assigned yet.'
       case 'no_connect_account':
-        return 'Pending — you haven\'t set up your payout account yet.'
+        return 'Pending: you haven\'t set up your payout account yet.'
       case 'connect_account_not_verified':
-        return 'Pending — your payout account isn\'t fully verified with Stripe yet.'
+        return 'Pending: your payout account isn\'t fully verified with Stripe yet.'
       default:
-        return 'Pending — this payout hasn\'t been resolved yet.'
+        return 'Pending: this payout hasn\'t been resolved yet.'
     }
   }
   if (row.status === 'failed') {
     return row.error_message
-      ? `Failed — ${row.error_message}`
-      : 'Failed — Stripe could not complete this transfer.'
+      ? `Failed: ${row.error_message}`
+      : 'Failed: Stripe could not complete this transfer.'
   }
   return null
 }
@@ -1008,7 +1008,7 @@ export default function CoachStudioScreen({ navigation }) {
         </View>
         <Card>
           <Text style={styles.editUnlinkedText}>
-            Not built yet — there's no messaging or milestone tracking tied to your coaching clients today.
+            Not built yet, there's no messaging or milestone tracking tied to your coaching clients today.
           </Text>
         </Card>
 
@@ -1050,7 +1050,7 @@ export default function CoachStudioScreen({ navigation }) {
 
               {earnings.pending_tier_assignment ? (
                 <Text style={styles.earningsNote}>
-                  This is the gross amount students have paid for your sessions — collected by UBP via Stripe.
+                  This is the gross amount students have paid for your sessions, collected by UBP via Stripe.
                   Your share isn't shown yet because your Partner Tier / payment option hasn't been assigned.
                   We'll show your exact split here as soon as that's set.
                 </Text>
@@ -1059,13 +1059,13 @@ export default function CoachStudioScreen({ navigation }) {
                   <View style={styles.earningsShareRow}>
                     <Text style={styles.earningsShareLabel}>
                       Your share{earnings.commission_source === 'negotiated' ? ' (negotiated rate)' : ` (${earnings.tier} tier, Option A)`}
-                      {' — '}{(100 - Number(earnings.commission_pct)).toFixed(0)}%
+                      {', '}{(100 - Number(earnings.commission_pct)).toFixed(0)}%
                     </Text>
                     <Text style={styles.earningsShareValue}>{formatEuros(earnings.coach_share_cents)}</Text>
                   </View>
                   <Text style={styles.earningsNote}>
                     Once your Payout Account below is verified, your share of each new payment is sent to you
-                    automatically via Stripe — this figure reflects every payment students have made for your
+                    automatically via Stripe: this figure reflects every payment students have made for your
                     sessions through UBP, at your current {Number(earnings.commission_pct).toFixed(0)}% platform commission.
                   </Text>
                 </>
@@ -1079,7 +1079,7 @@ export default function CoachStudioScreen({ navigation }) {
             by day. */}
         <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
           <BarChart3 size={14} color={colors.textPrimary} />
-          <Text style={styles.sectionEyebrow}>BOOKING TREND — LAST {TREND_DAYS} DAYS</Text>
+          <Text style={styles.sectionEyebrow}>BOOKING TREND: LAST {TREND_DAYS} DAYS</Text>
         </View>
         {trendLoading ? (
           <Card style={{ alignItems: 'center', paddingVertical: 20 }}>

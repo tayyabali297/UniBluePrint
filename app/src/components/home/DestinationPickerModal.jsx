@@ -26,7 +26,7 @@ export default function DestinationPickerModal({ visible, options, slotsLeft, on
               <Text style={s.title}>Add a Shortcut</Text>
               <Text style={s.sub}>
                 {slotsLeft > 0
-                  ? `Pin anything to your board — ${slotsLeft} slot${slotsLeft !== 1 ? 's' : ''} left`
+                  ? `Pin anything to your board. ${slotsLeft} slot${slotsLeft !== 1 ? 's' : ''} left`
                   : 'Pin anything to your board'}
               </Text>
             </View>

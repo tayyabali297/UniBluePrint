@@ -25,15 +25,15 @@ import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 // the hint under each field shows the exact format expected.
 const PAGE_FIELDS = {
   campus_events: {
-    label: 'Campus Connect: Events (pages 10–12)',
+    label: 'Campus Connect: Events (pages 10 to 12)',
     fields: [{ key: 'lines', type: 'lines', label: 'One event per line', hint: 'Institution | Event | Date | Location' }],
   },
   student_spotlight: {
-    label: 'Student Spotlight (pages 13–14)',
+    label: 'Student Spotlight (pages 13 to 14)',
     fields: [
       { key: 'lines', type: 'lines', label: 'Short story cards (page 13)', hint: 'Student name | Headline | Short teaser' },
       { key: 'featuredName', type: 'text', label: 'Featured story: student name (page 14)' },
-      { key: 'featuredTeaser', type: 'textarea', label: 'Featured story: opening hook', hint: 'A few sentences, then cut off — links out to the full story on the blog.' },
+      { key: 'featuredTeaser', type: 'textarea', label: 'Featured story: opening hook', hint: 'A few sentences, then cut off, links out to the full story on the blog.' },
       { key: 'featuredSlug', type: 'text', label: 'Blog post slug to link to', hint: "The blog post's URL slug, e.g. back-to-campus-guide" },
     ],
   },
@@ -64,11 +64,11 @@ const PAGE_FIELDS = {
     fields: [{ key: 'lines', type: 'lines', label: 'One quote per line', hint: 'Coach name | Their role | "Quote"' }],
   },
   ubp_board: {
-    label: 'The UBP Board (page 22, top half — shares the page with The Week Ahead)',
+    label: 'The UBP Board (page 22, top half, shares the page with The Week Ahead)',
     fields: [{ key: 'lines', type: 'lines', label: 'One update per line' }],
   },
   week_ahead: {
-    label: 'The Week Ahead (page 22, bottom half — shares the page with The UBP Board)',
+    label: 'The Week Ahead (page 22, bottom half, shares the page with The UBP Board)',
     fields: [{ key: 'lines', type: 'lines', label: 'One item per line', hint: 'What | When' }],
   },
   blueprint_feature: {
@@ -333,7 +333,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
             <TouchableOpacity key={issue.id} activeOpacity={0.8} onPress={() => openIssue(issue)}>
               <Card style={s.issueCard}>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.issueTitle}>Issue {issue.issue_number}{issue.theme ? ` — ${issue.theme}` : ''}</Text>
+                  <Text style={s.issueTitle}>Issue {issue.issue_number}{issue.theme ? `, ${issue.theme}` : ''}</Text>
                   <Text style={s.issueSub}>Week of {issue.week_of}</Text>
                 </View>
                 <View style={[s.statusBadge, issue.published && s.statusBadgeLive]}>

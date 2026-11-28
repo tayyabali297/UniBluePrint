@@ -20,7 +20,7 @@ import { supabase } from '../../lib/supabase'
 // as formatNumber itself: no toLocaleString/Intl dependency, so it behaves
 // identically on Hermes without full ICU data).
 function formatCents(cents) {
-  if (cents == null) return '—'
+  if (cents == null) return 'n/a'
   return `€${formatNumber(Math.abs(cents) / 100, { decimals: 2 })}`
 }
 
@@ -141,18 +141,18 @@ export default function FinancePortalScreen({ navigation }) {
           <Text style={styles.sectionEyebrow}>SUBSCRIPTION REVENUE</Text>
         </View>
         <Text style={styles.sectionCaption}>
-          Estimated from list price (pro_monthly / pro_annual) — there is no
+          Estimated from list price (pro_monthly / pro_annual). There is no
           per-subscription amount stored from Stripe yet, so this is a
           modelled figure, not a reconciled Stripe total.
         </Text>
         <StatTileRow>
           <StatTile
             icon={Sparkles} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-            value={revenue ? formatCents(revenue.estimated_mrr_cents) : '—'} label="Est. MRR" border
+            value={revenue ? formatCents(revenue.estimated_mrr_cents) : 'n/a'} label="Est. MRR" border
           />
           <StatTile
             icon={TrendingUp} iconBg="#F0FDF4" iconColor={colors.success}
-            value={revenue ? formatCents(revenue.estimated_arr_cents) : '—'} label="Est. ARR"
+            value={revenue ? formatCents(revenue.estimated_arr_cents) : 'n/a'} label="Est. ARR"
           />
         </StatTileRow>
         <View style={styles.pillWrap}>
@@ -181,31 +181,31 @@ export default function FinancePortalScreen({ navigation }) {
           <Text style={styles.sectionEyebrow}>ONE-TIME REVENUE</Text>
         </View>
         <Text style={styles.sectionCaption}>
-          Real Stripe payments actually collected this month — Foundation
+          Real Stripe payments actually collected this month: Foundation
           services, coaching bookings, and board listings. Kept separate
           from the subscription MRR/ARR above.
         </Text>
         <StatTileRow>
           <StatTile
             icon={GraduationCap} iconBg="#EFF6FF" iconColor="#2563EB"
-            value={oneTimeRevenue ? formatCents(oneTimeRevenue.foundation_revenue_cents) : '—'}
+            value={oneTimeRevenue ? formatCents(oneTimeRevenue.foundation_revenue_cents) : 'n/a'}
             label={`Foundation (${formatNumber(oneTimeRevenue?.foundation_payments_count ?? 0)})`} border
           />
           <StatTile
             icon={UserCheck} iconBg="#FDF4FF" iconColor="#A21CAF"
-            value={oneTimeRevenue ? formatCents(oneTimeRevenue.coach_revenue_cents) : '—'}
+            value={oneTimeRevenue ? formatCents(oneTimeRevenue.coach_revenue_cents) : 'n/a'}
             label={`Coaching (${formatNumber(oneTimeRevenue?.coach_payments_count ?? 0)})`}
           />
         </StatTileRow>
         <StatTileRow style={{ marginTop: 10 }}>
           <StatTile
             icon={Megaphone} iconBg="#F0FDF4" iconColor={colors.success}
-            value={oneTimeRevenue ? formatCents(oneTimeRevenue.board_listing_revenue_cents) : '—'}
+            value={oneTimeRevenue ? formatCents(oneTimeRevenue.board_listing_revenue_cents) : 'n/a'}
             label={`Board listings (${formatNumber(oneTimeRevenue?.board_listing_payments_count ?? 0)})`} border
           />
           <StatTile
             icon={Receipt} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-            value={oneTimeRevenue ? formatCents(oneTimeRevenue.total_one_time_revenue_cents) : '—'}
+            value={oneTimeRevenue ? formatCents(oneTimeRevenue.total_one_time_revenue_cents) : 'n/a'}
             label="Total one-time"
           />
         </StatTileRow>
@@ -219,19 +219,19 @@ export default function FinancePortalScreen({ navigation }) {
           <View style={styles.summaryRow}>
             <StatTile
               icon={HandCoins} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-              value={commissions ? formatCents(commissions.pending_amount_cents) : '—'}
+              value={commissions ? formatCents(commissions.pending_amount_cents) : 'n/a'}
               label={`Pending (${formatNumber(commissions?.pending_count ?? 0)})`} border
             />
             <StatTile
               icon={Receipt} iconBg="#F0FDF4" iconColor={colors.success}
-              value={commissions ? formatCents(commissions.paid_amount_cents) : '—'}
+              value={commissions ? formatCents(commissions.paid_amount_cents) : 'n/a'}
               label={`Paid (${formatNumber(commissions?.paid_count ?? 0)})`}
             />
           </View>
           <View style={styles.footerRow}>
             <Text style={styles.footerText}>
               {formatNumber(commissions?.declared_in_range_count ?? 0)} declared this month
-              {' · '}{commissions ? formatCents(commissions.declared_in_range_amount_cents) : '—'}
+              {' · '}{commissions ? formatCents(commissions.declared_in_range_amount_cents) : 'n/a'}
             </Text>
           </View>
         </Card>
@@ -245,12 +245,12 @@ export default function FinancePortalScreen({ navigation }) {
           <View style={styles.summaryRow}>
             <StatTile
               icon={Percent} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-              value={payouts ? formatCents(payouts.pending_amount_cents) : '—'}
+              value={payouts ? formatCents(payouts.pending_amount_cents) : 'n/a'}
               label={`Pending (${formatNumber(payouts?.pending_count ?? 0)})`} border
             />
             <StatTile
               icon={Receipt} iconBg="#F0FDF4" iconColor={colors.success}
-              value={payouts ? formatCents(payouts.paid_amount_cents) : '—'}
+              value={payouts ? formatCents(payouts.paid_amount_cents) : 'n/a'}
               label={`Paid (${formatNumber(payouts?.paid_count ?? 0)})`}
             />
           </View>
@@ -272,19 +272,19 @@ export default function FinancePortalScreen({ navigation }) {
           <View style={styles.summaryRow}>
             <StatTile
               icon={AlertTriangle} iconBg="#FEF9C3" iconColor={colors.goldDeep}
-              value={coachPayouts ? formatCents(coachPayouts.pending_amount_cents) : '—'}
+              value={coachPayouts ? formatCents(coachPayouts.pending_amount_cents) : 'n/a'}
               label={`Pending (${formatNumber(coachPayouts?.pending_count ?? 0)})`} border
             />
             <StatTile
               icon={Receipt} iconBg="#F0FDF4" iconColor={colors.success}
-              value={coachPayouts ? formatCents(coachPayouts.transferred_amount_cents) : '—'}
+              value={coachPayouts ? formatCents(coachPayouts.transferred_amount_cents) : 'n/a'}
               label={`Transferred (${formatNumber(coachPayouts?.transferred_count ?? 0)})`}
             />
           </View>
           {!!coachPayouts?.failed_count && (
             <View style={styles.footerRow}>
               <Text style={[styles.footerText, { color: colors.destructive }]}>
-                {formatNumber(coachPayouts.failed_count)} transfer attempt{coachPayouts.failed_count === 1 ? '' : 's'} failed at Stripe — check function logs.
+                {formatNumber(coachPayouts.failed_count)} transfer attempt{coachPayouts.failed_count === 1 ? '' : 's'} failed at Stripe: check function logs.
               </Text>
             </View>
           )}

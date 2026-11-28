@@ -35,10 +35,10 @@ export const COURSE_BOARDS = [
     Icon: GraduationCap,
     color: '#EFF6FF',
     table: 'course_boards_posts',
-    tagline: 'Discussion boards for your course, programme, or workplace — open to everyone on it, anywhere in Ireland.',
+    tagline: 'Discussion boards for your course, programme, or workplace. Open to everyone on it, anywhere in Ireland.',
     postCta: 'Post to Your Board',
     fields: [
-      { key: 'course', label: 'Course / Programme / Workplace', type: T.TEXT, required: true, placeholder: 'e.g. Computer Science, UCD — or Electrical Apprenticeship, ETB' },
+      { key: 'course', label: 'Course / Programme / Workplace', type: T.TEXT, required: true, placeholder: 'e.g. Computer Science at UCD, or Electrical Apprenticeship with an ETB' },
       { key: 'title', label: 'Title (optional)', type: T.TEXT },
       { key: 'body', label: 'Post', type: T.TEXTAREA, required: true, placeholder: "What's on your mind?" },
     ],
@@ -81,7 +81,7 @@ export const COURSE_BOARDS = [
     table: 'past_papers',
     special: 'papers',
     captureInstitution: true,
-    tagline: 'Past exam papers shared across every Irish college — browse, download, revise.',
+    tagline: 'Past exam papers shared across every Irish college. Browse, download and revise.',
     postCta: 'Upload a Past Paper',
     fields: [
       { key: 'subject', label: 'Subject', type: T.TEXT, required: true, placeholder: 'e.g. Contract Law' },
@@ -103,7 +103,7 @@ export const COURSE_BOARDS = [
     Icon: Users,
     color: '#F0F9FF',
     table: 'course_connect_study_groups',
-    tagline: 'Find or form a study group by module — open across every Irish college.',
+    tagline: 'Find or form a study group by module. Open across every Irish college.',
     postCta: 'Post a Study Group',
     fields: [
       { key: 'subject', label: 'Subject / module', type: T.TEXT, required: true, placeholder: 'e.g. FIN301' },
@@ -154,7 +154,7 @@ export const COURSE_BOARDS = [
     Icon: Briefcase,
     color: colors.warningBg,
     table: 'industry_discussions',
-    tagline: 'Careers, internships, and industry news, by sector — for students, apprentices, and workers alike, talk to people already in the field.',
+    tagline: 'Careers, internships, and industry news, by sector. For students, apprentices and workers alike. Talk to people already in the field.',
     postCta: 'Start a Discussion',
     fields: [
       { key: 'industry', label: 'Industry', type: T.SELECT, required: true, options: INDUSTRY_CATEGORIES },
@@ -182,7 +182,7 @@ export const COURSE_BOARDS = [
     color: colors.successBg,
     table: 'college_reviews',
     special: 'reviews',
-    tagline: 'Honest reviews of Irish colleges — overall rating, category breakdown, and written reviews.',
+    tagline: 'Honest reviews of Irish colleges: overall rating, category breakdown, and written reviews.',
     postCta: 'Write a Review',
     fields: [
       { key: 'institution', label: 'College', type: T.TEXT, required: true, placeholder: 'e.g. University College Dublin' },
