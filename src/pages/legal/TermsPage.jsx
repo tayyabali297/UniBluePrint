@@ -116,7 +116,7 @@ export default function TermsPage() {
             </Section>
 
             <Section title="7. Elevation Blueprint Service Terms">
-              <p style={P}>Elevation Blueprint services are delivered by vetted Uni Coaches. Session scheduling is subject to Coach availability and is confirmed via in-app booking.</p>
+              <p style={P}>Elevation Blueprint services are delivered by vetted Uni Coaches. Session scheduling is subject to Coach availability and is agreed with the Coach. In the iOS and Android apps you can read a Coach profile and send an enquiry. For in person coaching, booking opens on uniblueprint.ie.</p>
               <p style={P}>You may reschedule a session with at least 24 hours' notice without penalty. Rescheduling requests made with less than 24 hours' notice, and no-shows, are subject to the cancellation terms in our Refund Policy.</p>
               <p style={P}>Standard Elevation engagements include one session or deliverable with one revision. Premium engagements include a follow-up review, priority Coach assignment, and two revisions. For deliverable-based services, the same 48-hour revision window applies as for Foundation Blueprint.</p>
             </Section>
@@ -145,6 +145,7 @@ export default function TermsPage() {
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Split the bill:</strong> a way to keep track of who owes what between friends. UniBlueprint never holds, collects or moves money, and is not responsible for whether a friend pays you.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Calendar:</strong> shows your own events. If you add your phone calendar, we only read the calendars you pick, and never change them.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Listings and boards:</strong> members and businesses may post listings, deals and requests. UniBlueprint is not a party to any sale or arrangement, does not check every listing, and does not guarantee any person, price or outcome. Take sensible care when you deal with anyone.</li>
+                <li style={LI}><strong style={{ color: '#1E3A5F' }}>Lifestyle discount cards:</strong> a partner card is a UniBlueprint discount card. It is not a bank card or a payment card, and it cannot be used to pay for anything. The member code on it is a display code made on your phone to claim the partner's offer. Partners set their own offers and may change or end them. Following a partner or coach, when that option is on, is private to you.</li>
                 <li style={LI}><strong style={{ color: '#1E3A5F' }}>Weekly Blueprint magazine:</strong> content labelled From UBP is published by UniBlueprint. It is for information and entertainment, and it credits its sources.</li>
               </ul>
             </Section>
@@ -193,7 +194,7 @@ export default function TermsPage() {
             </Section>
 
             <Section title="15. Termination">
-              <p style={P}>You may close your Account at any time via Account Settings. On closure, any active Pro subscription will continue until the end of the current billing period unless you cancel it separately.</p>
+              <p style={P}>You can delete your Account at any time in the app (Profile, Privacy and Data, Delete account), on the website, or by following the steps at uniblueprint.ie/delete-account. Deleting your Account is immediate and cannot be undone. Any active paid subscription is cancelled when you delete. Refunds follow our Refund Policy.</p>
               <p style={P}>UniBlueprint reserves the right to suspend or terminate your Account, with or without notice, for breach of these Terms, fraudulent activity, conduct harmful to other users or the Platform, or any other reason at our sole discretion. If your Account is terminated for cause, no refund will be issued for any remaining subscription period.</p>
               <p style={P}>On termination, all rights granted to you under these Terms cease immediately. Provisions that by their nature should survive termination, including Intellectual Property, Prohibited Conduct, Disclaimers, Limitation of Liability, Indemnification, and Governing Law, will continue to apply.</p>
             </Section>

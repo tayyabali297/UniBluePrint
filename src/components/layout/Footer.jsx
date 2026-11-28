@@ -58,6 +58,7 @@ const COLUMNS = [
       { label: 'Terms',          href: '/terms' },
       { label: 'Privacy Policy', href: '/privacy' },
       { label: 'Delete your account', href: '/delete-account' },
+      { label: 'Child safety', href: '/child-safety' },
       { label: 'Cookie Policy',  href: '/cookies' },
       { label: 'Refund Policy',  href: '/refund-policy' },
     ],

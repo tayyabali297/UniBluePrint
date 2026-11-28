@@ -67,7 +67,9 @@ export default function DeleteAccountPage() {
               <ul style={{ ...P, paddingLeft: '20px' }}>
                 <li style={LI}>Your profile, name, date of birth, interests and settings.</li>
                 <li style={LI}>Your posts, comments, messages, listings, photos and clips.</li>
-                <li style={LI}>Your budget goals, saved items, notification settings and push token.</li>
+                <li style={LI}>Your Live moments, calendar events, award votes, time capsule notes and bill split entries.</li>
+                <li style={LI}>Your budget goals, saved items, the people, partners and coaches you follow, notification settings and push token.</li>
+                <li style={LI}>The files you uploaded, such as profile pictures, clips and Live photos.</li>
                 <li style={LI}>Your sign in details. Any active paid subscription is cancelled first.</li>
               </ul>
             </Section>
@@ -78,6 +80,7 @@ export default function DeleteAccountPage() {
                 <li style={LI}><strong style={STRONG}>A short deletion record:</strong> a note that your account was deleted and when, so we can show we dealt with your request.</li>
                 <li style={LI}><strong style={STRONG}>Backups:</strong> removed from our backups within 30 days.</li>
               </ul>
+              <p style={P}>Some things are saved only on your phone, such as favourite discount cards and the deals you marked as used. They are never sent to us. Deleting the app removes them.</p>
               <p style={P}>Full details are in the <Link to="/privacy" style={{ color: '#1E3A5F', fontWeight: '500' }}>Privacy Policy</Link>.</p>
             </Section>
 
