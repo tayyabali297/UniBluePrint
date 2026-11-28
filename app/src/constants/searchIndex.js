@@ -159,7 +159,16 @@ export function openSearchResult(navigation, entry, { fromDrawer = false } = {})
     // Explore catalog rows know how to open themselves.
     const { openExploreRow } = require('../lib/explore/exploreRows')
     if (fromDrawer) {
-      navigation.navigate('MainTabs', { screen: 'Home', params: { screen: entry.row.route || 'Explore', params: entry.row.params } })
+      const row = entry.row
+      // Rows with a kind open that list, and Marketplace baskets open on the Ad Board.
+      // Without this they all fell back to the Explore main page.
+      if (row.adBoardBasket) {
+        navigation.navigate('MainTabs', { screen: 'AdBoard', params: { screen: 'AdBoardBasket', params: { basket: row.adBoardBasket }, initial: false } })
+      } else if (row.kind) {
+        navigation.navigate('MainTabs', { screen: 'Home', params: { screen: 'ExploreList', params: { kind: row.kind } } })
+      } else {
+        navigation.navigate('MainTabs', { screen: 'Home', params: { screen: row.route || 'Explore', params: row.params } })
+      }
     } else {
       openExploreRow(navigation, entry.row)
     }
