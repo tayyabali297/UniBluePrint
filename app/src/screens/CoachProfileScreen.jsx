@@ -258,7 +258,7 @@ function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
           {sent ? (
             <View style={{ paddingVertical: 20 }}>
               <Text style={m.sentText}>
-                Your rating helps other students choose the right coach.
+                Your rating helps other members choose the right coach.
               </Text>
               <TouchableOpacity style={m.doneBtn} activeOpacity={0.85} onPress={handleClose}>
                 <Text style={m.doneBtnText}>Done</Text>

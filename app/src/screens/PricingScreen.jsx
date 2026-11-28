@@ -268,8 +268,8 @@ function getStyles(colors) {
   },
   cardGoldBorder: { borderColor: colors.gold },
   cardNavy: { backgroundColor: colors.chromeBg, borderColor: colors.chromeBg },
-  cardHighlightNavy: { borderColor: colors.accentBg, borderWidth: 3 },
-  cardHighlightGold: { borderColor: colors.gold, borderWidth: 3 },
+  cardHighlightNavy: { borderColor: colors.accentBg, borderWidth: 1.5 },
+  cardHighlightGold: { borderColor: colors.gold, borderWidth: 1.5 },
 
   badge: {
     position: 'absolute', top: -12, alignSelf: 'center',

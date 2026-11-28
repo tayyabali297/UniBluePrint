@@ -156,7 +156,7 @@ export default function RequestsTab({
         <View style={s.section}>
           <View style={s.labelRow}>
             <View style={[s.dot, { backgroundColor: PILLARS.course.color }]} />
-            <Text style={[s.label, { color: colors.textSecondary }]}>PEOPLE YOU MAY KNOW FROM YOUR COURSE</Text>
+            <Text style={[s.label, { color: colors.textSecondary }]}>PEOPLE YOU MAY KNOW</Text>
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.hScroll}>
             {mayKnow.map(p => (

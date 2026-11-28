@@ -70,7 +70,7 @@ export const MARKETPLACE_BOARDS = [
     color: colors.warningBg,
     table: 'marketplace_listings',
     special: 'marketplace',
-    tagline: 'Buy and sell items with other students across Ireland.',
+    tagline: 'Buy and sell items with other people across Ireland.',
     postCta: 'Post an Item',
     soldLabel: 'Mark sold', activeLabel: 'Mark active', soldStatus: 'sold',
     fields: [

@@ -171,7 +171,7 @@ function EditProfileSection({ userId }) {
               multiline
               numberOfLines={2}
               textAlignVertical="top"
-              placeholder="e.g. Booked a session with me? Tell your feed about it!"
+              placeholder="e.g. Booked a session with me? Tell your feed about it."
               placeholderTextColor={colors.light}
               maxLength={200}
             />

@@ -626,9 +626,10 @@ function getStyles(colors, isDark) {
     fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted,
     textTransform: 'uppercase', letterSpacing: 0.9, marginBottom: 12,
   },
-  buzzChipsRow: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
+  // Looks audit: tighter chips, spread edge to edge, so all four fit on one line at 360 wide.
+  buzzChipsRow: { flexDirection: 'row', gap: 6, flexWrap: 'wrap', justifyContent: 'space-between' },
   buzzChip: {
-    borderRadius: radius.pill, paddingHorizontal: 13, paddingVertical: 7,
+    borderRadius: radius.pill, paddingHorizontal: 11, paddingVertical: 7,
     backgroundColor: colors.surfaceAlt,
   },
   buzzChipActive: { backgroundColor: colors.accentBg },

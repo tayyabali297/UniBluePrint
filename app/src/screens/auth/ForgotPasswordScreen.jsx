@@ -77,7 +77,7 @@ export default function ForgotPasswordScreen({ navigation }) {
             <View style={styles.successBanner}>
               <CheckCircle size={20} color="#16A34A" />
               <View style={{ flex: 1 }}>
-                <Text style={styles.successTitle}>Email sent!</Text>
+                <Text style={styles.successTitle}>Email sent</Text>
                 <Text style={styles.successSub}>
                   Check your inbox for a password reset link. It may take a minute to arrive.
                 </Text>

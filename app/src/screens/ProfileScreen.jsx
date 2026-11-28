@@ -29,7 +29,7 @@ export default function ProfileScreen({ navigation }) {
   const insets = useSafeAreaInsets()
   const { colors } = useTheme()
   const { user, isPro, hasRealPro, isProFree, isComplimentaryPro, subscription } = useAuth()
-  const { labelShort: proFreeLabelShort } = useProFree()
+  const { label: proFreeLabelShort } = useProFree()
   const { label: userTypeLabel } = useUserType()
   const { discoverable } = useDirectoryProfile()
   const { shareLink, count: invited } = useReferrals()

@@ -711,7 +711,7 @@ export function DirectoryProfileModal({ visible, onClose }) {
           <View style={[ep.header, { backgroundColor: colors.background }]}>
             <View style={{ flex: 1 }}>
               <Text style={[ep.headerTitle, { color: colors.textPrimary }]}>Directory profile</Text>
-              <Text style={[ep.headerSub, { color: colors.textSecondary }]}>Control how other students find and see you</Text>
+              <Text style={[ep.headerSub, { color: colors.textSecondary }]}>Control how other members find and see you</Text>
             </View>
             <TouchableOpacity
               style={[ep.closeBtn, { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }]}
