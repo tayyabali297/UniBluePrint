@@ -45,8 +45,9 @@ Realistic plan: Friday pay and start the build. Saturday and Sunday test on Test
    cd app
    npm install --legacy-peer-deps
    npx expo-doctor
+   npm run smoke
    ```
-   Plain `npm install` fails, so keep `--legacy-peer-deps`. Expo Doctor should say "20/20 checks passed".
+   Plain `npm install` fails, so keep `--legacy-peer-deps`. Expo Doctor should say "20/20 checks passed". The smoke check should end with "SMOKE PASSED" (it takes about a second).
 3. Sign in to Expo:
    ```
    npx eas-cli login
@@ -81,7 +82,7 @@ The build stops on purpose if these are missing. Set them for the `production` e
    npx eas-cli env:list --environment production
    ```
    The last command should list the variables. If the command asks a question, read it and press Enter for the default.
-3. You do not need the Google Maps key for the iPhone build. It is only needed for Android (part 10).
+3. `SENTRY_DISABLE_AUTO_UPLOAD` is also set to `true` in `eas.json`, so the third command above is only a backup. You do not need the Google Maps key for the iPhone build. It is only needed for Android (part 10).
 4. Skip Sentry for the first build unless you have already made a Sentry project. If you have, also set `EXPO_PUBLIC_SENTRY_DSN` and then answer the crash data lines in the privacy forms as "collected".
 
 ---
@@ -110,7 +111,7 @@ If it fails, read the last red lines:
 | --- | --- |
 | `Production build stopped. These environment variables are missing` | Part 2 was not finished. Set the one it names and build again |
 | `DOMParser.parseFromString` or `mimeType` | Part 0 step 1 was not done |
-| A Sentry or `sentry-cli` upload error | Set `SENTRY_DISABLE_AUTO_UPLOAD` to `true` (part 2) |
+| A Sentry or `sentry-cli` upload error | `eas.json` already sets `SENTRY_DISABLE_AUTO_UPLOAD` to `true` for every profile. If you added a Sentry token, check the token |
 | Apple login or team errors | Wait for Apple to finish activating the membership, then run the same command again |
 | Anything else | Copy the "Run fastlane" or the first red error and send it to the tech team |
 
@@ -236,7 +237,7 @@ In ASC open the app, then the version "1.0 Prepare for Submission" in the left m
 
 ## Part 10. Android, the same journey (after the iPhone is submitted, or in parallel while you wait)
 
-The order is the same. The slow part is Google's verification of the organisation, so start it when you pay Apple.
+Full step by step version: `android-first-release.md`. The order is the same. The slow part is Google's verification of the organisation, so start it when you pay Apple.
 
 1. **Pay and verify.** play.google.com/console, create a developer account as an Organisation. Pay the one time 25 US dollars. Enter D-U-N-S 304929923 and the company details. Verify your identity and phone. This can take several days.
 2. **Maps key.** In Google Cloud (console.cloud.google.com) turn on Maps SDK for Android and create an API key. Restrict it to the package `com.uniblueprint.app` and later to the SHA-1 fingerprints from the Play Console (App integrity) and from `npx eas-cli credentials`.

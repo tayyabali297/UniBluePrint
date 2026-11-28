@@ -8,7 +8,7 @@ import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 
 export function plain(text) {
   if (!text) return ''
-  return String(text).replace(/\s*[–—]\s*/g, ', ')
+  return String(text).replace(/\s*[\u2013\u2014]\s*/g, ', ')
 }
 
 export function noMoney(text) {

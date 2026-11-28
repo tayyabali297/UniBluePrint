@@ -41,3 +41,13 @@ supabase/.temp/
 
 # Local agent worktree checkouts (not part of the project)
 .claude/
+
+# Android and signing secrets (never commit)
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*-service-account*.json
