@@ -68,7 +68,7 @@ export default function ForgotPasswordScreen({ navigation }) {
 
           {!!error && (
             <View style={styles.errorBanner}>
-              <AlertCircle size={15} color="#DC2626" />
+              <AlertCircle size={15} color="#B91C1C" />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
@@ -156,7 +156,7 @@ function __gs_styles(colors) {
     borderWidth: 1, borderColor: '#FCA5A5',
     padding: 12, marginTop: spacing.md,
   },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#DC2626', flex: 1, lineHeight: 19 },
+  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#B91C1C', flex: 1, lineHeight: 19 },
 
   successBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 14,

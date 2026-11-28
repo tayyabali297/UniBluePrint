@@ -460,7 +460,7 @@ export default function SignUpScreen({ navigation }) {
 
           {!!error && (
             <View style={styles.errorBanner}>
-              <AlertCircle size={15} color="#DC2626" />
+              <AlertCircle size={15} color="#B91C1C" />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
@@ -1284,7 +1284,7 @@ function __gs_styles(colors) {
     borderWidth: 1, borderColor: '#FCA5A5',
     padding: 12, marginBottom: spacing.md,
   },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#DC2626', flex: 1, lineHeight: 19 },
+  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#B91C1C', flex: 1, lineHeight: 19 },
 
   field: { marginTop: spacing.lg },
   label: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 8 },
