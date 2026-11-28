@@ -6,10 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { LinearGradient } from 'expo-linear-gradient'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import {
-  FileText, Compass, Building2, Heart, Globe, CheckCircle,
+  FileText, TrendingUp, Building2, Heart, CheckCircle,
   Calculator, Tag, Users, MessageSquare, CalendarClock, Send, Star, User,
 } from 'lucide-react-native'
 import { fonts, spacing, radius, shadows } from '../constants/theme'
+import { PILLARS } from '../constants/pillars'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useFoundationEnabled } from '../hooks/useAppFlags'
@@ -35,7 +36,7 @@ const SAMPLE_TILES = [
   { Icon: FileText,      label: 'Submit a Service', sub: 'Start a Foundation Blueprint service' },
   { Icon: CheckCircle,   label: 'My Outputs',       sub: 'Your completed documents' },
   { Icon: Users,         label: 'Find a Coach',     sub: 'Book time with a coach' },
-  { Icon: MessageSquare, label: 'Campus Board',     sub: 'See what campus is talking about' },
+  { Icon: MessageSquare, label: 'Campus Board',     sub: 'See what your community is talking about' },
 ]
 
 function __gs_STEPS(colors, foundationOpen) {
@@ -48,7 +49,7 @@ function __gs_STEPS(colors, foundationOpen) {
     mock: { kind: 'quickAccess', tiles },
   },
   {
-    key: 'foundation', accent: '#2563EB', Icon: FileText,
+    key: 'foundation', accent: PILLARS.foundation.color, Icon: FileText,
     title: 'Foundation Blueprint', tagline: 'Your Profile Builders',
     body: 'Every career document you need: CV, cover letter, LinkedIn, portfolio, application answers, interview prep, personal statements. Built with you, then reviewed by a real trained Campus Handler before it ever reaches you, not AI output on its own, real human review.',
     chips: [
@@ -57,7 +58,7 @@ function __gs_STEPS(colors, foundationOpen) {
     ],
   },
   {
-    key: 'foundation-detail', accent: '#2563EB', Icon: FileText,
+    key: 'foundation-detail', accent: PILLARS.foundation.color, Icon: FileText,
     title: 'How a document gets built', tagline: 'One question at a time',
     body: "Each service is a short, guided questionnaire, not a blank page. Answer a few focused questions and a real Campus Handler reviews and polishes the result before it reaches you. Your answers also build your Evidence Bank, a bank of stories and achievements you can draw on again for future documents.",
     mock: {
@@ -69,13 +70,13 @@ function __gs_STEPS(colors, foundationOpen) {
     },
   },
   {
-    key: 'elevation', accent: '#16A34A', Icon: Compass,
+    key: 'elevation', accent: PILLARS.elevation.color, Icon: TrendingUp,
     title: 'Elevation Blueprint', tagline: 'Coaches, one enquiry away',
     body: 'Browse coaches across fitness, academics, finance and marketing. Every coach profile follows the same layout: pricing, a full bio, services, and a clear way to reach them.',
     chips: ['All Coaches', 'Fitness', 'Academic Grinds', 'Finance', 'Marketing'],
   },
   {
-    key: 'elevation-detail', accent: '#16A34A', Icon: Compass,
+    key: 'elevation-detail', accent: PILLARS.elevation.color, Icon: TrendingUp,
     title: 'A coach profile, up close', tagline: 'Sample profile',
     body: NATIVE_NEUTRAL_BILLING
       ? "Every coach page shows a full bio and their services, then a quick way to send them a message."
@@ -91,13 +92,13 @@ function __gs_STEPS(colors, foundationOpen) {
     },
   },
   {
-    key: 'lifestyle', accent: '#A21CAF', Icon: Heart,
-    title: 'Lifestyle Blueprint', tagline: 'Student life, sorted',
-    body: 'Real discounts from verified local partners, browsable as a grid or on a map. Plus a categorised mental health and wellbeing directory, and the budgeting tools most students never get taught.',
+    key: 'lifestyle', accent: PILLARS.lifestyle.color, Icon: Heart,
+    title: 'Lifestyle Blueprint', tagline: 'Life, sorted',
+    body: 'Real discounts from verified local partners, browsable as a grid or on a map. Plus a categorised mental health and wellbeing directory, and the budgeting tools most people never get taught.',
     chips: ['Health & Fitness', 'Beauty & Grooming', 'Fashion', 'Food & Drink', 'Creative & Services'],
   },
   {
-    key: 'lifestyle-detail', accent: '#A21CAF', Icon: Heart,
+    key: 'lifestyle-detail', accent: PILLARS.lifestyle.color, Icon: Heart,
     title: 'Partners near you', tagline: 'Grid or map view',
     body: 'Filter by category, switch between a grid and a map, then tap through to a full listing with the discount details and how to claim it.',
     mock: {
@@ -109,9 +110,9 @@ function __gs_STEPS(colors, foundationOpen) {
     },
   },
   {
-    key: 'campus', accent: '#C2660B', Icon: Building2,
-    title: 'Campus Connect', tagline: 'Your own college, in one place',
-    body: 'Fourteen real boards for your own college, each with its own full board page: Accommodation, Campus Events, Study Groups, Lost & Found, Clubs & Societies, Carpooling, Project Collaboration and more. Browse, post, and reply right there.',
+    key: 'campus', accent: PILLARS.campus.color, Icon: Building2,
+    title: 'Campus Connect', tagline: 'Your own community, in one place',
+    body: 'Fourteen real boards for your own community, each with its own full board page: Accommodation, Campus Events, Study Groups, Lost & Found, Clubs & Societies, Carpooling, Project Collaboration and more. Browse, post, and reply right there.',
     mock: {
       kind: 'cards',
       items: [
@@ -121,19 +122,19 @@ function __gs_STEPS(colors, foundationOpen) {
     },
   },
   {
-    key: 'course', accent: '#0369A1', Icon: Globe,
-    title: 'Course Connect', tagline: 'Cross-Ireland student network',
-    body: 'Nine live tools spanning every Irish institution, not just your own: Course Boards, Notes Exchange, Study Groups, Module Q&A, Exam Resources, a cross-institution Resource Finder, Industry Discussions, College Reviews, and Project Collaboration.',
+    key: 'course', accent: PILLARS.course.color, Icon: PILLARS.course.Icon,
+    title: 'Course Connect', tagline: 'One course of life, across Ireland',
+    body: 'Nine live tools open to everyone in Ireland, not just your own community: Course Boards, Notes Exchange, Study Groups, Module Q&A, Exam Resources, a cross-institution Resource Finder, Industry Discussions, College Reviews, and Project Collaboration.',
     mock: {
       kind: 'cards',
       items: [
         { title: 'Notes Exchange', sub: 'Share and find notes by module' },
-        { title: 'Module Q&A', sub: 'Ask questions, get answers from your course' },
+        { title: 'Module Q&A', sub: 'Ask questions, get answers from people who have been there' },
       ],
     },
   },
   {
-    key: 'budgeting', accent: '#B45309', Icon: Calculator,
+    key: 'budgeting', accent: colors.goldDeep, Icon: Calculator,
     title: 'Budgeting', tagline: 'Your financial companion, not a Blueprint',
     body: 'A standalone tool, not one of the five pillars. Track what you spend and plan your term under Budget, see every real Irish grant and scheme you might qualify for under Grants & Schemes, and read the plain investing basics under Investment.',
     mock: {
@@ -145,7 +146,7 @@ function __gs_STEPS(colors, foundationOpen) {
     },
   },
   {
-    key: 'adboard', accent: '#7C3AED', Icon: Tag,
+    key: 'adboard', accent: colors.navy, Icon: Tag,
     title: 'Ad Board', tagline: 'Not one of the five pillars, four things in one place',
     body: 'The Weekly Blueprint, a 13-section magazine you flip through, not scroll: deals, coach spotlights, campus events and student stories, new every week. A Blog, a Marketplace to buy, sell, or offer a skill, and the live Ad Board itself, where anyone can post a listing for review.',
     mock: {
@@ -159,12 +160,12 @@ function __gs_STEPS(colors, foundationOpen) {
   {
     key: 'messages', accent: colors.goldDeep, Icon: MessageSquare,
     title: 'Messages & Directory', tagline: 'Stay connected',
-    body: "Chat with people you've connected with on Campus Connect and Course Connect boards in Messages. The Directory lets you browse other students by course, university and interest.",
+    body: "Chat with people you've connected with on Campus Connect and Course Connect boards in Messages. The Directory lets you browse other members by interest.",
     mock: {
       kind: 'cards',
       items: [
         { title: 'Messages', sub: 'Chat with people you’ve connected with on boards' },
-        { title: 'Directory', sub: 'Browse other students by course and interest' },
+        { title: 'Directory', sub: 'Browse other members by interest' },
       ],
     },
   },
@@ -409,7 +410,7 @@ export default function BlueprintTourScreen({ mode = 'first-launch', onFinish })
             </View>
           )}
           <Text style={styles.cardTitle}>{step.title}</Text>
-          {step.tagline && <Text style={[styles.cardTagline, { color: step.accent }]}>{step.tagline}</Text>}
+          {step.tagline && <Text style={[styles.cardTagline, { color: colors.textSecondary }]}>{step.tagline}</Text>}
           <Text style={styles.cardBody}>{step.body}</Text>
 
           {step.chips && (
