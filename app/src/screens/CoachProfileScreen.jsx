@@ -726,7 +726,6 @@ function __gs_styles(colors) {
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   body: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 23 },
   quote: { borderWidth: 1, borderRadius: radius.card, padding: 16 },
-  quoteText: { fontFamily: fonts.serifItalic, fontSize: 17, lineHeight: 25 },
   crossLink: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderWidth: 1, borderRadius: radius.card, paddingHorizontal: 14, paddingVertical: 10 },
   // Explicit flex:1 (not just contentContainerStyle) so the ScrollView
   // reliably fills the space below the fixed navy header on native — without
