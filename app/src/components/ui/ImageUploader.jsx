@@ -80,8 +80,9 @@ export default function ImageUploader({
   // ── Pick ────────────────────────────────────────────────────────────────────
 
   async function pickImage() {
-    // Request media library permission on native
-    if (Platform.OS !== 'web') {
+    // iOS asks for the photo library. Android uses the system photo picker, which needs
+    // no permission (the build declares no photo permission, Google Play photo policy).
+    if (Platform.OS === 'ios') {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
       if (status !== 'granted') {
         Alert.alert(
