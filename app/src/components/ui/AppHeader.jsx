@@ -30,9 +30,11 @@ export default function AppHeader({
   // Three icons sit on the right, so the sides must stay equal to keep the
   // wordmark truly centred. Phone widths get a slightly tighter button so the
   // wordmark never truncates at 360px.
-  const btn = width >= 380 ? 40 : 36
+  // Looks audit: at 320 wide the wordmark still clipped ('UniBlue...'), so the
+  // narrowest phones get a smaller wordmark and tighter buttons.
+  const btn = width >= 380 ? 40 : width >= 340 ? 36 : 34
   const side = btn * 3
-  const wordSize = width >= 380 ? 22 : 20
+  const wordSize = width >= 380 ? 22 : width >= 340 ? 20 : 17
 
   const search = onSearch || (() => openInHomeStack(navigation, 'Search'))
   const calendar = onCalendar || (() => openInHomeStack(navigation, 'Calendar'))
@@ -56,7 +58,7 @@ export default function AppHeader({
         accessibilityRole="button"
         accessibilityLabel="UniBlueprint, go to Home"
       >
-        <Text style={[s.wordmark, { color: colors.textPrimary, fontSize: wordSize }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>UniBlueprint</Text>
+        <Text style={[s.wordmark, { color: colors.textPrimary, fontSize: wordSize }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>UniBlueprint</Text>
       </TouchableOpacity>
 
       <View style={[s.side, s.right, { width: side }]}>

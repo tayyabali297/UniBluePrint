@@ -36,8 +36,9 @@ export default function StoryRail({ navigation, name }) {
   // Foundation is left out while it is closed on iOS and Android.
   const pillarKeys = usePillarOrder(['compass'])
   const count = pillarKeys.length + 1 // Budget comes last
-  // Size the items to fit, never narrower than 52 (the row then scrolls) or wider than 66.
-  const item = Math.max(52, Math.min(66, Math.floor((width - SIDE * 2 - GAP * (count - 1)) / count)))
+  // Size the items to fit, never narrower than 44 (the row then scrolls) or wider than 66.
+  // Looks audit: was 52, which pushed Budget off the edge at 320 wide.
+  const item = Math.max(44, Math.min(66, Math.floor((width - SIDE * 2 - GAP * (count - 1)) / count)))
   const ring = Math.min(62, item - 2)
   const s = getStyles(colors, item, ring)
 
@@ -92,7 +93,7 @@ function getStyles(colors, item, ring) {
     row: { paddingHorizontal: SIDE, gap: GAP },
     item: { width: item, alignItems: 'center' },
     ring: {
-      width: ring, height: ring, borderRadius: ring / 2, borderWidth: 2,
+      width: ring, height: ring, borderRadius: ring / 2, borderWidth: 1.5,
       alignItems: 'center', justifyContent: 'center',
     },
     label: { fontFamily: fonts.sansMedium, fontSize: 10.5, color: colors.textSecondary, marginTop: 10, textAlign: 'center', width: item + 12, marginHorizontal: -6, flexShrink: 0 },
