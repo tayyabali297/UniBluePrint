@@ -16,3 +16,14 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     detectSessionInUrl: false,
   },
 })
+
+// A realtime channel with a name that is new every time. supabase.channel(name)
+// hands back the SAME channel object while an older one with that name is still
+// being removed, and adding listeners to an already subscribed channel throws.
+// That crashed a screen when it was closed and reopened quickly. Use this
+// instead of supabase.channel() in any screen or hook that can mount again.
+let channelCounter = 0
+export function uniqueChannel(name) {
+  channelCounter += 1
+  return supabase.channel(`${name}-${Date.now().toString(36)}-${channelCounter}`)
+}

@@ -38,6 +38,10 @@ function isGalleryPath() {
   try { return typeof window !== 'undefined' && window.location.pathname.startsWith('/__cards') } catch { return false }
 }
 
+// DEV ONLY (web dev server): lets browser tests drive navigation from the console,
+// for example window.__nav.navigate('Home', { screen: 'Notifications' }).
+if (__DEV__ && Platform.OS === 'web' && typeof window !== 'undefined') window.__nav = navigationRef
+
 // Alert.alert does nothing on the web build. This gives it a browser fallback.
 installWebAlert()
 

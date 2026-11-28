@@ -10,7 +10,7 @@ import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
-import { supabase } from '../lib/supabase'
+import { supabase, uniqueChannel } from '../lib/supabase'
 import { goToRelatedEntity } from '../lib/notificationRouting'
 import ErrorState from '../components/ui/ErrorState'
 import SlowLoad from '../components/ui/SlowLoad'
@@ -220,8 +220,7 @@ export default function NotificationsScreen({ navigation }) {
   // screen focus.
   useEffect(() => {
     if (!user?.id) return
-    const channel = supabase
-      .channel(`notifications-${user.id}`)
+    const channel = uniqueChannel(`notifications-${user.id}`)
       .on('postgres_changes', {
         event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${user.id}`,
       }, payload => {

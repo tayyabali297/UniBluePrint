@@ -2,7 +2,7 @@ import { unregisterPushTokenAsync } from '../lib/pushNotifications'
 import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
 import { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react'
 import { AppState } from 'react-native'
-import { supabase } from '../lib/supabase'
+import { supabase, uniqueChannel } from '../lib/supabase'
 import { DEFAULT_USER_TYPE, isValidUserType } from '../constants/userTypes'
 import { MAX_INTERESTS, MAX_CUSTOM_INTEREST_LENGTH } from '../data/interests'
 import { SITE_URL } from '../constants/site'
@@ -90,8 +90,7 @@ export function AuthProvider({ children }) {
       subChannelRef.current = null
     }
     if (!userId) return
-    subChannelRef.current = supabase
-      .channel(`subscription-changes-${userId}`)
+    subChannelRef.current = uniqueChannel(`subscription-changes-${userId}`)
       .on('postgres_changes', {
         event: '*', schema: 'public', table: 'subscriptions', filter: `user_id=eq.${userId}`,
       }, async payload => {
@@ -113,6 +112,13 @@ export function AuthProvider({ children }) {
         setProfileLoading(false)
         setSubscriptionLoading(false)
       }
+    }).catch(() => {
+      // A storage read failure must not leave the app on the loading screen
+      // for good. Fall through to the signed out screens.
+      setUser(null)
+      setLoading(false)
+      setProfileLoading(false)
+      setSubscriptionLoading(false)
     })
 
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -175,7 +181,12 @@ export function AuthProvider({ children }) {
     // Stop this phone getting the account's pushes. Must run while still signed in.
     await unregisterPushTokenAsync()
     const { error } = await supabase.auth.signOut()
-    if (error) throw error
+    if (error) {
+      // The server call can fail (offline, a rate limit). Signing out must
+      // still work on this phone, so clear the local session instead.
+      const { error: localError } = await supabase.auth.signOut({ scope: 'local' })
+      if (localError) throw localError
+    }
   }
 
   async function resetPassword(email) {

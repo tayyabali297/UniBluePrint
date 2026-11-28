@@ -47,6 +47,9 @@ export function getBlockedIds() {
 // Loads the people this user has blocked. Quiet on failure.
 export async function refreshBlockedIds(userId) {
   if (!userId) { blocked = new Set(); loadedFor = null; emit(); return blocked }
+  // A different person on this phone must never inherit the last person's list,
+  // even if this load fails.
+  if (loadedFor && loadedFor !== userId) { blocked = new Set(); loadedFor = null; emit() }
   try {
     const { data, error } = await supabase.from('blocked_users').select('blocked_id').eq('blocker_id', userId)
     if (!error && Array.isArray(data)) {

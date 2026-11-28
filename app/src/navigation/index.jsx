@@ -325,6 +325,13 @@ function DirectoryStack() {
   )
 }
 
+// A real component (not an inline render callback) so the hook below is a
+// legal hook call.
+function BlueprintTourReplay({ navigation }) {
+  const safeGoBack = useSafeGoBack(navigation)
+  return <BlueprintTourScreen mode="replay" onFinish={safeGoBack} />
+}
+
 function ProfileStack() {
   return (
     <Stack.Navigator screenOptions={noHeader}>
@@ -337,12 +344,7 @@ function ProfileStack() {
       <Stack.Screen name="ParentInfo"   component={ParentInfoScreen}  />
       <Stack.Screen name="Settings"     component={SettingsScreen}    />
       <Stack.Screen name="BlockedMembers" component={BlockedMembersScreen} />
-      <Stack.Screen name="BlueprintTour" options={{ gestureEnabled: false }}>
-        {({ navigation }) => {
-          const safeGoBack = useSafeGoBack(navigation)
-          return <BlueprintTourScreen mode="replay" onFinish={safeGoBack} />
-        }}
-      </Stack.Screen>
+      <Stack.Screen name="BlueprintTour" component={BlueprintTourReplay} options={{ gestureEnabled: false }} />
     </Stack.Navigator>
   )
 }
