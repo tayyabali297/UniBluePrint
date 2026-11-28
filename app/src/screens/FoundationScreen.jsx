@@ -390,7 +390,8 @@ export default function FoundationScreen({ navigation, route }) {
           <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>Reference Desk</Text>
           <Text style={styles.sectionSub}>Powered by our partner, CourseCompass</Text>
           <View style={styles.list}>
-            {CC_TOOLS.map(({ name, icon: Icon, url, desc, screen }) => (
+            {/* iOS and Android: only the in-app Course Compass screen. The assessments and the bundle are sold on coursecompass.ie, so they are not linked from the app. */}
+            {CC_TOOLS.filter(t => !IS_NATIVE || t.screen).map(({ name, icon: Icon, url, desc, screen }) => (
               <TouchableOpacity
                 key={name}
                 style={styles.rowCard}
