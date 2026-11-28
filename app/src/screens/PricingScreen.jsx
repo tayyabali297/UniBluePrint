@@ -195,9 +195,7 @@ export default function PricingScreen({ navigation }) {
 
             {currentPlan === 'pro' ? (
               <CurrentPlanPill />
-            ) : IS_IOS ? (
-              <Text style={styles.iosManageNote}>Manage your plan on uniblueprint.ie</Text>
-            ) : (
+            ) : IS_IOS ? null : (
               <TouchableOpacity style={styles.ctaBtn} activeOpacity={0.85} onPress={openWebsitePricing}>
                 <Text style={styles.ctaBtnText}>Get Pro</Text>
               </TouchableOpacity>
@@ -228,9 +226,7 @@ export default function PricingScreen({ navigation }) {
 
             {currentPlan === 'premium' ? (
               <CurrentPlanPill light />
-            ) : IS_IOS ? (
-              <Text style={styles.iosManageNoteLight}>Manage your plan on uniblueprint.ie</Text>
-            ) : (
+            ) : IS_IOS ? null : (
               <TouchableOpacity style={styles.ctaBtnLight} activeOpacity={0.85} onPress={openWebsitePricing}>
                 <Text style={styles.ctaBtnLightText}>Get Premium</Text>
               </TouchableOpacity>
@@ -247,11 +243,12 @@ export default function PricingScreen({ navigation }) {
           ))}
         </View>
 
-        <Text style={styles.footNote}>
-          {IS_IOS
-            ? 'Manage your plan on uniblueprint.ie.'
-            : 'UniBlueprint is not currently VAT-registered, so VAT is not charged. Pro and Premium purchases are completed on uniblueprint.ie.'}
-        </Text>
+        {/* iOS and Android: no steering to the website, so no footnote (store payment rules). */}
+        {!IS_IOS && (
+          <Text style={styles.footNote}>
+            UniBlueprint is not currently VAT-registered, so VAT is not charged. Pro and Premium purchases are completed on uniblueprint.ie.
+          </Text>
+        )}
       </ScrollView>
     </View>
   )

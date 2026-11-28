@@ -241,9 +241,6 @@ function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
               <Text style={styles.postPageCtaText}>Upgrade to Pro</Text>
             </TouchableOpacity>
           )}
-          {!isPro && NATIVE_NEUTRAL_BILLING && (
-            <Text style={[styles.postPageBody, { fontSize: 12.5, opacity: 0.7 }]}>Manage your plan on uniblueprint.ie</Text>
-          )}
           <View style={{ flex: 1 }} />
         </LinearGradient>
       )

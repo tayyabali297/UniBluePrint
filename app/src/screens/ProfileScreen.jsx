@@ -63,7 +63,7 @@ export default function ProfileScreen({ navigation }) {
     : (isPro || isComplimentaryPro)
       ? 'Thanks for being a member.'
       : NATIVE_NEUTRAL_BILLING
-        ? 'Your plan is managed on uniblueprint.ie.'
+        ? 'You are on the Free plan.'
         : 'Try Pro free. Services are half price during the trial.'
 
   useEffect(() => {
