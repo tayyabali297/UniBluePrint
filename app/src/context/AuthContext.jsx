@@ -113,6 +113,13 @@ export function AuthProvider({ children }) {
         setProfileLoading(false)
         setSubscriptionLoading(false)
       }
+    }).catch(() => {
+      // A storage read failure must not leave the app on the loading screen
+      // for good. Fall through to the signed out screens.
+      setUser(null)
+      setLoading(false)
+      setProfileLoading(false)
+      setSubscriptionLoading(false)
     })
 
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -175,7 +182,12 @@ export function AuthProvider({ children }) {
     // Stop this phone getting the account's pushes. Must run while still signed in.
     await unregisterPushTokenAsync()
     const { error } = await supabase.auth.signOut()
-    if (error) throw error
+    if (error) {
+      // The server call can fail (offline, a rate limit). Signing out must
+      // still work on this phone, so clear the local session instead.
+      const { error: localError } = await supabase.auth.signOut({ scope: 'local' })
+      if (localError) throw localError
+    }
   }
 
   async function resetPassword(email) {
