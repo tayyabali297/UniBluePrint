@@ -105,7 +105,7 @@ const PATH_CONTENT = {
 // three honest, unsourced-figure-free stats instead (all 32 counties,
 // the live tool/board count below, free to join) — the same category of
 // claim Campus Connect's hero already uses.
-const LIVE_TOOL_COUNT = 9 // COURSE_FEATURES.length, all "Live now" — see below
+const LIVE_TOOL_COUNT = 9 // COURSE_FEATURES.length, all "Live now", see below
 
 // ─── Course feature products (9 total, all live) ────────────────────────────
 

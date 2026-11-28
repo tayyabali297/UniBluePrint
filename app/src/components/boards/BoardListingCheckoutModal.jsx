@@ -26,7 +26,7 @@ import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 // read, never write — until it carries created_listing_id, then fetches
 // that row.
 const POLL_INTERVAL_MS = 3000
-const POLL_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes — generous for a Checkout page, not infinite
+const POLL_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes, generous for a Checkout page, not infinite
 
 const TARGET_TABLE = { ad_board: 'ads', marketplace_skill: 'marketplace_skills' }
 

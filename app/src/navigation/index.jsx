@@ -526,7 +526,7 @@ function AppShell() {
         if (cancelled || seen) return
         timer = setTimeout(() => { if (!cancelled) setShowCoachMark(true) }, 700)
       })
-      .catch(() => {}) // fail closed — never show over a storage read error
+      .catch(() => {}) // fail closed, never show over a storage read error
     return () => { cancelled = true; clearTimeout(timer) }
   }, [user?.id])
 
@@ -592,7 +592,7 @@ export default function RootNavigator() {
     let cancelled = false
     AsyncStorage.getItem(`${TOUR_SEEN_KEY_PREFIX}${user.id}`)
       .then(v => { if (!cancelled) setTourSeen(!!v) })
-      .catch(() => { if (!cancelled) setTourSeen(true) }) // fail open — never block entry to the app over a storage read error
+      .catch(() => { if (!cancelled) setTourSeen(true) }) // fail open, never block entry to the app over a storage read error
     return () => { cancelled = true }
   }, [user?.id])
 

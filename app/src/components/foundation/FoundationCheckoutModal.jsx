@@ -32,7 +32,7 @@ import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 // There's no deep-link return trip to wire up: the app just keeps
 // checking while the student is away in the browser tab.
 const POLL_INTERVAL_MS = 3000
-const POLL_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes — generous for a Checkout page, not infinite
+const POLL_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes, generous for a Checkout page, not infinite
 
 function formatEuro(cents) {
   return `€${(cents / 100).toFixed(2)}`

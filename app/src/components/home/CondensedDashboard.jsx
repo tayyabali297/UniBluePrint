@@ -169,9 +169,9 @@ export default function CondensedDashboard({
             label="Membership"
             value={
               isComplimentaryPro
-                ? 'Complimentary Pro — active'
+                ? 'Complimentary Pro: active'
                 : isPro
-                  ? (subscriptionTier === 'pro_annual' ? 'Premium — active' : 'Pro — active')
+                  ? (subscriptionTier === 'pro_annual' ? 'Premium: active' : 'Pro: active')
                   : 'Free'
             }
           />

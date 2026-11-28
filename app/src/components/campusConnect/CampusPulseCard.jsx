@@ -161,7 +161,7 @@ export default function CampusPulseCard({ navigation }) {
         style={styles.input}
         value={draft}
         onChangeText={v => setDraft(v.slice(0, MAX_LENGTH))}
-        placeholder="Share a quick take — a line or two is plenty..."
+        placeholder="Share a quick take. A line or two is plenty."
         placeholderTextColor={colors.light}
         multiline
         textAlignVertical="top"
@@ -183,7 +183,7 @@ export default function CampusPulseCard({ navigation }) {
       {myResponse && (
         <View style={styles.myResponseNote}>
           <Check size={11} color={colors.success} strokeWidth={2.4} />
-          <Text style={styles.myResponseNoteText}>You've shared your take this week — edit it any time above.</Text>
+          <Text style={styles.myResponseNoteText}>You've shared your take this week. Edit it any time above.</Text>
         </View>
       )}
 
@@ -198,7 +198,7 @@ export default function CampusPulseCard({ navigation }) {
         </View>
       )}
       {responses.length === 0 && (
-        <Text style={styles.emptyText}>No responses yet — be the first to share.</Text>
+        <Text style={styles.emptyText}>No responses yet. Be the first to share.</Text>
       )}
 
       <TouchableOpacity

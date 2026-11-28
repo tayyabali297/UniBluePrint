@@ -55,7 +55,7 @@ export const FEATURED_DEALS = [
   { id: 'kelan',             productLabel: 'Photo & Video Package' },
 ]
   .map(d => ({ ...d, partner: PARTNERS.find(p => p.id === d.id) }))
-  .filter(d => d.partner) // defensive — never render a tile for an id that moved/was removed
+  .filter(d => d.partner) // defensive, never render a tile for an id that moved/was removed
 
 export const HERO = FEATURED_DEALS[0]
 export const GRID = FEATURED_DEALS.slice(1)

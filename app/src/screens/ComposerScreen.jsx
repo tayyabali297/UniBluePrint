@@ -56,7 +56,7 @@ import ImageStrip from '../components/feed/ImageStrip'
 //   initialMood  - pre-selected mood id (Take only)
 
 const MAX_BYTES = 10 * 1024 * 1024 // 10MB, per the Snapshot/Post dropzone copy
-const MAX_VIDEO_BYTES = 50 * 1024 * 1024 // 50MB — a short clip, not a full video upload
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024 // 50MB, a short clip, not a full video upload
 const CLIP_TYPES = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' }
 const MAX_DIM = 1600
 const MAX_CLIP_SECONDS = 60
@@ -207,7 +207,7 @@ export default function ComposerScreen({ navigation, route }) {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Videos,
       quality: 1,
-      videoMaxDuration: MAX_CLIP_SECONDS, // best-effort — honoured on iOS, ignored on Android/web
+      videoMaxDuration: MAX_CLIP_SECONDS, // best-effort, honoured on iOS, ignored on Android/web
     })
     if (result.canceled || !result.assets?.length) return
     const asset = result.assets[0]
