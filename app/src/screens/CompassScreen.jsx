@@ -394,17 +394,23 @@ export default function CompassScreen({ navigation, route }) {
           )}
 
           {/* ── Individual tools ── */}
-          <View style={[s.toolsHeader, { marginTop: spacing.xl }]}>
-            <Text style={s.toolsEyebrow}>ALL TOOLS</Text>
-            <Text style={s.toolsTitle}>{TOOLS.length} tools, one platform</Text>
-            <Text style={s.freeIntro}>
-              Each is a short assessment or builder on CourseCompass. Tap one to open it in your browser and get started.
-            </Text>
-          </View>
+          {/* iOS and Android: these assessments are bought on coursecompass.ie, so the
+              app does not link to them (store payment rules). The free tools below stay. */}
+          {!IS_IOS && (
+            <>
+              <View style={[s.toolsHeader, { marginTop: spacing.xl }]}>
+                <Text style={s.toolsEyebrow}>ALL TOOLS</Text>
+                <Text style={s.toolsTitle}>{TOOLS.length} tools, one platform</Text>
+                <Text style={s.freeIntro}>
+                  Each is a short assessment or builder on CourseCompass. Tap one to open it in your browser and get started.
+                </Text>
+              </View>
 
-          <View style={{ gap: 16 }}>
-            {TOOLS.map(tool => <ToolCard key={tool.key} tool={tool} />)}
-          </View>
+              <View style={{ gap: 16 }}>
+                {TOOLS.map(tool => <ToolCard key={tool.key} tool={tool} />)}
+              </View>
+            </>
+          )}
 
           {/* ── Free tools ── */}
           <View style={[s.toolsHeader, { marginTop: spacing.xl }]}>

@@ -30,3 +30,19 @@ Already in the policy from the earlier update (no change needed): calendar, came
 3. **Awards rules.** If prizes or promotion are ever added, a separate promotion terms page will be needed.
 4. **Placement policies and agreement** are not changed here.
 5. After approval, change the "Last updated" line on both pages and align the store privacy answers.
+
+## Added on 28 November 2026 (policy audit), for Legal to confirm
+
+Files: `src/pages/legal/TermsPage.jsx`, `PrivacyPage.jsx`, `DeleteAccountPage.jsx` and the new `ChildSafetyPage.jsx`. These were made to match the app as built. They are not final legal wording.
+
+| Where | Change | Why |
+| --- | --- | --- |
+| Terms 7 | Coach sessions are agreed with the coach. In the iOS and Android apps a member reads a profile and sends an enquiry. Booking for in person coaching opens uniblueprint.ie. Old text said "confirmed via in-app booking" | Native has no in app booking |
+| Terms 8.4 | New line on Lifestyle discount cards: a UBP card is not a bank or payment card, the member code is a display code made on the phone, partners set their own offers, following a partner or coach is private | Store reviewers ask what the card is |
+| Terms 15 | Deleting an account is immediate and cannot be undone, a paid plan is cancelled on deletion, refunds follow the Refund Policy. Old text said closing the account left the plan running to the end of the period | The app and edge function delete at once and cancel the plan first. Legal to confirm the refund position |
+| Privacy 2 | Payments are website only. New lines for follows and for data saved only on the phone (favourite cards, deals used, hidden extras found, member codes, Foundation answers saved before ordering) | Matches the app and the Apple and Google forms |
+| Privacy 7 | The Account data retention row said "plus 2 years after closure". It now says deleted when you delete your account. The paragraph says uploaded files are deleted straight away and leave backups within 30 days | The app deletes the account and files at once. The old row contradicted that. Legal to choose the period if some account data must be kept |
+| Delete account page | Lists Live moments, calendar events, award votes, time capsule notes, bill splits, follows and uploaded files. Notes that some data stays on the phone only | Google reads this page |
+| New page `/child-safety` | Zero tolerance statement, 18 plus gate, how to report in the app and by email, what we do with a report, 999 or 112 for immediate danger. Says we report child sexual abuse material to the relevant authorities where the law requires it | Google Play child safety standards declaration for social apps. Legal to read every line, especially the reporting sentence and who the named contact is |
+
+Also for Legal: Ad Board placements say they are unpaid with a possible bonus. Confirm that is allowed for the roles listed.

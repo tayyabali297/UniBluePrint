@@ -11,6 +11,7 @@ import { PARTNERS } from '../data/lifestylePartners'
 import { getCardConfig, endsTag } from '../data/partnerCards'
 import { usePartnerContact } from '../hooks/usePartnerContact'
 import { useBrandFollow } from '../hooks/useBrandFollow'
+import ReportLink from '../components/safety/ReportLink'
 import { useWallet } from '../lib/walletStore'
 import { cleanCopy } from '../lib/plainCopy'
 import { fonts } from '../constants/theme'
@@ -134,6 +135,7 @@ export default function PartnerProfileScreen({ navigation, route }) {
       {partner ? (
         <ScrollView testID="profile-scroll" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
           <PartnerProfileView partner={partner} onOpenCard={pid => navigation.navigate('Lifestyle', { highlightId: pid })} />
+          <ReportLink target={{ contentType: 'lifestyle_partner', contentId: partner.id, noun: 'partner profile' }} />
         </ScrollView>
       ) : (
         <Text style={{ fontFamily: fonts.sans, fontSize: 15, color: colors.textSecondary, padding: 20 }}>We could not find that partner.</Text>

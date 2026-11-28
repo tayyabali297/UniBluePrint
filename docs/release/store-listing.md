@@ -1,6 +1,6 @@
 # UniBlueprint store listing pack
 
-For the Apple App Store and Google Play. Target launch: 26 December 2026. Last checked against the app on 25 November 2026.
+For the Apple App Store and Google Play. Target launch: 26 December 2026. Last checked against the app as built on 28 November 2026 (policy audit, see `audit-compliance.md`).
 
 Read this first:
 
@@ -10,6 +10,10 @@ Read this first:
   * Priority events and tickets. Hidden until the remote flag `priority_enabled` is on, and its database tables are not applied yet.
   * Foundation (career documents). Do not describe it in the store text. See the founder decision in `store-readiness.md` about hiding it for review (`foundation_visible`).
   * Kobo, ScoutByRohi style "beta" partner tiles and every "coming soon" tile. They are hidden by the remote flag `coming_soon_tiles` (off).
+  * The Follow button on partner and coach profiles. Hidden until the remote flag `partner_follow_enabled` is on and migration `20261127100000` is applied.
+  * Any mention of the six hidden extras on the discount cards. They are cosmetic and explained in the reviewer notes (section 10), not in the public text.
+  * Any wording that makes a UBP discount card sound like a bank card, a payment card or a wallet pass. It is a discount card with a member code. It cannot pay for anything. Never write "Apple Wallet", "Google Wallet", "card number" or "pay".
+  * Any price, plan, trial, discount code or link to buy. This includes the words Pro, Premium, subscribe and upgrade.
 * Awards voting and the Note to your 2027 self need migrations `20261124000000` and `20261124100000` applied first. Their lines are marked below. Remove a line if its migration is not applied on the day you submit.
 * The reviewer email is appreview@uniblueprint.ie. `REVIEWER_PASSWORD` is a placeholder. Fill it in yourself when you paste the notes into the consoles. Never commit real credentials.
 
@@ -65,7 +69,7 @@ student,apprentice,college,Ireland,campus,community,coaching,deals,budget,calend
 
 ## 4. Full description (launch version)
 
-Use this for iOS and for the Google Play full description. About 2,300 characters (2,325 with spaces), well under the 4,000 limit. Foundation, Priority, plans and prices are left out on purpose.
+Use this for iOS and for the Google Play full description. About 2,600 characters, well under the 4,000 limit. Foundation, Priority, plans and prices are left out on purpose.
 
 ```
 UniBlueprint is for students, apprentices and young workers across Ireland.
@@ -94,10 +98,10 @@ AD BOARD
 Read the Weekly Blueprint magazine and this week's blogs. Browse jobs, tutors and things for sale from people like you. Post your own listing.
 
 ELEVATION
-Find coaches in fitness, academic grinds, finance and marketing. Read their profiles and send a message.
+Meet coaches in fitness, academic grinds, finance and marketing. Swipe through the featured coaches, read their profiles, see who is taking clients and send a message.
 
 LIFESTYLE
-Offers from Irish partners, mental health and wellbeing support, and a budgeting tool built around what life really costs.
+Collect discount cards from Irish partners. Open a card to see the offer, show your member code or QR at the till, save your favourites and get directions. A UBP card is a discount card. It cannot be used to pay. You will also find mental health and wellbeing support, and a budgeting tool built around what life really costs.
 
 EXPLORE
 Scholarships, support services, societies and a freshers guide in one place. Write a note to your 2027 self and open it on 1 January.
@@ -128,7 +132,7 @@ Apple note on Foundation in January: Foundation orders are website only on iOS a
 ## 5. What's new (version 1.0.0)
 
 ```
-Welcome to UniBlueprint. Share with Course Connect and Campus Connect, plan your week in the calendar, split a bill with friends and read the Weekly Blueprint.
+Welcome to UniBlueprint. Share with Course Connect and Campus Connect, collect discount cards from Irish partners, plan your week in the calendar, split a bill with friends and read the Weekly Blueprint.
 ```
 
 ---
@@ -160,6 +164,10 @@ Apple changed this questionnaire in 2025 and may reword it again. Pick the close
 | Alcohol, tobacco or drug references | None in our content |
 | Gambling, simulated gambling, contests | None. The UBP Awards are a free public vote with no prize, so answer No to contests. If the form disagrees, answer Yes and say "free vote, no prize". |
 | Made for Kids | No |
+| In app purchases, loot boxes | None. The app sells nothing |
+| Location sharing with other users | None |
+
+Apple also asks whether the app has features that connect people. Answer yes for messaging, user generated content and discovery of other members, and 18+ for the minimum age. Apple may have reworded these questions since this was written. If a label differs, pick the nearest and keep the final rating at 18+.
 
 ### Google Play (IARC content rating and target audience)
 
@@ -176,7 +184,7 @@ Apple changed this questionnaire in 2025 and may reword it again. Pick the close
 | Violence or sexual content | No |
 | Financial features | No payments, loans, trading or crypto in the app. There is a budgeting tool, a split the bill tracker (tracking only, no money moves) and a grants and schemes guide. Pick "None" or the closest "Other" option. No investing product and no financial promotions. The Budgeting investment tab is education with a risk warning and a link to a finance coach. |
 | Government app | No |
-| Health app | Not a medical app. The Lifestyle section lists helplines and wellbeing tips and says "Not medical advice". Fill the Health apps declaration for the wellbeing content if the form asks. |
+| Health app | Not a medical app. The Lifestyle section lists helplines and wellbeing tips and says "Not medical advice". Fill the Health apps declaration for the wellbeing content if the form asks. See section 12. |
 | News app | No |
 
 ---
@@ -194,7 +202,7 @@ Tracking: **No.** We do not track people across other companies' apps or website
 | Identifiers: User ID | Yes | Yes | No | App functionality |
 | Identifiers: Device ID (push notification token) | Yes | Yes | No | App functionality |
 | User content: Photos or videos (profile picture, post photos, clips, Live camera moments) | Yes | Yes | No | App functionality |
-| User content: Other user content (posts, comments, listings, profile text, the member's own calendar events and calendar names, award votes, time capsule notes, Live captions) | Yes | Yes | No | App functionality |
+| User content: Other user content (posts, comments, listings, profile text, the member's own calendar events and calendar names, award votes, time capsule notes, Live captions, people followed and, when the Follow flag is on, partners and coaches followed) | Yes | Yes | No | App functionality |
 | User content: Emails or text messages (chat messages between members) | Yes | Yes | No | App functionality |
 | Usage data: Product interaction (which partner cards and offers a member opens) | Yes | Yes | No | App functionality |
 | Financial info: Other financial info (budget goals and bill split entries the member types in. Tracking only, no payments) | Yes | Yes | No | App functionality |
@@ -206,7 +214,11 @@ Not collected:
 * **Location.** Asked only when you tap Find Near Me on the partner map, when the app is open. Read on the phone to sort pins by distance. It is not sent to our servers or stored, so it is not "collected" under Apple's definition. If you ever send it to a server, add Precise location here and in `app/app.config.js`.
 * **Phone calendar.** The Calendar can read this phone's calendar after a plain explainer and only for the calendars the person picks (read only). Events are read on the phone each time and are never sent to our servers. Events a member types in, or brings in from a pasted calendar link (.ics, fetched by the phone), are saved to their own account, are private to them, and fall under Other user content above. No reminders access is requested.
 * **Camera.** Used only inside Live. The photo the member takes is uploaded as a Live moment (Photos or videos above). No microphone is used.
+* **Saved on the phone only, never sent.** Favourite discount cards, deals marked as used, the count of hidden extras found, and member codes (worked out on the phone from the account id and the partner, never uploaded). Foundation answers saved before ordering are also kept on the phone. These are not collected.
+* **Motion.** The card tilt and shake effects are switched off in the code. The motion permission and the step counter are removed from the build (`expo-sensors` plugin with `motionPermission: false`, Android `ACTIVITY_RECOGNITION` blocked).
 * Contacts, health and fitness, browsing history, search history, purchases, advertising data, sensitive info.
+
+Check before you submit: the labels above must match `src/pages/legal/PrivacyPage.jsx` and the privacy manifest in `app/app.config.js`. The manifest also lists Other diagnostic data and Crash data, which only apply when `EXPO_PUBLIC_SENTRY_DSN` is set. If you ship without Sentry, answer No to both in App Store Connect and remove them from `privacyManifests` before the build.
 
 ---
 
@@ -233,7 +245,7 @@ Data types collected. For each one: collected, not shared, required for app func
 | Photos and videos | Videos | Clips |
 | Messages | Other in-app messages | Chat messages between members |
 | Calendar | Calendar events | Events the member types in or brings in from a link are saved to their account. Events read from the phone's own calendar are read on the device only and never sent. Optional |
-| App activity | App interactions | Which partner cards and offers a member opens |
+| App activity | App interactions | Which partner cards and offers a member opens, and follows of partners and coaches when that option is on |
 | App activity | Other user generated content | Posts, comments, listings, award votes, time capsule notes |
 | App info and performance | Crash logs, Diagnostics | Only when crash reporting is switched on |
 | Device or other IDs | Device or other IDs | Push notification token |
@@ -253,7 +265,7 @@ UniBlueprint has no tolerance for objectionable content or abusive people.
 
 Filtering. Takes, Posts, Clips, comments, chat messages, listings, board posts and profile text are checked for slurs and strong profanity before they are published, in the app and again in the database.
 
-Reporting. Every place one member's content is shown to others has a Report action: feed posts, clips and takes, Live moments, comments, member profiles, Discover cards, message requests, chat messages and chats, Campus Connect and Course Connect board posts, busy spot, study room and commute buddy posts, Module Q and A, and Ad Board and Marketplace listings. A member picks a reason (Inappropriate content, Spam, Safety concern, Other), confirms, and the report goes to our team. We do not tell the person who reported.
+Reporting. Every place one member's content is shown to others has a Report action: feed posts, clips and takes, Live moments, comments, member profiles, coach profiles, partner profiles and partner cards, Discover cards, message requests, chat messages and chats, Campus Connect and Course Connect board posts, busy spot, study room and commute buddy posts, Module Q and A, and Ad Board and Marketplace listings. A member picks a reason (Inappropriate content, Spam, Safety concern, Other), confirms, and the report goes to our team. We do not tell the person who reported.
 
 Blocking. Wherever a member is shown, the Report sheet also offers Block. Blocked members cannot message the blocker, and their posts and comments are hidden from the blocker. Blocked members are listed under Profile, Settings, Blocked members, where they can be unblocked.
 
@@ -305,6 +317,16 @@ Photo library. Through the system picker when you choose a picture or clip.
 Notifications. A short question after sign in, with Not now. They are optional.
 
 Split the bill (Explore) only tracks who paid and who has settled. UniBlueprint never holds or moves money.
+
+Lifestyle discount cards. Lifestyle shows a stack of discount cards from Irish partners (the shape is a bank card shape for looks only). A UBP card is a discount card. It cannot pay for anything and holds no money. Tap a card to open it. Tap Show code or the flip button for the back of the card: how to claim, a member code and a QR code. The member code reads UBP followed by 8 numbers. It is worked out on the phone from the account and the partner and is never sent anywhere. The member shows it to the partner to claim the offer. Offers are shown as percentages or plain words. There is no Apple Wallet or Google Wallet pass.
+
+Hidden extras (Easter eggs). There are six small cosmetic surprises on the cards. They give no prize, no discount and no feature. Each one has a short on screen hint the first time it can happen. Profile shows a private Secrets found line. They are: 1 scratch the panel (or press and hold the masked code) to reveal the member code, 2 tilt the phone to see a hidden slogan, 3 double tap the partner logo for confetti, 4 shake to flip the card, 5 tap the contactless wave, 6 drag the open card down to peel it back. Tilt and shake are switched off in this build, so four are live. The counter on Profile says Secrets found, out of 6.
+
+Elevation. Coaches show as swipe cards with a photo, name, a Verified by UBP tick and a Taking clients or Nearly full tag. A coach profile has a bio, services, Get in touch and Share. There are no prices. For in person coaching only, Book a session opens uniblueprint.ie in the phone browser, where the member arranges and pays the coach for a real world one to one session. Online and digital coaching has no booking button in the app. Follow buttons on partner and coach profiles are switched off in this version.
+
+Remote switches. Some features are switched on or off from our server without a new build: Foundation visible (career documents, never orderable in the app), Priority events (hidden), UBP Awards voting (opens after 26 December 2026), Follow on partner and coach profiles (off), and Coming soon tiles (off). None of them enables a purchase, a price or a link to buy in the iOS or Android app. We list them here so nothing is hidden from review.
+
+Partner names and logos. UniBlueprint has written permission from each partner to use its name and logo, kept on file.
 ```
 
 ### Google Play (App access, Data safety and Policy notes)
@@ -322,6 +344,16 @@ Payments policy: the app does not sell digital goods or subscriptions and does n
 User generated content policy: filtering, report on every item, block, a moderation contact and 24 hour review are all in the app. See the content moderation statement. Report is the flag icon on posts, comments, messages and profiles. Block is offered in the same sheet. Contact: desmond@uniblueprint.ie.
 
 Account deletion: in the app under Profile, then Privacy and Data, then Delete account. Account deletion web page: https://uniblueprint.ie/delete-account
+
+Discount cards, member code and QR: Lifestyle shows discount cards from Irish partners. They are not payment cards and cannot pay for anything. The 8 number member code and the QR code are worked out on the phone and are only shown to a partner to claim an offer. No money, card number or bank detail is ever entered or shown.
+
+Coaching: coach profiles show no prices. For in person coaching only, Book a session opens uniblueprint.ie in the phone browser, for a real world one to one session between the member and the coach. It is not a digital good. Online coaching has no booking button.
+
+Financial features: the app has a budgeting tool, a split the bill tracker (tracking only, no money moves) and a guide to grants and schemes. It does not offer loans, banking, trading, crypto, money transfer or payments. The Investing tab is education with a risk warning, for people 18 and over.
+
+Health: Lifestyle lists Irish helplines and wellbeing tips and says Not medical advice. The app does not diagnose, treat or measure anything. Fitness coaches are listed as people to contact.
+
+Child safety standards: https://uniblueprint.ie/child-safety . Members must be 18 or over. Report and block are on every post, comment, message, listing and profile, including coach and partner profiles. Contact: desmond@uniblueprint.ie.
 
 Permissions: location (only when the person taps Find Near Me), read only calendar (only after the person taps Allow and chooses calendars in Calendar, Bring in a calendar), notifications, and the camera (only inside Live, a camera moment posted by members aged 18 or over; the app never records in the background). No microphone permission is requested and the advertising ID is not used. Photos use the system photo picker.
 ```
@@ -359,6 +391,63 @@ Take them on a real phone with the demo account, in light mode, with real lookin
 7. **Messages and Discover.** The Messages tab on Discover.
 8. **Safety tools.** The Report sheet open on a post. This one answers the user generated content question before a reviewer asks it.
 
-Optional extras if the store allows more: Live (the viewer, not the camera), Explore, the Weekly Blueprint magazine open at a page.
+Optional extras if the store allows more: the Lifestyle discount card stack (use a partner whose offer is a percentage, never a euro amount), a Lifestyle card flipped to show the QR, the Elevation coach cards, Live (the viewer, not the camera), Explore, the Weekly Blueprint magazine open at a page. Do not show the member code of a real account. Use the demo account.
 
-Never show: prices, plans, Foundation, Priority, Kobo, any "coming soon" row, empty lists, or staff chatter posts. Take the screenshots after the content steps are done.
+Never show: prices, euro amounts on a partner card, plans, Foundation, Priority, Kobo, any "coming soon" row, empty lists, or staff chatter posts. Take the screenshots after the content steps are done.
+
+---
+
+## 12. Google Play Console declarations (one place)
+
+Google changes these forms often. The wording below is the closest match as of November 2026. If a label differs, pick the nearest and check with Legal. Items marked CONFIRM are the ones most likely to have been reworded.
+
+| Declaration | Answer | Notes |
+| --- | --- | --- |
+| App access | Restricted. Give the demo account `appreview@uniblueprint.ie` and the password you set. Add the notes from section 10 | Every screen needs a sign in |
+| Ads | Yes, the app contains ads | UBP and partner placements on the Ad Board and Weekly Blueprint. CONFIRM: if Google says your own promotions are not ads, No is also true. Yes is the safe answer |
+| Advertising ID | No. The app does not use it | The permission is blocked in the build |
+| Content rating (IARC) | Social or user generated content. No violence, sex, gambling or drugs. Users can interact. Does not share location. Expect 18+ | Answers in section 6 |
+| Target audience | 18 and over only. Not designed for children. Not in the Families programme | |
+| News app | No | |
+| Government app | No | |
+| Data safety | Section 8 | Match the Privacy Policy |
+| Financial features | CONFIRM. Pick the option for personal finance management or budgeting if the form has one. Otherwise pick Other and say: budgeting tool, bill tracker, grants guide, no money moves. Do not tick loans, banking, trading, crypto, payments or money transfer | Kobo is a money transfer partner. It is hidden behind `coming_soon_tiles`. If you ever switch that on, change this answer first |
+| Health apps | CONFIRM. Declare health and wellbeing content: mental health helplines and wellbeing tips. Not a medical device. No health data collected. Fitness coaching directory only | If the form lists features: none of medical, clinical, disease management or health data tracking |
+| Child safety standards | Required for apps with social features. Standards page: https://uniblueprint.ie/child-safety . In app reporting: yes. Contact: desmond@uniblueprint.ie | Legal to read the page first |
+| Photo and video permissions | Not declared. The app uses the system photo picker, and the camera only inside Live | No READ_MEDIA permission is in the build |
+| Sensitive permission forms (SMS, call log, background location, all files, accessibility) | None apply | |
+| Account deletion | In app path and https://uniblueprint.ie/delete-account | Say that uploaded files are deleted too (needs the delete-account redeploy) |
+| Privacy policy | https://uniblueprint.ie/privacy | |
+| Target API level | 36 (Expo SDK 58 with React Native 0.88). Meets the August 2026 rule | Check the Play Console pre launch report after the first upload |
+
+---
+
+## 13. Apple App Store Connect, other forms
+
+| Form | Answer |
+| --- | --- |
+| Export compliance | `ITSAppUsesNonExemptEncryption` is false (HTTPS only), so no question per build. If the first upload still asks, answer that the app uses only standard encryption and is exempt |
+| Content rights | Yes, the app shows third party content (partner names and logos, member posts). Keep the written permissions on file (`brand-permissions.md`) |
+| Digital Services Act | Declare UniBlueprint Limited as a trader |
+| Sign in required | Yes. Demo account from section 10 |
+| Third party AI (guideline 5.1.2(i), added in November 2025, CONFIRM) | The iOS app sends no personal data to any AI service. Foundation document drafting runs only on the website for people who order there |
+| Advertising identifier (IDFA) | No. Answer No to every IDFA question |
+| App Tracking Transparency | Not needed. No tracking. There is no ATT prompt |
+| In app purchases, subscriptions | None. Do not create any |
+| Release | Manually release this version |
+
+---
+
+## 14. Features a reviewer might call hidden, and the answer
+
+Apple 2.3.1 asks that nothing hidden or dormant is in the app. Use this table if a reviewer asks. All of it is also in the notes in section 10.
+
+| Feature | State in the build | Answer |
+| --- | --- | --- |
+| Six card easter eggs | Four live, tilt and shake switched off in code | Cosmetic only, one hint each, listed in the notes |
+| Follow on partner and coach profiles | Off (`partner_follow_enabled`) | Needs a database table. Hidden until then |
+| Priority event tickets | Off (`priority_enabled`) | Real world event tickets, sold on the website |
+| UBP Awards voting | Closed until 26 December 2026 | Free vote, no prize |
+| Foundation | Visible or hidden (`foundation_visible`). Never orderable in the app | Answers are saved on the phone only |
+| Coming soon tiles, Kobo, ScoutByRohi beta | Off (`coming_soon_tiles`) | Nothing shows |
+| Dev card gallery | Web dev server only, not in any build | Not reachable |

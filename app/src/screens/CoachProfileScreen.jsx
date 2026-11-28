@@ -24,6 +24,7 @@ import { pillarTint } from '../constants/pillarTints'
 import { useBrandFollow } from '../hooks/useBrandFollow'
 import SharePrompt from '../components/feed/SharePrompt'
 import Button from '../components/ui/Button'
+import ReportLink from '../components/safety/ReportLink'
 import ProUpgradeGate from '../components/ui/ProUpgradeGate'
 import { coachBookingUrl } from '../constants/site'
 import { NATIVE_NEUTRAL_BILLING, isRealWorldCoach } from '../constants/platformPolicy'
@@ -687,6 +688,7 @@ export default function CoachProfileScreen({ route, navigation }) {
             </ProfileSection>
           )}
         </BrandProfile>
+        <ReportLink target={{ contentType: 'coach_profile', contentId: coachSlug(baseCoach?.id ?? 0), noun: 'coach profile' }} />
       </ScrollView>
 
       <EnquiryModal

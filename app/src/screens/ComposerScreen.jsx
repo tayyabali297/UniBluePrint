@@ -141,7 +141,8 @@ export default function ComposerScreen({ navigation, route }) {
       Alert.alert('That is six pictures', 'A post can have up to 6 pictures. Remove one to add another.')
       return
     }
-    if (Platform.OS !== 'web') {
+    // Android uses the system photo picker and needs no permission.
+    if (Platform.OS === 'ios') {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
       if (status !== 'granted') {
         Alert.alert('Permission required', 'Please allow access to your photo library in Settings to add pictures.', [{ text: 'OK' }])
@@ -197,7 +198,8 @@ export default function ComposerScreen({ navigation, route }) {
   }
 
   async function pickVideo() {
-    if (Platform.OS !== 'web') {
+    // Android uses the system photo picker and needs no permission.
+    if (Platform.OS === 'ios') {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
       if (status !== 'granted') {
         Alert.alert('Permission required', 'Please allow access to your photo library in Settings to add a clip.', [{ text: 'OK' }])

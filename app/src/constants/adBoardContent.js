@@ -39,7 +39,7 @@ export const TRIAL = {
 // contact page.
 export const PLACEMENT_URL = `${SITE_URL}/contact?tab=team`
 
-export const PLACEMENTS_INTRO = 'UniBlueprint is a student-founded Irish company launching in December. Placements are unpaid, with a possible bonus at the end based on your contribution.'
+export const PLACEMENTS_INTRO = 'UniBlueprint is a student-founded Irish company. Placements are unpaid, with a possible bonus at the end based on your contribution.'
 
 const PLACEMENT_TERMS = 'You get a named mentor from week one, a scoped project with milestones, regular feedback and real ownership.'
 

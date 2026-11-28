@@ -167,6 +167,10 @@ module.exports = {
       'android.permission.SYSTEM_ALERT_WINDOW',
       // The app has no ad network, so it never reads the advertising ID. Blocking it keeps the Play Console answer a plain No.
       'com.google.android.gms.permission.AD_ID',
+      // expo-sensors declares this for its step counter. The app only has an
+      // accelerometer hook, which is switched off. Blocking it keeps the build
+      // out of Google's activity recognition (health) permission review.
+      'android.permission.ACTIVITY_RECOGNITION',
     ],
     // Push notifications on Android need Firebase. Add the file as an EAS file
     // variable named GOOGLE_SERVICES_JSON.
@@ -244,6 +248,13 @@ module.exports = {
         calendarPermission: CALENDAR_TEXT,
         remindersPermission: false,
       },
+    ],
+    [
+      // Motion permission off. expo-sensors is only used by the wallet card tilt
+      // and shake, which is switched off, and it would otherwise add the pedometer
+      // (Core Motion) and a motion usage text that the app cannot explain.
+      'expo-sensors',
+      { motionPermission: false },
     ],
     '@sentry/react-native',
   ],
