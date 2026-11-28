@@ -293,7 +293,12 @@ export default function ComposerScreen({ navigation, route }) {
       navigation.goBack()
     } catch (e) {
       // The database repeats the guideline check; show the same calm line.
-      setErrorMsg(/feed_text_guard/.test(e?.message || '') ? GUIDELINES_MESSAGE : (e?.message || 'Could not post. Please try again.'))
+      const raw = String(e?.message || '')
+      setErrorMsg(
+        /feed_text_guard/.test(raw) ? GUIDELINES_MESSAGE
+          : /network request failed|failed to fetch|network error|timed out|offline/i.test(raw) ? 'Could not reach UniBlueprint. Check your connection and try again.'
+          : (raw || 'Could not post. Please try again.'),
+      )
     } finally {
       setPosting(false)
       setUploadNote(null)
