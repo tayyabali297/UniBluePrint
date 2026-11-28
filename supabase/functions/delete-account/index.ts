@@ -26,6 +26,13 @@
 // found — otherwise Stripe keeps billing a card with no account left to log
 // into and cancel from.
 //
+// Files are different. Storage objects (profile pictures, post photos, clips and
+// the private Live camera photos) are not rows with a foreign key, so deleting
+// the auth user does NOT remove them. purgeUserFiles below removes everything
+// stored under the member's own folder (`<user id>/...`, the layout every
+// bucket policy in this project uses) in every bucket, before the user is
+// deleted. It is best effort and never blocks the deletion.
+//
 // A gdpr_deletion_log row is written BEFORE deletion, with deliberately no
 // foreign key to auth.users(id): gdpr_requests' own user_id FK is also
 // on-delete-cascade, so a record written there would be deleted along with
@@ -42,6 +49,47 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, { apiVersion: '202
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+
+// Removes every file under `<userId>/` in every storage bucket. Quiet on
+// failure: the account deletion the member asked for must not wait on it. The
+// number removed is returned so it can be written to the function log.
+async function purgeUserFiles(admin: ReturnType<typeof createClient>, userId: string): Promise<number> {
+  let removed = 0
+  const { data: buckets, error: bucketError } = await admin.storage.listBuckets()
+  if (bucketError || !buckets) {
+    console.error('delete-account: could not list storage buckets:', bucketError)
+    return 0
+  }
+  async function walk(bucket: string, prefix: string, depth: number): Promise<string[]> {
+    const paths: string[] = []
+    for (let offset = 0; offset < 10000; offset += 100) {
+      const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: 100, offset })
+      if (error || !data || data.length === 0) break
+      for (const entry of data) {
+        const full = `${prefix}/${entry.name}`
+        // Folders come back with no id.
+        if (entry.id) paths.push(full)
+        else if (depth < 4) paths.push(...await walk(bucket, full, depth + 1))
+      }
+      if (data.length < 100) break
+    }
+    return paths
+  }
+  for (const bucket of buckets) {
+    try {
+      const files = await walk(bucket.name, userId, 0)
+      for (let i = 0; i < files.length; i += 100) {
+        const chunk = files.slice(i, i + 100)
+        const { error } = await admin.storage.from(bucket.name).remove(chunk)
+        if (error) console.error(`delete-account: could not remove files from ${bucket.name}:`, error)
+        else removed += chunk.length
+      }
+    } catch (err) {
+      console.error(`delete-account: file clean up failed for ${bucket.name}:`, err)
+    }
+  }
+  return removed
 }
 
 Deno.serve(async req => {
@@ -115,6 +163,13 @@ Deno.serve(async req => {
       // for — Article 17 doesn't wait on our own bookkeeping. Surfaced in
       // function logs for Operations to notice separately.
       console.error('delete-account: failed to write gdpr_deletion_log:', logError)
+    }
+
+    try {
+      const removedFiles = await purgeUserFiles(admin, user.id)
+      console.log(`delete-account: removed ${removedFiles} stored files`)
+    } catch (purgeError) {
+      console.error('delete-account: file clean up failed:', purgeError)
     }
 
     const { error: deleteError } = await admin.auth.admin.deleteUser(user.id)
