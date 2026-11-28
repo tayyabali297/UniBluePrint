@@ -52,6 +52,13 @@ const APP_AUTH_BASE = {
   loading: false,
   isPro: false,
   hasRealPro: false,
+  isProFree: false,
+  proFreeUntilLabel: '',
+  isComplimentaryPro: false,
+  subscription: null,
+  isHandler: false, isCoach: false, isFounder: false, isOperations: false, isBusiness: false, isFinance: false,
+  isStudioEligible: false, isAnyPortalEligible: false, studioLabel: '', portalMode: null, portalRole: null,
+  discoverable: false, bio: '', statuses: [], socialLinks: {}, credentials: [], hideLocation: false, dateOfBirth: null,
   subscriptionLoading: false,
   roles: [],
   hasRole: () => false,
@@ -77,7 +84,7 @@ const APP_AUTH_BASE = {
 }
 function makeAppAuth(pro) {
   const base = { ...APP_AUTH_BASE, isPro: !!pro, hasRealPro: !!pro }
-  return new Proxy(base, { get: (t, k) => (k in t ? t[k] : (typeof k === 'string' && k !== 'then' ? async () => ({}) : undefined)) })
+  return new Proxy(base, { get: (t, k) => { if (k in t) return t[k]; try { (window.__missingAuthKeys = window.__missingAuthKeys || new Set()).add(String(k)) } catch {} return (typeof k === 'string' && k !== 'then' ? async () => ({}) : undefined) } })
 }
 
 function AppView({ tab, screen, params }) {
