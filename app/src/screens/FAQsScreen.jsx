@@ -27,11 +27,11 @@ const FAQS = [
   },
   {
     q: 'How do I book a coach through Elevation Blueprint?',
-    a: 'Open Elevation Blueprint from the menu, view each coach\'s profile, services, and pricing, then tap "View Profile" to contact or book directly. Each coach manages their own availability.',
+    a: 'Open Elevation Blueprint from the menu, view each coach\'s profile and services, then tap "View Profile" to get in touch. Each coach agrees their own rates with you. Each coach manages their own availability.',
   },
   {
     q: 'How do partner deals work?',
-    a: 'Partner deals are exclusive arrangements between UniBlueprint and verified Irish businesses. Tap any partner in the Lifestyle section to see the full deal details, pricing, and how to claim. Most deals require you to mention UniBlueprint when booking.',
+    a: 'Partner deals are exclusive arrangements between UniBlueprint and verified Irish businesses. Tap any partner in the Lifestyle section to see the offer and how to claim it. Most deals require you to mention UniBlueprint when booking.',
   },
   {
     q: 'Is my data safe with UniBlueprint?',
