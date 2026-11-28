@@ -114,9 +114,12 @@ function BoardDetailInner({ navigation, route }) {
   const { colors } = useTheme()
   const styles = __gs_styles(colors)
   const { boardKey, openPostForm, openProblemId, registry = 'campus' } = route.params ?? {}
-  const board = registry === 'course' ? getCourseBoard(boardKey)
+  const foundBoard = registry === 'course' ? getCourseBoard(boardKey)
     : registry === 'marketplace' ? getMarketplaceBoard(boardKey)
     : getBoard(boardKey)
+  // A coming soon board has no table, so it can never open here (an old link or
+  // a notification must not reach it). It shows the not found state instead.
+  const board = foundBoard && !foundBoard.coming ? foundBoard : null
   const backLabel = registry === 'course' ? 'Course Connect' : registry === 'marketplace' ? 'Marketplace' : 'Campus Connect'
   // Matches backLabel above — the same board this screen is "back" to when
   // there IS history, used as the safe fallback when there isn't (e.g. a
