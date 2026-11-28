@@ -10,7 +10,7 @@ import { useProFree } from '../../hooks/useAppFlags'
 // on iPhone and Android as well as web.
 export default function ProFreeNotice({ style, compact = false }) {
   const { colors } = useTheme()
-  const { active, labelShort } = useProFree()
+  const { active, label: labelShort } = useProFree()
   if (!active) return null
   return (
     <View
