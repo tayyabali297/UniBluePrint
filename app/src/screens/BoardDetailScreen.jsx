@@ -309,7 +309,7 @@ function BoardDetailInner({ navigation, route }) {
 
   function handleClubRequestPosted() {
     setClubRequestOpen(false)
-    Alert.alert('Thanks!', 'Your request has been sent, the UniBlueprint team will review it and add the society if it fits.')
+    Alert.alert('Thanks', 'Your request has been sent. The UniBlueprint team will review it and add the society if it fits.')
   }
 
   async function removeRow(id) {

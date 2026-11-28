@@ -483,7 +483,7 @@ function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
           <Text style={styles.pageHeading}>Offer a skill. Buy. Sell.</Text>
           <Text style={[styles.bodyText, { marginTop: 4 }]}>
             Photography, tutoring, graphic design, and freelancing in the Skills Marketplace, or
-            buy and sell items with students across Ireland. No auto-expiry: you mark your own
+            buy and sell items with people across Ireland. No auto-expiry: you mark your own
             listing sold whenever it's done.
           </Text>
           <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 12 }}>
@@ -1093,7 +1093,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
         </TouchableOpacity>
         <TouchableOpacity style={styles.postBtn} activeOpacity={0.8} onPress={() => setModalVisible(true)}>
           <Plus size={14} color={colors.chromeBg} strokeWidth={2.5} />
-          <Text style={styles.postBtnText}>Post an Ad</Text>
+          <Text style={styles.postBtnText}>Post a listing</Text>
         </TouchableOpacity>
       </View>
 

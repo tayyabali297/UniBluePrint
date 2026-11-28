@@ -123,7 +123,7 @@ export default function PostAdModal({ visible, onClose }) {
         <View style={m.container}>
           <View style={m.header}>
             <View style={{ flex: 1 }}>
-              <Text style={m.headerTitle}>Post an Ad</Text>
+              <Text style={m.headerTitle}>Post a listing</Text>
               <Text style={m.headerSub}>Reach young people across Ireland</Text>
             </View>
             <TouchableOpacity
