@@ -2,7 +2,7 @@ import { unregisterPushTokenAsync } from '../lib/pushNotifications'
 import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
 import { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react'
 import { AppState } from 'react-native'
-import { supabase } from '../lib/supabase'
+import { supabase, uniqueChannel } from '../lib/supabase'
 import { DEFAULT_USER_TYPE, isValidUserType } from '../constants/userTypes'
 import { MAX_INTERESTS, MAX_CUSTOM_INTEREST_LENGTH } from '../data/interests'
 import { SITE_URL } from '../constants/site'
@@ -90,8 +90,7 @@ export function AuthProvider({ children }) {
       subChannelRef.current = null
     }
     if (!userId) return
-    subChannelRef.current = supabase
-      .channel(`subscription-changes-${userId}`)
+    subChannelRef.current = uniqueChannel(`subscription-changes-${userId}`)
       .on('postgres_changes', {
         event: '*', schema: 'public', table: 'subscriptions', filter: `user_id=eq.${userId}`,
       }, async payload => {
