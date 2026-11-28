@@ -69,7 +69,7 @@ export default function VerifyEmailScreen({ route, navigation }) {
         <Text style={styles.title}>Check your inbox.</Text>
         <Text style={styles.sub}>
           We've sent a verification link to{'\n'}
-          <Text style={styles.emailText}>{email}</Text>
+          <Text style={styles.emailText}>{email || 'your email address'}</Text>
           {'\n\n'}Click the link in the email to activate your account before signing in.
         </Text>
 
@@ -87,6 +87,7 @@ export default function VerifyEmailScreen({ route, navigation }) {
           </View>
         )}
 
+        {!!email && (
         <TouchableOpacity
           style={[styles.resendBtn, resending && { opacity: 0.7 }]}
           activeOpacity={0.8}
@@ -97,6 +98,7 @@ export default function VerifyEmailScreen({ route, navigation }) {
             {resending ? 'Sending…' : resent ? 'Email Resent' : 'Resend Verification Email'}
           </Text>
         </TouchableOpacity>
+        )}
 
         <TouchableOpacity
           style={styles.signInBtn}
