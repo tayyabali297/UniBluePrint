@@ -50,6 +50,8 @@ export const CARD_DEFAULTS = {
 }
 
 export const PARTNER_CARD_OVERRIDES = {
+  // The UBP card at the top of the wallet (see data/ubpCard.js).
+  ubp:            { logo: require('../../assets/partners/ubp/logo.png'), brandColor: '#1E3A5F', logoBg: '#1E3A5F', discountLabel: 'Free until 31 Jan', slogan: UBP_TAGLINE, endsOn: '2027-01-31' },
   energie:        { brandColor: '#6FAE4A', hours: 'Mon to Fri 6am to 10pm, Sat to Sun 9am to 5pm', discountLabel: '50% off joining', serviceChips: ['Gym membership', 'Student rate'], about: 'Full gym access with a student membership. Set up in person at the gym.' },
   whipwizardz:    { brandColor: '#0A6B2F', logoBg: '#111111', discountLabel: 'UBP Deal', serviceChips: ['Car sales', 'Repairs', 'Detailing'] },
   saiemsent:      { brandColor: '#0D0D0D', logoBg: '#000000', serviceChips: ['Streetwear', 'Graphic tees', 'Hoodies'] },
@@ -139,6 +141,7 @@ export function blendKind(bg) {
 // Returns everything a card needs, merged from defaults, overrides and the
 // partner record. Safe to call for any partner.
 import { CARD_ART } from './partnerCardArt'
+import { UBP_TAGLINE } from './ubpCard'
 import { cleanCopy, plain } from '../lib/plainCopy'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 

@@ -16,7 +16,7 @@ export function useCardWidth() {
   return Math.min(width - 32, 440)
 }
 
-const StackCard = memo(function StackCard({ partner, cfg, width, first, hidden, fav, regular, onOpen, onToggleFav }) {
+const StackCard = memo(function StackCard({ partner, cfg, width, first, hidden, fav, regular, onOpen, onToggleFav, hideHeart = false }) {
   const ref = useRef(null)
   const { h, strip } = cardSize(width)
   return (
@@ -40,6 +40,7 @@ const StackCard = memo(function StackCard({ partner, cfg, width, first, hidden, 
           favorited={fav}
           onToggleFav={() => onToggleFav(partner.id)}
           regular={regular}
+          hideHeart={hideHeart}
           tag={endsTag(cfg.endsOn)}
         />
       </Pressable>
@@ -94,13 +95,18 @@ function Stack({ items, getCfg, width, hiddenId, wallet, onOpen }) {
   )
 }
 
-export default function PartnerWallet({ partners, soon = [], getCfg, wallet, hiddenId, onOpen }) {
+export default function PartnerWallet({ partners, soon = [], getCfg, wallet, hiddenId, onOpen, ubp = null }) {
   const { colors } = useTheme()
   const width = useCardWidth()
   const favs = partners.filter(p => wallet.isFav(p.id)).sort((a, b) => wallet.favs.indexOf(a.id) - wallet.favs.indexOf(b.id))
   const rest = partners.filter(p => !wallet.isFav(p.id))
   return (
     <View style={{ paddingHorizontal: 16 }}>
+      {ubp && (
+        <View style={{ marginBottom: 22 }}>
+          <StackCard partner={ubp.partner} cfg={ubp.cfg} width={width} first hidden={false} fav={false} regular={false} onOpen={ubp.onPress} onToggleFav={() => {}} hideHeart />
+        </View>
+      )}
       {favs.length > 0 && (
         <View style={{ marginBottom: 22 }}>
           <Text style={[styles.group, { color: colors.textPrimary }]} accessibilityRole="header">Favourites</Text>
