@@ -6,6 +6,7 @@ import { maskComingSoonName } from '../../../data/lifestylePartners'
 import { endsTag, withAlpha } from '../../../data/partnerCards'
 import { cleanCopy } from '../../../lib/plainCopy'
 import BankCard, { cardSize } from './BankCard'
+import UbpCard from './UbpCard'
 
 // The deal wallet: a vertical stack of overlapping bank card shaped cards. Each card
 // overlaps the next so you see its top strip (logo, name, UBP Discount pill, slogan).
@@ -104,7 +105,7 @@ export default function PartnerWallet({ partners, soon = [], getCfg, wallet, hid
     <View style={{ paddingHorizontal: 16 }}>
       {ubp && (
         <View style={{ marginBottom: 22 }}>
-          <StackCard partner={ubp.partner} cfg={ubp.cfg} width={width} first hidden={false} fav={false} regular={false} onOpen={ubp.onPress} onToggleFav={() => {}} hideHeart />
+          <UbpCard partner={ubp.partner} cfg={ubp.cfg} width={width} onPress={ubp.onPress} endLabel={ubp.cfg.discountLabel} />
         </View>
       )}
       {favs.length > 0 && (

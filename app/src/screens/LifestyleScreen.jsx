@@ -6,7 +6,7 @@ import {
 } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { PILLARS } from '../constants/pillars'
-import { PartnerDetailSheet, PartnerExpandCard, FILTERS } from '../components/lifestyle/PartnerCards'
+import { FILTERS } from '../components/lifestyle/PartnerCards'
 import PartnerWallet, { PartnerSpotlightStrip } from '../components/lifestyle/wallet/PartnerWallet'
 import OpenCard from '../components/lifestyle/wallet/OpenCard'
 import ComingSoonSheet from '../components/ui/ComingSoonSheet'
@@ -16,10 +16,6 @@ import { usePartnerUpdates } from '../hooks/usePartnerUpdates'
 import { getCardConfig } from '../data/partnerCards'
 import { UBP_CARD_PARTNER, ubpCardVisible } from '../data/ubpCard'
 import { pillarTint } from '../constants/pillarTints'
-import {
-  FEATURED_DEALS, HERO, GRID, DealTile, ProductPlaceholder, getCollectionStyles,
-} from '../components/lifestyle/CollectionTiles'
-import RedemptionCodeSheet from '../components/lifestyle/RedemptionCodeSheet'
 import { fonts, spacing, radius, shadows } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { PARTNERS, MYSTERY_MAP_COUNTIES } from '../data/lifestylePartners'
@@ -49,14 +45,6 @@ function shuffled(list) {
   }
   return copy
 }
-
-const PREVIEW_COUNT = 2
-const PREVIEW_ITEMS = GRID.slice(0, PREVIEW_COUNT)
-const PREVIEW_ROWS = PREVIEW_ITEMS.reduce((rows, item, i) => {
-  if (i % 2 === 0) rows.push([item])
-  else rows[rows.length - 1].push(item)
-  return rows
-}, [])
 
 // ─── Lifestyle hub ──────────────────────────────────────────────────────────
 // "The Collection" (curated-by-UniBlueprint deals) is the landing content —
@@ -89,20 +77,7 @@ const SECONDARY_FEATURES = [
 export default function LifestyleScreen({ navigation, route }) {
   const { colors } = useTheme()
   const styles = __gs_styles(colors)
-  const collectionStyles = getCollectionStyles(colors)
   const insets = useSafeAreaInsets()
-
-  // Same click-to-expand → full-listing flow The Collection's own standalone
-  // screen uses (PartnerExpandCard → PartnerDetailSheet → RedemptionCodeSheet,
-  // all shared components — see components/lifestyle/PartnerCards.jsx and
-  // CollectionTiles.jsx), wired here too so tapping a product on the hub
-  // doesn't need a trip to that screen just to see what it is.
-  const [expandPartnerId, setExpandPartnerId] = useState(null)
-  const [detailPartnerId, setDetailPartnerId] = useState(null)
-  const [codePartnerId, setCodePartnerId] = useState(null)
-  const expandPartner = PARTNERS.find(p => p.id === expandPartnerId) || null
-  const detailPartner = PARTNERS.find(p => p.id === detailPartnerId) || null
-  const codePartner = PARTNERS.find(p => p.id === codePartnerId) || null
 
   // Deal wallet: shuffled on every visit, favourites pinned first (see PartnerWallet).
   const { isDark } = useTheme()
@@ -280,46 +255,6 @@ export default function LifestyleScreen({ navigation, route }) {
           ubp={filter === 'all' && !q && ubpCardVisible() ? { partner: UBP_CARD_PARTNER, cfg: getCfg(UBP_CARD_PARTNER), onPress: () => navigation.navigate('Pricing') } : null}
         />
 
-        <View style={styles.content}>
-          {/* The Collection */}
-          <View style={[styles.sectionHead, { marginTop: spacing.xl }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.sectionTitle}>The Collection</Text>
-              <Text style={styles.sectionSub}>Real products from our partners. No checkout, just a direct line to claim it.</Text>
-            </View>
-            <TouchableOpacity onPress={() => navigation.navigate('LifestyleFeaturedDeals')} accessibilityRole="button" accessibilityLabel="See all in the Collection" style={styles.seeAllLink}>
-              <Text style={styles.seeAllLinkText}>See all</Text>
-              <ChevronRight size={16} color={PILLARS.lifestyle.color} />
-            </TouchableOpacity>
-          </View>
-
-          <TouchableOpacity activeOpacity={0.9} onPress={() => setExpandPartnerId(HERO.id)}>
-            <View style={collectionStyles.heroCard}>
-              <ProductPlaceholder partner={HERO.partner} hero />
-              <View style={collectionStyles.heroCaption}>
-                <Text style={collectionStyles.heroFeaturedTag}>THIS WEEK'S FEATURE</Text>
-                <Text style={collectionStyles.heroBrand}>{HERO.partner.brand}</Text>
-                <Text style={collectionStyles.heroProduct}>{HERO.productLabel}</Text>
-              </View>
-            </View>
-          </TouchableOpacity>
-
-          <View style={styles.previewGrid}>
-            {PREVIEW_ROWS.map((row, i) => (
-              <View key={i} style={styles.previewRow}>
-                {row.map(item => (
-                  <DealTile key={item.id} item={item} revealed onPress={() => setExpandPartnerId(item.id)} />
-                ))}
-                {row.length === 1 && <View style={{ flex: 1 }} />}
-              </View>
-            ))}
-          </View>
-
-          <TouchableOpacity style={styles.seeAllBtn} activeOpacity={0.75} onPress={() => navigation.navigate('LifestyleFeaturedDeals')}>
-            <Text style={styles.seeAllText}>See all {FEATURED_DEALS.length} items in the Collection</Text>
-            <ChevronRight size={14} color={colors.textPrimary} />
-          </TouchableOpacity>
-        </View>
       </ScrollView>
 
       {openPartner && (
@@ -334,24 +269,6 @@ export default function LifestyleScreen({ navigation, route }) {
       )}
       <ComingSoonSheet visible={soonOpen} onClose={() => setSoonOpen(false)} />
 
-      <PartnerExpandCard
-        partner={expandPartner}
-        visible={!!expandPartner}
-        onClose={() => setExpandPartnerId(null)}
-        onViewFull={id => setDetailPartnerId(id)}
-      />
-      <PartnerDetailSheet
-        partner={detailPartner}
-        visible={!!detailPartner}
-        onClose={() => setDetailPartnerId(null)}
-        navigation={navigation}
-        onShowCode={id => setCodePartnerId(id)}
-      />
-      <RedemptionCodeSheet
-        partner={codePartner}
-        visible={!!codePartner}
-        onClose={() => setCodePartnerId(null)}
-      />
     </View>
   )
 }
