@@ -96,6 +96,6 @@ function getStyles(colors, item, ring) {
       width: ring, height: ring, borderRadius: ring / 2, borderWidth: 1.5,
       alignItems: 'center', justifyContent: 'center',
     },
-    label: { fontFamily: fonts.sansMedium, fontSize: 10.5, color: colors.textSecondary, marginTop: 10, textAlign: 'center', width: item + 12, marginHorizontal: -6, flexShrink: 0 },
+    label: { fontFamily: fonts.sansMedium, fontSize: item < 50 ? 9.5 : 10.5, color: colors.textSecondary, marginTop: 10, textAlign: 'center', width: item + 12, marginHorizontal: -6, flexShrink: 0 },
   })
 }

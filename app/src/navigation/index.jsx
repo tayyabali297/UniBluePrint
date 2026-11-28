@@ -401,7 +401,9 @@ const tabPillStyles = StyleSheet.create({
   touchArea: { alignItems: 'center', justifyContent: 'center' },
   pill: {
     alignItems: 'center', justifyContent: 'center',
-    paddingHorizontal: 14, paddingVertical: 6,
+    // Looks audit: was 14. On a 390 wide phone each of the five slots is 78 wide, so
+    // 28 of padding left 50 for the label and cut 'Ad Board' and 'Messages' short.
+    paddingHorizontal: 4, paddingVertical: 6, minWidth: 64,
     borderRadius: 14,
   },
 })
@@ -433,6 +435,8 @@ function MainTabsInner() {
         tabBarActiveTintColor:   themeColors.accentBg,
         tabBarInactiveTintColor: themeColors.textTertiary,
         tabBarLabelStyle: { fontFamily: fonts.sansMedium, fontSize: 11, marginTop: 2 },
+        // Bigger system text sizes must not push labels past their slot.
+        tabBarAllowFontScaling: false,
         tabBarButton: TabBarPillButton,
       }}
     >

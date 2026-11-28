@@ -133,7 +133,7 @@ export const darkColors = {
   textPrimary: '#FBF6E8',
   textSecondary: '#C4BCA8',
   textTertiary: '#B8AF99',
-  divider: 'rgba(251,246,232,0.2)',
+  divider: 'rgba(251,246,232,0.12)', // was 0.2, too heavy for a hairline
   overlay: 'rgba(0,0,0,0.65)',
   // See light mode's `goldText` — dark mode's version, more yellow than
   // orange per founder feedback, lightened to clear contrast on navy.
@@ -187,7 +187,7 @@ export const shadows = {
   glow: {
     shadowColor: '#1E3A5F',
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.14,
+    shadowOpacity: 0.1,
     shadowRadius: 28,
     elevation: 10,
   },
@@ -214,10 +214,13 @@ export const sheen = {
   dark: ['rgba(255,255,255,0.10)', 'rgba(255,255,255,0)'],
 }
 
+// One radius family (looks audit 2026-11-28): cards 16, buttons 12, badges 8,
+// pills 20. Most screens already used 12 to 18 as literals, so these tokens
+// pull the rest into line.
 export const radius = {
-  card: 12,
-  button: 8,
-  badge: 6,
+  card: 16,
+  button: 12,
+  badge: 8,
   pill: 20,
   circle: 9999,
 }

@@ -36,7 +36,7 @@ const SAMPLE_TILES = [
   { Icon: FileText,      label: 'Submit a Service', sub: 'Start a Foundation Blueprint service' },
   { Icon: CheckCircle,   label: 'My Outputs',       sub: 'Your completed documents' },
   { Icon: Users,         label: 'Find a Coach',     sub: 'Book time with a coach' },
-  { Icon: MessageSquare, label: 'Campus Board',     sub: 'See what your community is talking about' },
+  { Icon: MessageSquare, label: 'Campus Board',     sub: 'Your community board' },
 ]
 
 function __gs_STEPS(colors, foundationOpen) {
