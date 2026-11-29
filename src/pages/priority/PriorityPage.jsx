@@ -63,15 +63,16 @@ function EventCard({ event }) {
 
 export default function PriorityPage() {
   const [events, setEvents] = useState(null)
-  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     let active = true
     fetchPublicEvents()
       .then(rows => { if (active) setEvents(rows) })
       .catch(err => {
+        // Until ticketing is switched on the tables do not exist. Show the same
+        // "nothing on sale" message instead of an error banner.
         console.error('[PriorityPage] could not load events', err)
-        if (active) setFailed(true)
+        if (active) setEvents([])
       })
     return () => { active = false }
   }, [])
@@ -95,9 +96,7 @@ export default function PriorityPage() {
         </p>
 
         <div style={{ marginTop: '48px' }}>
-          {failed ? (
-            <Notice tone="bad" role="alert">We could not load events. Please refresh and try again.</Notice>
-          ) : events === null ? (
+          {events === null ? (
             <p style={{ color: PC.muted }}>Loading events…</p>
           ) : events.length === 0 ? (
             <div style={{ padding: '48px 24px', borderRadius: '18px', border: `1px solid ${PC.border}`, background: PC.surface, textAlign: 'center' }}>
