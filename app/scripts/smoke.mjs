@@ -158,6 +158,26 @@ for (const n of onDisk) {
   if (!mapped.has(n)) console.log(`note: assets/cardart/${n} has no entry in CARD_ART (that partner gets a plain brand colour card)`)
 }
 
+// ---------- 4b. image files are really what their name says ----------
+// Android's resource compiler stops the whole build on a JPEG saved as .png (and the reverse).
+function walkAssets(dir, out = []) {
+  for (const name of fs.readdirSync(dir)) {
+    const full = path.join(dir, name)
+    if (fs.statSync(full).isDirectory()) walkAssets(full, out)
+    else out.push(full)
+  }
+  return out
+}
+for (const f of walkAssets(path.join(ROOT, 'assets'))) {
+  const ext = path.extname(f).toLowerCase()
+  if (!['.png', '.jpg', '.jpeg'].includes(ext)) continue
+  const b = fs.readFileSync(f)
+  const isPng = b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47
+  const isJpg = b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff
+  if (ext === '.png' && !isPng) fail(`${rel(f)} is named .png but is not a PNG file (Android build fails on this)`)
+  if ((ext === '.jpg' || ext === '.jpeg') && !isJpg) fail(`${rel(f)} is named ${ext} but is not a JPEG file (Android build fails on this)`)
+}
+
 // ---------- 5. em dash in user facing text ----------
 const EM = '—'
 for (const file of codeFiles) {
