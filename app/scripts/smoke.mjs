@@ -38,8 +38,10 @@ const codeFiles = [
 
 // Exact (case sensitive) existence check, one path segment at a time.
 function existsExact(p) {
-  const parts = path.resolve(p).split(path.sep).filter(Boolean)
-  let cur = path.sep
+  const abs = path.resolve(p)
+  const { root } = path.parse(abs) // "/" on Mac and Linux, "C:\\" on Windows
+  const parts = abs.slice(root.length).split(path.sep).filter(Boolean)
+  let cur = root
   for (const part of parts) {
     let names
     try { names = fs.readdirSync(cur) } catch { return false }
