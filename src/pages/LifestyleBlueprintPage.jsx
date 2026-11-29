@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { ArrowRight, UtensilsCrossed, Dumbbell, ShoppingBag, Heart, Camera, TrendingUp, Car, Scissors, Palette, Trophy, Sparkles, Leaf } from 'lucide-react'
 
+import { LifestylePhone, WellbeingPhone, BusinessCards } from '../components/marketing/Teasers'
+
 // ─── Design tokens ─────────────────────────────────────────────────────────────
 
 const ACCENT = '#145A3E'
@@ -10,26 +12,6 @@ const ACCENT_ALPHA = 'rgba(20,90,62,0.10)'
 const ACCENT_BORDER = 'rgba(20,90,62,0.14)'
 
 // ─── Shared components ─────────────────────────────────────────────────────────
-
-function PhoneMockup({ children, style = {} }) {
-  return (
-    <div style={{
-      width: 230, borderRadius: '44px', background: '#0c1520', padding: '8px',
-      boxShadow: '0 56px 100px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.07)',
-      flexShrink: 0, position: 'relative', ...style,
-    }}>
-      <div style={{ position: 'absolute', right: '-3px', top: '96px', width: '3px', height: '44px', background: '#1a2535', borderRadius: '0 3px 3px 0' }} />
-      <div style={{ position: 'absolute', left: '-3px', top: '76px', width: '3px', height: '32px', background: '#1a2535', borderRadius: '3px 0 0 3px' }} />
-      <div style={{ position: 'absolute', left: '-3px', top: '120px', width: '3px', height: '32px', background: '#1a2535', borderRadius: '3px 0 0 3px' }} />
-      <div style={{ borderRadius: '36px', overflow: 'hidden', width: 214, height: 463, background: '#0d2b1c' }}>
-        {children}
-      </div>
-      <div style={{ height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: '80px', height: '4px', borderRadius: '2px', background: 'rgba(255,255,255,0.18)' }} />
-      </div>
-    </div>
-  )
-}
 
 function SectionLabel({ children, light }) {
   return (
@@ -40,87 +22,6 @@ function SectionLabel({ children, light }) {
     }}>
       {children}
     </p>
-  )
-}
-
-// ─── Phone screen illustration ─────────────────────────────────────────────────
-
-function LifestyleScreen() {
-  return (
-    <div style={{
-      width: '100%', height: '100%', background: '#0d2b1c',
-      display: 'flex', flexDirection: 'column', padding: '18px 12px 14px', boxSizing: 'border-box',
-    }}>
-      {/* Status bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '14px' }}>
-        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', color: 'rgba(245,240,232,0.5)', fontWeight: 600 }}>9:41</span>
-        <div style={{ display: 'flex', gap: '3px', alignItems: 'center' }}>
-          {[4, 3, 2].map(h => (
-            <div key={h} style={{ width: '3px', height: `${h}px`, background: 'rgba(245,240,232,0.4)', borderRadius: '1px' }} />
-          ))}
-          <div style={{ width: '14px', height: '7px', border: '1px solid rgba(245,240,232,0.35)', borderRadius: '2px', marginLeft: '3px', padding: '1.5px', boxSizing: 'border-box' }}>
-            <div style={{ width: '60%', height: '100%', background: 'rgba(245,240,232,0.55)', borderRadius: '1px' }} />
-          </div>
-        </div>
-      </div>
-
-      {/* Header */}
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', fontWeight: 700, color: 'rgba(20,160,80,0.75)', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 2px' }}>
-        Lifestyle Blueprint
-      </p>
-      <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '17px', color: '#F5F0E8', margin: '0 0 10px' }}>
-        Your deals
-      </p>
-
-      {/* Category pills */}
-      <div style={{ display: 'flex', gap: '5px', marginBottom: '8px' }}>
-        {['Fitness', 'Automotive', 'Creative'].map((c, i) => (
-          <span key={c} style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '9px', fontWeight: 600,
-            padding: '3px 8px', borderRadius: '20px', flexShrink: 0,
-            background: i === 0 ? ACCENT : 'rgba(245,240,232,0.08)',
-            color: i === 0 ? '#fff' : 'rgba(245,240,232,0.4)',
-          }}>{c}</span>
-        ))}
-      </div>
-
-      {/* Deal cards, the same 6 headline deals shown elsewhere on this page */}
-      {HEADLINE_DEALS.map((d, i) => {
-        const masked = d.name === '???' || d.name === '??????' || d.name === '????'
-        return (
-          <div key={i} style={{
-            display: 'flex', alignItems: 'center', gap: '7px',
-            background: masked ? 'rgba(245,240,232,0.04)' : 'rgba(20,90,62,0.25)',
-            border: `1px solid ${masked ? 'rgba(245,240,232,0.08)' : 'rgba(20,90,62,0.5)'}`,
-            borderRadius: '7px', padding: '5px 7px', marginBottom: '4px',
-          }}>
-            <div style={{ width: '22px', height: '22px', borderRadius: '5px', background: d.accent, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: '10px', color: '#F5F0E8' }}>
-                {masked ? '?' : d.name.charAt(0)}
-              </span>
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', fontWeight: 700, color: masked ? 'rgba(245,240,232,0.45)' : '#F5F0E8', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {d.name}
-              </p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: 'rgba(245,240,232,0.3)', margin: '1px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {d.deal}
-              </p>
-            </div>
-          </div>
-        )
-      })}
-
-      {/* Mental health strip */}
-      <div style={{ marginTop: 'auto', background: 'rgba(22,163,74,0.1)', borderRadius: '8px', padding: '7px 10px', border: '1px solid rgba(22,163,74,0.22)' }}>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: 700, color: '#4ade80', margin: 0 }}>
-          Mental Health
-        </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', color: 'rgba(245,240,232,0.4)', margin: '1px 0 0' }}>
-          Free for every user
-        </p>
-      </div>
-    </div>
   )
 }
 
@@ -270,11 +171,14 @@ const PAGE_STYLES = `
   .lbp-phone { flex-shrink: 0; }
   .lbp-feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .lbp-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .lbp-well { display: flex; align-items: center; justify-content: center; gap: 56px; max-width: 1000px; margin: 0 auto; }
+  .lbp-well-phone { flex-shrink: 0; }
   .lbp-reach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   @media (max-width: 860px) {
     .lbp-hero { flex-direction: column; }
     .lbp-phone { display: none; }
     .lbp-reach-grid { grid-template-columns: 1fr; }
+    .lbp-well { flex-direction: column; }
   }
   @media (max-width: 720px) { .lbp-feat-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 500px) { .lbp-feat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .lbp-steps-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
@@ -309,9 +213,7 @@ export default function LifestyleBlueprintPage() {
 
           {/* Phone mockup */}
           <div className="lbp-phone">
-            <PhoneMockup style={{ transform: 'rotate(-2deg) translateY(8px)' }}>
-              <LifestyleScreen />
-            </PhoneMockup>
+            <LifestylePhone />
           </div>
 
           {/* Glass box */}
@@ -340,7 +242,7 @@ export default function LifestyleBlueprintPage() {
                 'Unlock deals directly in the app',
               ].map(pt => (
                 <div key={pt} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: ACCENT, flexShrink: 0, marginTop: '7px', opacity: 0.85 }} />
+                  <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#D9596B', flexShrink: 0, marginTop: '7px' }} />
                   <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: 'rgba(245,240,232,0.7)', lineHeight: 1.55, margin: 0 }}>{pt}</p>
                 </div>
               ))}
@@ -532,9 +434,7 @@ export default function LifestyleBlueprintPage() {
           {/* Phone mockup + category chips, secondary row underneath */}
           <div className="lbp-reach-grid" style={{ marginTop: 72 }}>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <PhoneMockup style={{ transform: 'scale(0.9)', transformOrigin: 'top center' }}>
-                <LifestyleScreen />
-              </PhoneMockup>
+              <div style={{ width: '100%', maxWidth: 340 }}><BusinessCards className="tz-col" /></div>
             </div>
 
             <div>
@@ -584,6 +484,47 @@ export default function LifestyleBlueprintPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 4B, WELLBEING ─────────────────────────────────────────── */}
+      <section style={{ background: '#FFFFFF', padding: '96px 24px' }}>
+        <div className="lbp-well">
+          <div className="lbp-well-phone"><WellbeingPhone /></div>
+          <div style={{ flex: 1, minWidth: 0, maxWidth: 480 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#D9596B', textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0 }}>
+              Wellbeing, free for everyone
+            </p>
+            <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 'clamp(28px, 3.8vw, 42px)', color: '#1E3A5F', marginTop: '10px', lineHeight: 1.1 }}>
+              Someone to talk to, any time you need.
+            </h2>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', lineHeight: 1.65, margin: '14px 0 20px' }}>
+              Irish helplines and support groups in one place, with the number one tap away. No sign up, no cost, no judgement.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {[
+                'Crisis lines open day and night',
+                'Support made for students, apprentices and workers',
+                'Counselling, bereavement, addiction and more',
+                'Always free to read and call',
+              ].map(pt => (
+                <div key={pt} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                  <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#D9596B', flexShrink: 0, marginTop: '8px' }} />
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#1E3A5F', lineHeight: 1.5, margin: 0 }}>{pt}</p>
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: 26, padding: '14px 16px', borderRadius: 14, border: '1px solid rgba(30,58,95,0.14)', background: '#F5F0E8' }}>
+              <div aria-hidden="true" style={{ width: 36, height: 36, borderRadius: '50%', background: '#D9596B', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17 }}>✆</div>
+              <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 16, fontWeight: 700, color: '#1E3A5F', margin: 0 }}>Need to talk? Samaritans 116 123</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: '#6B7280', margin: '2px 0 0' }}>Free, 24 hours a day.</p>
+              </div>
+            </div>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: '#9CA3AF', margin: '12px 0 0' }}>
+              Not medical advice. In an emergency call 999 or 112.
+            </p>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { ArrowRight } from 'lucide-react'
 import { COACH_CATEGORIES, COACH_FILTERS, COACH_STEPS } from '../data/coaches'
+import { ElevationPhone, ElevationCompact, CoachCards } from '../components/marketing/Teasers'
 
 // ─── Styles ────────────────────────────────────────────────────────────────────
 
@@ -32,78 +33,7 @@ const PAGE_STYLES = `
 
 // Reused on the homepage hero, which cycles between this and FoundationScreen.
 export function ElevationScreen() {
-  return (
-    <div style={{ padding: '20px 14px', display: 'flex', flexDirection: 'column', gap: '10px', height: '100%', boxSizing: 'border-box' }}>
-      {/* Status bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ color: 'rgba(245,240,232,0.5)', fontSize: '10px', fontFamily: "'DM Sans',sans-serif" }}>9:41</span>
-        <div style={{ display: 'flex', gap: '3px', alignItems: 'flex-end' }}>
-          {[1, 2, 3].map(i => (
-            <div key={i} style={{ width: '3px', height: `${4 + i * 2}px`, background: i === 3 ? 'rgba(245,240,232,0.25)' : 'rgba(245,240,232,0.6)', borderRadius: '1px' }} />
-          ))}
-        </div>
-      </div>
-      {/* Header */}
-      <div>
-        <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: '9px', fontFamily: "'DM Sans',sans-serif", fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Elevation Blueprint</p>
-        <p style={{ color: '#F5F0E8', fontSize: '16px', fontFamily: "'DM Serif Display',serif", marginTop: '3px', lineHeight: 1.2 }}>Your Coach<br />Session</p>
-      </div>
-      {/* Coach card */}
-      <div style={{ padding: '10px', borderRadius: '10px', background: 'rgba(245,240,232,0.1)', border: '1px solid rgba(245,240,232,0.14)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'linear-gradient(135deg,rgba(245,240,232,0.3),rgba(245,240,232,0.1))', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <span style={{ color: '#F5F0E8', fontSize: '11px', fontFamily: "'DM Serif Display',serif" }}>C</span>
-          </div>
-          <div>
-            <p style={{ color: '#F5F0E8', fontSize: '11px', fontFamily: "'DM Sans',sans-serif", fontWeight: 600 }}>Your coach</p>
-            <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: '9px', fontFamily: "'DM Sans',sans-serif" }}>Uni Coach, Personal Training</p>
-          </div>
-        </div>
-      </div>
-      {/* Session info */}
-      <div style={{ padding: '10px', borderRadius: '10px', background: 'rgba(245,240,232,0.06)', border: '1px solid rgba(245,240,232,0.08)' }}>
-        <p style={{ color: 'rgba(245,240,232,0.4)', fontSize: '9px', fontFamily: "'DM Sans',sans-serif", textTransform: 'uppercase', letterSpacing: '0.06em' }}>Next session</p>
-        <p style={{ color: '#F5F0E8', fontSize: '13px', fontFamily: "'DM Serif Display',serif", marginTop: '3px' }}>Tomorrow, 7:00 AM</p>
-        <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: '10px', fontFamily: "'DM Sans',sans-serif", marginTop: '2px' }}>Physique Development</p>
-      </div>
-      {/* Stats */}
-      {[
-        { label: 'Training plan: week 3 of 12', color: '#16A34A' },
-        { label: 'Nutrition check-in today',    color: '#3B82F6' },
-        { label: 'Progress: on track',           color: '#F59E0B' },
-      ].map(item => (
-        <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 8px', borderRadius: '7px', background: 'rgba(245,240,232,0.04)' }}>
-          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: item.color, flexShrink: 0 }} />
-          <span style={{ color: 'rgba(245,240,232,0.55)', fontSize: '9px', fontFamily: "'DM Sans',sans-serif" }}>{item.label}</span>
-        </div>
-      ))}
-      {/* CTA */}
-      <div style={{ marginTop: 'auto', padding: '8px 10px', borderRadius: '8px', background: '#F5F0E8', textAlign: 'center' }}>
-        <span style={{ color: '#1E3A5F', fontSize: '10px', fontFamily: "'DM Sans',sans-serif", fontWeight: 700 }}>Book your Coach</span>
-      </div>
-    </div>
-  )
-}
-
-function PhoneMockup() {
-  return (
-    <div className="ebp-hero-phone" style={{
-      width: 230, borderRadius: '44px', background: '#0c1520', padding: '8px',
-      boxShadow: '0 56px 100px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.07)',
-      flexShrink: 0, position: 'relative',
-      transform: 'rotate(-2deg) translateY(8px)',
-    }}>
-      <div style={{ position: 'absolute', right: '-3px', top: '96px', width: '3px', height: '44px', background: '#1a2535', borderRadius: '0 3px 3px 0' }} />
-      <div style={{ position: 'absolute', left: '-3px', top: '76px', width: '3px', height: '32px', background: '#1a2535', borderRadius: '3px 0 0 3px' }} />
-      <div style={{ position: 'absolute', left: '-3px', top: '120px', width: '3px', height: '32px', background: '#1a2535', borderRadius: '3px 0 0 3px' }} />
-      <div style={{ borderRadius: '36px', overflow: 'hidden', width: 214, height: 463, background: '#1E3A5F' }}>
-        <ElevationScreen />
-      </div>
-      <div style={{ height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: '80px', height: '4px', borderRadius: '2px', background: 'rgba(255,255,255,0.18)' }} />
-      </div>
-    </div>
-  )
+  return <ElevationCompact />
 }
 
 // ─── CategoryCard ────────────────────────────────────────────────────────
@@ -157,7 +87,7 @@ export default function ElevationBlueprintPage() {
         }} />
 
         <div className="ebp-hero-inner">
-          <PhoneMockup />
+          <div className="ebp-hero-phone"><ElevationPhone /></div>
 
           {/* Text block */}
           <div style={{
@@ -215,6 +145,27 @@ export default function ElevationBlueprintPage() {
               Download the app <ArrowRight size={15} />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ── EXAMPLE COACH CARDS ─────────────────────────────────────────────── */}
+      <section style={{ background: '#FFFFFF', padding: '80px 24px 24px' }}>
+        <div style={{ maxWidth: 1000, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 36px' }}>
+            <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '11px', fontWeight: 700, color: '#5B4B8A', textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0 }}>
+              Find a coach in a swipe
+            </p>
+            <h2 style={{ fontFamily: "'DM Serif Display',serif", fontSize: 'clamp(26px,3.5vw,40px)', color: '#1E3A5F', margin: '10px 0 0', lineHeight: 1.12 }}>
+              See who they are and what they help with.
+            </h2>
+            <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '15px', color: '#6B7280', lineHeight: 1.65, margin: '12px 0 0' }}>
+              Every coach has a profile with their speciality, where they are based, and whether they are taking clients. Read their story, then send an enquiry.
+            </p>
+          </div>
+          <CoachCards />
+          <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '12px', color: '#9CA3AF', textAlign: 'center', margin: '16px 0 0' }}>
+            Example coaches. Real coaches are inside the app.
+          </p>
         </div>
       </section>
 

@@ -1,0 +1,109 @@
+/* Marketing teasers. Made up businesses and coaches in the current app look. Classes are prefixed tz- so nothing else on the site is touched. */
+.tz-root{--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;font-family:var(--sans);box-sizing:border-box}
+.tz-root *,.tz-root *::before,.tz-root *::after{box-sizing:border-box}
+/* phone */
+.tz-phone{width:262px;flex:0 0 auto;border-radius:46px;background:#0c1520;padding:9px;box-shadow:0 40px 80px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.07);transform:rotate(-1.5deg)}
+.tz-screen{border-radius:38px;overflow:hidden;height:640px;padding:20px 14px 12px;display:flex;flex-direction:column;position:relative}
+.tz-screen.tz-life{background:linear-gradient(180deg,#2E1219,#1C0D12)}
+.tz-screen.tz-elev{background:linear-gradient(180deg,#2A1F4A,#191230)}
+.tz-sb{display:flex;justify-content:space-between;font-size:11px;color:rgba(245,240,232,.55);font-weight:600;margin-bottom:10px}
+.tz-ttl{font-family:var(--serif);font-size:21px;color:#F5F0E8;margin:0 0 8px}
+.tz-kick{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,232,.5);margin:0}
+
+/* bank card, 1.586 ratio like the app */
+.tz-card{position:relative;width:100%;aspect-ratio:1.586;border-radius:13px;overflow:hidden;color:var(--fg,#fff);box-shadow:0 -4px 10px rgba(0,0,0,.28)}
+.tz-card .tz-tile{position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px}
+.tz-card .tz-nm{position:absolute;left:52px;top:9px;right:56px;font-family:var(--serif);font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tz-card .tz-pill{position:absolute;left:52px;top:30px;border:1px solid currentColor;border-radius:99px;padding:1px 8px;font-size:8.5px;font-weight:700}
+.tz-card .tz-sl{position:absolute;left:52px;top:49px;right:10px;font-size:8.5px;font-weight:500;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tz-card .tz-heart{position:absolute;right:11px;top:30px;font-size:15px;line-height:1;opacity:.9}
+.tz-card .tz-mk{position:absolute;right:9px;top:9px;border:1px solid currentColor;border-radius:5px;padding:1px 5px;font-size:7.5px;font-weight:700;letter-spacing:.6px;opacity:.85}
+.tz-card .tz-wm{position:absolute;right:-12px;bottom:-26px;font-family:var(--serif);font-size:92px;opacity:.12;line-height:1}
+.tz-card .tz-code{position:absolute;left:12px;bottom:26px;font-size:7px;letter-spacing:1.2px;font-weight:700;opacity:.75}
+.tz-card .tz-num{position:absolute;left:12px;bottom:9px;font-size:15px;font-weight:700;letter-spacing:3px}
+.tz-card .tz-chips{position:absolute;right:10px;bottom:9px;display:flex;gap:4px}
+.tz-card .tz-chips span{border:1px solid currentColor;border-radius:99px;padding:1px 7px;font-size:7.5px;font-weight:600;opacity:.85}
+.tz-stack .tz-card + .tz-card{margin-top:-64px}
+.tz-ubp{--fg:#F5F1E8;background:linear-gradient(135deg,#0E2340,#1E3A5F 55%,#14294A);border:1px solid rgba(255,255,255,.14)}
+.tz-ubp .tz-ring{position:absolute;right:-50px;bottom:-80px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
+.tz-ubp .tz-ring.tz-b{right:-28px;bottom:-60px;width:156px;height:156px;border-color:rgba(255,255,255,.07)}
+.tz-ubp .tz-big{position:absolute;left:12px;top:58px;font-size:6px;letter-spacing:1.3px;font-weight:700;opacity:.6}
+.tz-ubp .tz-n0{position:absolute;left:12px;top:67px;font-size:20px;letter-spacing:5px;font-weight:700}
+.tz-ubp .tz-free{position:absolute;right:10px;top:70px;border:1px solid rgba(245,241,232,.5);border-radius:99px;padding:2px 9px;font-size:8.5px;font-weight:700;background:rgba(255,255,255,.08)}
+.tz-ubp .tz-tg{position:absolute;left:12px;right:44px;bottom:10px;font-size:8.5px;font-weight:500;opacity:.9;line-height:1.35}
+.tz-ubp .tz-go{position:absolute;right:10px;bottom:9px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(245,241,232,.45);display:flex;align-items:center;justify-content:center;font-size:11px}
+.tz-screen.tz-life .tz-hint{background:rgba(217,89,107,.2);border-color:rgba(238,135,150,.45)}
+.tz-hint{margin-top:auto;background:rgba(245,240,232,.1);border:1px solid rgba(245,240,232,.16);border-radius:10px;padding:8px 10px;text-align:center;font-size:10.5px;font-weight:700;color:#F5F0E8}
+
+/* search and filter rows in the phone */
+.tz-srch{display:flex;align-items:center;gap:7px;background:rgba(245,240,232,.1);border:1px solid rgba(245,240,232,.14);border-radius:10px;padding:7px 10px;font-size:10.5px;color:rgba(245,240,232,.55);margin:0 0 8px}
+.tz-srch::before{content:"";width:9px;height:9px;border:1.5px solid rgba(245,240,232,.55);border-radius:50%}
+.tz-card .tz-ab{position:absolute;left:12px;right:12px;top:74px;font-size:9px;line-height:1.35;opacity:.9}
+.tz-card .tz-hr{position:absolute;left:12px;bottom:46px;font-size:8px;font-weight:700;letter-spacing:.3px;opacity:.85}
+.tz-coach .tz-bio{font-size:8px;line-height:1.35;opacity:.85;margin:0 0 5px}
+.tz-coach .tz-tags{display:flex;gap:4px;margin-bottom:6px}
+.tz-coach .tz-tags span{font-size:7.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+/* coach card */
+.tz-chipsrow{display:flex;gap:5px;margin:0 0 10px}
+.tz-chipsrow span{font-size:9.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(245,240,232,.12);color:rgba(245,240,232,.6)}
+.tz-chipsrow span.on{background:#F5F0E8;color:#1E3A5F}
+.tz-coaches{position:relative;height:310px;margin-bottom:8px}
+.tz-coach{position:absolute;width:190px;aspect-ratio:600/820;border-radius:18px;overflow:hidden;color:#fff;box-shadow:0 14px 26px rgba(0,0,0,.4)}
+.tz-coach .tz-ph{position:absolute;inset:0}
+.tz-coach .tz-ph::before{content:"";position:absolute;left:50%;top:22%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:rgba(255,255,255,.3)}
+.tz-coach .tz-ph::after{content:"";position:absolute;left:50%;top:50%;width:166px;height:170px;margin-left:-83px;border-radius:84px 84px 0 0;background:rgba(255,255,255,.24)}
+.tz-coach .tz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.9))}
+.tz-coach .tz-info{position:absolute;left:12px;right:10px;bottom:12px}
+.tz-coach .tz-st{display:inline-block;font-size:8px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-bottom:6px}
+.tz-coach .tz-cn{font-family:var(--serif);font-size:17px;line-height:1.1}
+.tz-coach .tz-cc{font-size:10px;opacity:.85;margin:2px 0 6px}
+.tz-coach .tz-cx{display:flex;gap:4px;flex-wrap:wrap}
+.tz-coach .tz-cx span{font-size:7.5px;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 6px}
+.tz-dots{display:flex;justify-content:center;gap:5px;margin-bottom:8px}
+.tz-dots i{display:block;width:5px;height:5px;border-radius:3px;background:rgba(245,240,232,.3)}
+.tz-dots i.on{width:15px;background:#F5F0E8}
+.tz-hint.tz-solid{background:#F5F0E8;color:#1E3A5F;border:0}
+
+
+/* mental health */
+.tz-screen.tz-well{background:linear-gradient(180deg,#2E1219,#1C0D12)}
+.tz-crisis{display:flex;align-items:center;gap:9px;background:rgba(217,89,107,.22);border:1px solid rgba(238,135,150,.5);border-radius:12px;padding:9px 10px;margin:0 0 10px}
+.tz-crisis .tz-ic{flex:0 0 26px;height:26px;border-radius:50%;background:#D9596B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tz-crisis b{display:block;font-size:11.5px;color:#F5F0E8}
+.tz-crisis small{display:block;font-size:9px;color:rgba(245,240,232,.65);margin-top:1px}
+.tz-hl{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.tz-hl .tz-it{display:flex;align-items:center;gap:8px;background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.12);border-radius:10px;padding:7px 9px}
+.tz-hl .tz-it .tz-t{flex:1;min-width:0}
+.tz-hl .tz-it b{display:block;font-size:11px;color:#F5F0E8}
+.tz-hl .tz-it small{display:block;font-size:8.5px;color:rgba(245,240,232,.6);margin-top:1px}
+.tz-hl .tz-it .tz-num{font-size:10.5px;font-weight:700;color:#F5F0E8;white-space:nowrap;letter-spacing:0}
+.tz-hl .tz-it .tz-call{flex:0 0 24px;height:24px;border-radius:50%;border:1px solid rgba(238,135,150,.6);color:#EE8796;display:flex;align-items:center;justify-content:center;font-size:11px}
+.tz-cats{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
+.tz-cats span{font-size:9px;font-weight:600;padding:3px 8px;border-radius:20px;background:rgba(245,240,232,.1);color:rgba(245,240,232,.65)}
+.tz-cats span.on{background:#F5F0E8;color:#2E1219}
+.tz-more{margin-top:auto;margin-bottom:8px;text-align:center;font-size:10.5px;font-weight:700;color:#2E1219;background:#F5F0E8;border-radius:10px;padding:8px}
+.tz-disc{font-size:9px;line-height:1.4;color:rgba(245,240,232,.55);text-align:center}
+
+.tz-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tz-row .tz-card{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.tz-row .tz-card .tz-nm{font-size:19px}
+.tz-row .tz-card .tz-tile{width:42px;height:42px;font-size:17px}
+.tz-row .tz-card .tz-nm{left:64px;top:12px}
+.tz-row .tz-card .tz-pill,.tz-row .tz-card .tz-sl{left:64px}
+.tz-row .tz-card .tz-pill{top:38px;font-size:10px}
+.tz-row .tz-card .tz-sl{top:62px;font-size:10px}
+.tz-row .tz-card .tz-num{font-size:19px}
+.tz-row .tz-card .tz-code,.tz-row .tz-card .tz-chips span{font-size:8.5px}
+.tz-row .tz-card .tz-heart{font-size:19px;top:38px;right:14px}
+.tz-row .tz-card .tz-ab{top:94px;left:14px;right:14px;font-size:10px}
+.tz-row .tz-card .tz-hr{left:14px;bottom:66px;font-size:8.5px}
+.tz-row .tz-card .tz-code{left:14px;bottom:44px}
+.tz-row .tz-card .tz-num{left:14px;bottom:12px}
+.tz-row .tz-card .tz-chips{bottom:12px;right:14px}
+.tz-crow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.tz-crow .tz-coach{position:relative;width:100%;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+
+.tz-flat{width:214px;height:463px;border-radius:0;padding:18px 12px 10px}
+.tz-flat .tz-coaches{height:262px}
+.tz-flat .tz-coach{width:150px}
+.tz-flat .tz-srch{display:none}
