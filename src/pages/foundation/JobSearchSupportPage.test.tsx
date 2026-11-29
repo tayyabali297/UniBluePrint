@@ -57,10 +57,10 @@ async function clickAndAwaitStep(buttonText: string, nextStepHeading: string) {
 
 /** Drives the QuestionFlow wizard from the first question through to submit. */
 async function completeWizard() {
-  // field_or_industry — IndustrySelect, picked via "Other — not listed" so
+  // field_or_industry — IndustrySelect, picked via "Other, not listed" so
   // this doesn't depend on the real INDUSTRIES list's contents.
   fireEvent.click(await screen.findByText("Search your industry…"));
-  fireEvent.click(await screen.findByText("Other — not listed"));
+  fireEvent.click(await screen.findByText("Other, not listed"));
   fireEvent.change(screen.getByLabelText("Your industry"), { target: { value: "Software Engineering" } });
   await clickAndAwaitStep("Next", "What are you looking for?");
 
