@@ -246,7 +246,7 @@ Data types collected. For each one: collected, not shared, required for app func
 | Messages | Other in-app messages | Chat messages between members |
 | Calendar | Calendar events | Events the member types in or brings in from a link are saved to their account. Events read from the phone's own calendar are read on the device only and never sent. Optional |
 | App activity | App interactions | Which partner cards and offers a member opens, and follows of partners and coaches when that option is on |
-| App activity | Other user generated content | Posts, comments, listings, award votes, time capsule notes |
+| App activity | Other user generated content | Posts, comments, listings, award votes, time capsule notes, coach star ratings |
 | App info and performance | Crash logs, Diagnostics | Only when crash reporting is switched on |
 | Device or other IDs | Device or other IDs | Push notification token |
 

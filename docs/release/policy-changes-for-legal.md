@@ -20,6 +20,8 @@ Files: `src/pages/legal/TermsPage.jsx` and `src/pages/legal/PrivacyPage.jsx`. No
 | 2 Data we collect | Community data now includes listings, boards, questions and answers. New "Safety data" line: reports and blocks | Moderation records exist in `content_reports` and block tables |
 | 3 How we use data | New line: review reports and enforce the Community Standards | Same |
 | 6 Transfers | Names Stripe, Google, Expo, Sentry and Mailchimp as providers that may process data outside the EEA, under Standard Contractual Clauses | Matches the providers listed in section 5 |
+| 2 Data we collect (29 Nov) | New line: Coach ratings, the star rating a member gives a coach, one per coach, linked to the account | The app already stores these in `coach_ratings`. They were missing from the policy and from the Data Safety form |
+| 5 Third parties (29 Nov) | Android push now says it goes through Google's Firebase Cloud Messaging, not only "Apple or Google" | Firebase is in the Android build for push |
 
 Already in the policy from the earlier update (no change needed): calendar, camera and Live, award votes, time capsule notes, Split the bill entries, push token, date of birth, location.
 
