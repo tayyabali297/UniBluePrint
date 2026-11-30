@@ -1,5 +1,7 @@
-// App Store and Google Play badges. The apps are not live yet, so these are not links.
-// On launch day, swap them for Apple's and Google's official badge artwork with the store links.
+// App Store and Google Play badges. They read the launch switch in src/config/launch.js:
+// coming soon (not a link), or live (link to the store).
+// At launch, swap the icons for Apple's and Google's official badge artwork if you want it.
+import { launchState } from '../../config/launch'
 
 const Apple = ({ size }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="#fff" aria-hidden="true">
@@ -16,20 +18,35 @@ const Play = ({ size }) => (
   </svg>
 )
 
+const TEXT = {
+  ios: {
+    soon: ['Download on the', 'App Store', 'App Store, coming soon'],
+    live: ['Download on the', 'App Store', 'Download on the App Store'],
+  },
+  android: {
+    soon: ['Get it on', 'Google Play', 'Google Play, coming soon'],
+    live: ['Get it on', 'Google Play', 'Get it on Google Play'],
+  },
+}
+
+function Badge({ phone, state, big }) {
+  const Icon = phone === 'ios' ? Apple : Play
+  const [small, main, label] = TEXT[phone][state.mode]
+  const inner = big
+    ? <><Icon size={26} /><em><small>{small}</small>{main}</em></>
+    : <><Icon size={18} />{phone === 'ios' ? 'App Store' : 'Google Play'}</>
+  const cls = big ? undefined : 'nw-ic'
+  if (!state.href) return <span className={cls} aria-label={label}>{inner}</span>
+  return <a className={cls} href={state.href} target="_blank" rel="noopener noreferrer" aria-label={label}>{inner}</a>
+}
+
 export default function StoreBadges({ big = false, small = false }) {
   const cls = ['nw-stores', big && 'nw-big', small && 'nw-sm'].filter(Boolean).join(' ')
-  if (big) {
-    return (
-      <div className={cls}>
-        <span aria-label="App Store, coming soon"><Apple size={26} /><em><small>Download on the</small>App Store</em></span>
-        <span aria-label="Google Play, coming soon"><Play size={26} /><em><small>Get it on</small>Google Play</em></span>
-      </div>
-    )
-  }
+  const s = launchState()
   return (
     <div className={cls}>
-      <span className="nw-ic" aria-label="App Store, coming soon"><Apple size={18} />App Store</span>
-      <span className="nw-ic" aria-label="Google Play, coming soon"><Play size={18} />Google Play</span>
+      <Badge phone="ios" state={s.ios} big={big} />
+      <Badge phone="android" state={s.android} big={big} />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { X } from 'lucide-react'
+import { launchCta, bannerText } from '../../config/launch'
 
 const STORAGE_KEY = 'ubp_trial_banner_dismissed'
 
@@ -35,7 +36,7 @@ export default function TrialBanner() {
       }}
     >
       <Link
-        to="/waitlist"
+        to={launchCta().href}
         style={{
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '13px',
@@ -46,7 +47,7 @@ export default function TrialBanner() {
           textUnderlineOffset: '2px',
         }}
       >
-        Free until 31 January. Join now and try everything. Join the waitlist.
+        {bannerText()}
       </Link>
 
       <button

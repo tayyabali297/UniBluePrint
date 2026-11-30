@@ -1,8 +1,12 @@
 import { Helmet } from 'react-helmet-async'
+import { Navigate } from 'react-router-dom'
+import { storeNote, launchState } from '../../config/launch'
 import { StoreBadges, WaitlistCard } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwWaitlist() {
+  // Once the apps are live there is nothing left to wait for, so send people to the download page.
+  if (launchState().stage === 'live') return <Navigate to="/download" replace />
   return (
     <>
       <Helmet>
@@ -17,7 +21,7 @@ export default function NwWaitlist() {
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Who it is for</p><h2>Anyone aged 18 or over in Ireland.</h2><p className="nw-sub">Students, apprentices and workers on every pathway. Tell us which one you are and we will point you to the right place first.</p><div className="nw-grid3"><div className="nw-feat"><div className="nw-ic">▤</div><h3>Students</h3><p>University, college, PLC and everything in between.</p></div><div className="nw-feat"><div className="nw-ic">⚙</div><h3>Apprentices</h3><p>Trade and professional apprenticeships.</p></div><div className="nw-feat"><div className="nw-ic">↗</div><h3>Workers</h3><p>Already working and looking for the next step.</p></div></div></div></section>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">What the form says back</p><h2>Every message is clear.</h2><p className="nw-sub">These are the messages people see after they press the button.</p><div className="nw-stt"><div className="nw-sx nw-g"><b>You are on the list.</b>Thanks. We will email you on launch day.</div><div className="nw-sx nw-n"><b>You are already on the list.</b>No need to sign up again. We have you.</div><div className="nw-sx nw-a"><b>That email does not look right.</b>Check it and try again.</div><div className="nw-sx nw-r"><b>Something went wrong.</b>Please try again in a moment, or write to us.</div></div></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Questions</p><h2>Quick answers.</h2><div className="nw-qas"><details className="nw-qa"><summary>What will you do with my email?</summary><p>We use it to tell you when the app is live. If you ticked the box, we also send The Weekly Blueprint. We never sell your email.</p></details><details className="nw-qa"><summary>Can I leave the list?</summary><p>Yes. Every email has an unsubscribe link. You can also write to us and we will remove you.</p></details><details className="nw-qa"><summary>Do I need to join to use UniBlueprint?</summary><p>No. You can join free on the website today. The waitlist is only for the launch email.</p></details><details className="nw-qa"><summary>When is launch?</summary><p>Soon. Join the waitlist and you will be the first to know.</p></details></div></div></section>
-      <section className="nw-final"><h2>Be first to know.</h2><p>Join the waitlist. One email on launch day.</p><StoreBadges /><p className="nw-soon">Coming to iOS and Android</p></section>
+      <section className="nw-final"><h2>Be first to know.</h2><p>Join the waitlist. One email on launch day.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
       </div>
     </>
   )

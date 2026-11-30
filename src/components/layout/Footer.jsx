@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Instagram } from 'lucide-react'
 import UBPLogo from '../ui/UBPLogo'
 import { SUPPORT_EMAIL } from '../../lib/site'
+import { launchCta } from '../../config/launch'
 
 // ─── TikTok SVG (not in lucide-react) ─────────────────────────────────────────
 function TikTokIcon({ size = 18 }) {
@@ -41,7 +42,7 @@ const COLUMNS = [
       { label: 'For Parents',      href: '/parents' },
       { label: 'Safety and trust', href: '/safety' },
       { label: 'Press and brand',  href: '/press' },
-      { label: 'Join the waitlist', href: '/waitlist' },
+      launchCta(),
     ],
   },
   {
