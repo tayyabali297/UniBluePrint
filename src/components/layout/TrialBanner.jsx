@@ -35,7 +35,7 @@ export default function TrialBanner() {
       }}
     >
       <Link
-        to="/pricing"
+        to="/waitlist"
         style={{
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '13px',
@@ -46,7 +46,7 @@ export default function TrialBanner() {
           textUnderlineOffset: '2px',
         }}
       >
-        50% OFF all services, free trial. Your Blueprint. Half the price.
+        Free until 31 January. Join now and try everything. Join the waitlist.
       </Link>
 
       <button

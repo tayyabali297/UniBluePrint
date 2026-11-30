@@ -8,22 +8,12 @@ import ProtectedRoute from './components/auth/ProtectedRoute'
 import RequireRole from './components/auth/RequireRole'
 import PageLoader from './components/layout/PageLoader'
 
-const HomePage = lazy(() => import('./pages/HomePage'))
-const AboutPage = lazy(() => import('./pages/AboutPage'))
 const BehindTheBlueprintPage = lazy(() => import('./pages/BehindTheBlueprintPage'))
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage'))
-const FoundationBlueprintPage = lazy(() => import('./pages/FoundationBlueprintPage'))
-const ElevationBlueprintPage = lazy(() => import('./pages/ElevationBlueprintPage'))
 const ElevationCoachProfilePage = lazy(() => import('./pages/ElevationCoachProfilePage'))
 const ElevationCoachBookingPage = lazy(() => import('./pages/ElevationCoachBookingPage'))
-const LifestyleBlueprintPage = lazy(() => import('./pages/LifestyleBlueprintPage'))
-const CampusConnectPage = lazy(() => import('./pages/CampusConnectPage'))
-const CourseConnectPage = lazy(() => import('./pages/CourseConnectPage'))
-const CourseCompassPage = lazy(() => import('./pages/CourseCompassPage'))
 const PricingPage = lazy(() => import('./pages/PricingPage'))
 const FreeTrialPage = lazy(() => import('./pages/FreeTrialPage'))
-const ForUniversitiesPage = lazy(() => import('./pages/ForUniversitiesPage'))
-const ForBusinessesPage = lazy(() => import('./pages/ForBusinessesPage'))
 const PartnersPage = lazy(() => import('./pages/PartnersPage'))
 const JoinPage = lazy(() => import('./pages/JoinPage'))
 const ContributorsLandingPage = lazy(() => import('./pages/contributors/ContributorsLandingPage'))
@@ -42,10 +32,7 @@ const PortfolioBuildingPage = lazy(() => import('./pages/foundation/PortfolioBui
 const MyDocumentsPage = lazy(() => import('./pages/foundation/MyDocumentsPage'))
 const CareerProfilePage = lazy(() => import('./pages/foundation/CareerProfilePage'))
 const HandlerQueuePage = lazy(() => import('./pages/handler/HandlerQueuePage'))
-const FAQsPage = lazy(() => import('./pages/FAQsPage'))
-const ContactPage = lazy(() => import('./pages/ContactPage'))
 const HelpPage = lazy(() => import('./pages/HelpPage'))
-const DownloadPage = lazy(() => import('./pages/DownloadPage'))
 const ComingSoonPage = lazy(() => import('./pages/ComingSoonPage'))
 const SubscriptionSuccessPage = lazy(() => import('./pages/SubscriptionSuccessPage'))
 const FoundationPaymentSuccessPage = lazy(() => import('./pages/FoundationPaymentSuccessPage'))
@@ -70,6 +57,27 @@ const ChildSafetyPage = lazy(() => import('./pages/legal/ChildSafetyPage'))
 const CookiesPage = lazy(() => import('./pages/legal/CookiesPage'))
 const RefundPolicyPage = lazy(() => import('./pages/legal/RefundPolicyPage'))
 const AccessibilityPage = lazy(() => import('./pages/legal/AccessibilityPage'))
+
+// New public look (generated from the approved mockups). The old page files are still in src/pages
+// and can be switched back by pointing the routes below at them again.
+const NwHome = lazy(() => import('./pages/newlook/NwHome'))
+const NwAbout = lazy(() => import('./pages/newlook/NwAbout'))
+const NwFoundation = lazy(() => import('./pages/newlook/NwFoundation'))
+const NwElevation = lazy(() => import('./pages/newlook/NwElevation'))
+const NwLifestyle = lazy(() => import('./pages/newlook/NwLifestyle'))
+const NwCommunity = lazy(() => import('./pages/newlook/NwCommunity'))
+const NwCompass = lazy(() => import('./pages/newlook/NwCompass'))
+const NwDownload = lazy(() => import('./pages/newlook/NwDownload'))
+const NwPartners = lazy(() => import('./pages/newlook/NwPartners'))
+const NwUniversities = lazy(() => import('./pages/newlook/NwUniversities'))
+const NwContact = lazy(() => import('./pages/newlook/NwContact'))
+const NwFaqs = lazy(() => import('./pages/newlook/NwFaqs'))
+const NwSafety = lazy(() => import('./pages/newlook/NwSafety'))
+const NwWeeklyBlueprint = lazy(() => import('./pages/newlook/NwWeeklyBlueprint'))
+const NwParents = lazy(() => import('./pages/newlook/NwParents'))
+const NwPress = lazy(() => import('./pages/newlook/NwPress'))
+const NwWaitlist = lazy(() => import('./pages/newlook/NwWaitlist'))
+const NwPlacements = lazy(() => import('./pages/newlook/NwPlacements'))
 
 const BudgetingPage = lazy(() => import('./pages/BudgetingPage'))
 const AdBoardPage = lazy(() => import('./pages/AdBoardPage'))
@@ -97,12 +105,12 @@ function AppRoutes() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Route path="/" element={<NwHome />} />
+        <Route path="/about" element={<NwAbout />} />
         <Route path="/behind-the-blueprint" element={<BehindTheBlueprintPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
-        <Route path="/foundation-blueprint" element={<FoundationBlueprintPage />} />
-        <Route path="/elevation-blueprint" element={<ElevationBlueprintPage />} />
+        <Route path="/foundation-blueprint" element={<NwFoundation />} />
+        <Route path="/elevation-blueprint" element={<NwElevation />} />
         {/* Public, no auth wall — a single coach's shareable preview link
             (the "Partiful pattern": works for someone signed out with no
             app, see ElevationCoachProfilePage.jsx's own comment). Not
@@ -116,15 +124,15 @@ function AppRoutes() {
             CoachBookingScreen flow, see constants/site.js's
             coachBookingUrl() on the app side. */}
         <Route path="/elevation/book-coach" element={<ElevationCoachBookingPage />} />
-        <Route path="/lifestyle-blueprint" element={<LifestyleBlueprintPage />} />
-        <Route path="/campus-connect" element={<CampusConnectPage />} />
-        <Route path="/course-connect" element={<CourseConnectPage />} />
-        <Route path="/course-compass" element={<CourseCompassPage />} />
+        <Route path="/lifestyle-blueprint" element={<NwLifestyle />} />
+        <Route path="/campus-connect" element={<NwCommunity />} />
+        <Route path="/course-connect" element={<NwCommunity />} />
+        <Route path="/course-compass" element={<NwCompass />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/free-trial" element={<FreeTrialPage />} />
         <Route path="/september-trial" element={<Navigate to="/free-trial" replace />} />
-        <Route path="/for-universities" element={<ForUniversitiesPage />} />
-        <Route path="/for-businesses" element={<ForBusinessesPage />} />
+        <Route path="/for-universities" element={<NwUniversities />} />
+        <Route path="/for-businesses" element={<NwPartners />} />
         <Route path="/budgeting" element={<BudgetingPage />} />
         <Route path="/ad-board" element={<AdBoardPage />} />
         <Route path="/partners" element={<PartnersPage />} />
@@ -269,10 +277,16 @@ function AppRoutes() {
         <Route path="/join-handler" element={<Navigate to="/join#handler-form" replace />} />
         <Route path="/join-coach" element={<Navigate to="/join#coach-form" replace />} />
         <Route path="/ambassadors" element={<Navigate to="/join#ambassador-form" replace />} />
-        <Route path="/faqs" element={<FAQsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/waitlist" element={<NwWaitlist />} />
+        <Route path="/placements" element={<NwPlacements />} />
+        <Route path="/safety" element={<NwSafety />} />
+        <Route path="/weekly-blueprint" element={<NwWeeklyBlueprint />} />
+        <Route path="/parents" element={<NwParents />} />
+        <Route path="/press" element={<NwPress />} />
+        <Route path="/faqs" element={<NwFaqs />} />
+        <Route path="/contact" element={<NwContact />} />
         <Route path="/help" element={<HelpPage />} />
-        <Route path="/download" element={<DownloadPage />} />
+        <Route path="/download" element={<NwDownload />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />

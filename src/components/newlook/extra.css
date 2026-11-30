@@ -1,0 +1,16 @@
+/* Extra rules for the working components (the generated sheet only knew the static mockups). */
+.nw-root .nw-wlf .nw-opts{display:flex;gap:8px;flex-wrap:wrap}
+.nw-root .nw-wlf .nw-opts button{border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:13px;font-weight:600;background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.nw-root .nw-wlf .nw-opts button.nw-on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.nw-root .nw-wlf .nw-ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5}
+.nw-root .nw-wlf .nw-fld label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 6px;color:var(--ink)}
+.nw-root .nw-wlf .nw-in{color:var(--ink)}
+.nw-root .nw-notify{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:6px 0 4px}
+.nw-root .nw-notify .nw-btn{flex:0 0 auto}
+.nw-root .nw-form .nw-fld label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 6px;color:var(--ink)}
+.nw-root .nw-dts i:focus-visible{outline:2px solid #F5F0E8;outline-offset:3px}
+.nw-root .nw-mnav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nw-root .nw-btn{display:inline-block;border:0;cursor:pointer;font-family:var(--sans)}
+.nw-root .nw-stores.nw-big{justify-content:flex-start}
+.nw-root .nw-final .nw-stores{justify-content:center}
+@media (max-width:760px){.nw-root .nw-notify .nw-btn{width:100%;text-align:center}}
