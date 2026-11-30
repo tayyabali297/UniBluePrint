@@ -56,7 +56,7 @@ function EnquiryForm({ id, fields, submit, label, successTitle, successText, ext
       {state === 'bad' && <div className="nw-msg bad" role="alert"><b>Something went wrong.</b>{message}</div>}
       {extraNote}
       <p className="nw-fine">By sending this you agree to our <Link to="/terms" style={{ textDecoration: 'underline' }}>Terms</Link> and <Link to="/privacy" style={{ textDecoration: 'underline' }}>Privacy policy</Link>.</p>
-      <button className="nw-btn p" type="submit" disabled={state === 'loading'} style={{ alignSelf: 'flex-start' }}>{state === 'loading' ? 'Sending...' : label}</button>
+      <button className="nw-btn nw-p" type="submit" disabled={state === 'loading'} style={{ alignSelf: 'flex-start' }}>{state === 'loading' ? 'Sending...' : label}</button>
     </form>
   )
 }
