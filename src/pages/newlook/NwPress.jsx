@@ -1,0 +1,28 @@
+import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
+import { StoreBadges } from '../../components/newlook'
+import '../../components/newlook/newlook.css'
+
+export default function NwPress() {
+  return (
+    <>
+      <Helmet>
+        <title>Press and brand | UniBlueprint</title>
+        <meta name="description" content="Facts, boilerplate and brand rules for press, partners and creators." />
+        <meta property="og:title" content="Press and brand | UniBlueprint" />
+        <meta property="og:description" content="Facts, boilerplate and brand rules for press, partners and creators." />
+      </Helmet>
+      <div className="nw-root">
+      <section className="nw-hero"><div className="nw-dots"></div><div className="nw-grid"><div className="nw-tx"><p className="nw-eyebrow">Press and brand</p><h1>Everything you need to talk about us.</h1><p className="nw-lead">Facts, words and brand rules for journalists, partners, colleges and creators. Please get in touch before you publish anything about a person or a partner.</p><div className="nw-ctas"><Link to="/contact" className="nw-btn nw-l">Email the team</Link></div><div className="nw-chips"><span>Facts</span><span>Boilerplate</span><span>Logo and colours</span><span>Do and do not</span></div></div></div></section>
+      <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">At a glance</p><h2>The short version.</h2><div className="nw-facts"><div className="nw-fa"><b>2026</b><span>Founded in Ireland</span></div><div className="nw-fa"><b>18+</b><span>Members are adults</span></div><div className="nw-fa"><b>5</b><span>Places in one app</span></div><div className="nw-fa"><b>31 Jan</b><span>Pro is free for everyone until</span></div></div></div></section>
+      <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">About UniBlueprint</p><h2>Boilerplate you can copy.</h2><p className="nw-sub">Use this wherever you need a short description.</p><div className="nw-boiler">UniBlueprint is an app and website for students, apprentices and workers across Ireland. It brings career document support, coaches, local discount cards, wellbeing support and two communities, Campus Connect and Course Connect, into one app. UniBlueprint was founded in 2026 and is free to join. It is run by UniBlueprint Limited, a company registered in Ireland.</div></div></section>
+      <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Logo</p><h2>The UBP mark.</h2><p className="nw-sub">Use the mark on navy or cream. Keep clear space around it equal to the height of the letter U.</p><div className="nw-lgo"><div className="nw-lb" style={{ background: "#1E3A5F", color: "#F5F0E8" }}><div className="nw-lg">UBP<small></small></div></div><div className="nw-lb" style={{ background: "#F5F0E8", color: "#1E3A5F" }}><div className="nw-lg">UBP<small></small></div></div><div className="nw-lb" style={{ background: "#fff", color: "#1E3A5F" }}><div className="nw-lg">UniBlueprint<small></small></div></div></div></div></section>
+      <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Colours</p><h2>One main colour, five pillar colours.</h2><p className="nw-sub">Each part of the app has its own colour. Navy leads everywhere else.</p><div className="nw-sw5"><div className="nw-s5"><i style={{ background: "#1E3A5F" }}></i><b>UBP Navy</b><span>#1E3A5F. The main colour.</span></div><div className="nw-s5"><i style={{ background: "#F5F0E8" }}></i><b>Cream</b><span>#F5F0E8. Backgrounds and text on navy.</span></div><div className="nw-s5"><i style={{ background: "#D9596B" }}></i><b>Lifestyle rose</b><span>#D9596B</span></div><div className="nw-s5"><i style={{ background: "#5B4B8A" }}></i><b>Elevation violet</b><span>#5B4B8A</span></div><div className="nw-s5"><i style={{ background: "#2F7F6F" }}></i><b>Campus teal</b><span>#2F7F6F</span></div><div className="nw-s5"><i style={{ background: "#B4572F" }}></i><b>Course rust</b><span>#B4572F</span></div></div></div></section>
+      <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Type</p><h2>Two fonts.</h2><div className="nw-grid3"><div className="nw-feat"><h3 style={{ fontSize: "30px" }}>DM Serif Display</h3><p>Headlines and names.</p></div><div className="nw-feat"><h3 style={{ fontFamily: "var(--sans)", fontWeight: "700" }}>DM Sans</h3><p>Body text, buttons and labels.</p></div></div></div></section>
+      <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Rules</p><h2>Do and do not.</h2><div className="nw-dd"><div className="nw-do"><b>Do</b>Say UniBlueprint or UBP. Say it is free to join. Say members are 18 and over. Use the real app screens we send you.</div><div className="nw-dont"><b>Do not</b>{"Stretch or recolour the mark. Show prices for plans in app screenshots. Use a partner's or coach's name or photo without asking them. Say the app takes payments."}</div></div></div></section>
+      <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Contact</p><h2>Talk to a person.</h2><p className="nw-sub">We reply within 2 business days.</p><div className="nw-band" style={{ background: "var(--navy)" }}><div><b>desmond@uniblueprint.ie</b><span>For press, partnerships and brand questions. Choose Media or press as the subject.</span></div><Link to="/contact" className="nw-btn" style={{ color: "var(--navy)" }}>Email us</Link></div></div></section>
+      <section className="nw-final"><h2>Tell the story with us.</h2><p>We are happy to help.</p><StoreBadges /><p className="nw-soon">Coming to iOS and Android</p></section>
+      </div>
+    </>
+  )
+}
