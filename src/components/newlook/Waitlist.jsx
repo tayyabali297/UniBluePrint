@@ -77,7 +77,7 @@ export function WaitlistCard({ source = 'waitlist' }) {
           </label>
           <Honeypot value={f.hp} onChange={f.setHp} />
           {f.state !== 'idle' && f.state !== 'loading' && <Status state={f.state} />}
-          <button className="nw-btn p" type="submit" disabled={f.state === 'loading'}>{f.state === 'loading' ? 'Joining...' : 'Join the waitlist'}</button>
+          <button className="nw-btn nw-p" type="submit" disabled={f.state === 'loading'}>{f.state === 'loading' ? 'Joining...' : 'Join the waitlist'}</button>
           <p className="nw-tiny">We use your email only for this. Unsubscribe any time. See our <Link to="/privacy" style={{ textDecoration: 'underline' }}>Privacy policy</Link>.</p>
         </>
       )}
@@ -98,7 +98,7 @@ export function WaitlistBand({ source = 'landing', title = 'Be first on launch d
           <label className="nw-vh" htmlFor={`wlb-${source}`} style={{ position: 'absolute', left: -9999 }}>Email address</label>
           <input id={`wlb-${source}`} className="nw-in" type="email" inputMode="email" autoComplete="email" placeholder="Your email address" value={f.email} onChange={(e) => f.setEmail(e.target.value)} required style={{ flex: '1 1 200px', width: 'auto' }} />
           <Honeypot value={f.hp} onChange={f.setHp} />
-          <button className="nw-btn l" type="submit" disabled={f.state === 'loading'}>{f.state === 'loading' ? 'Joining...' : 'Join the waitlist'}</button>
+          <button className="nw-btn nw-l" type="submit" disabled={f.state === 'loading'}>{f.state === 'loading' ? 'Joining...' : 'Join the waitlist'}</button>
           {withMagazine && (
             <label className="nw-ck" style={{ flex: '1 1 100%', display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13, opacity: 0.85 }}>
               <input type="checkbox" checked={f.magazine} onChange={(e) => f.setMagazine(e.target.checked)} />
@@ -122,7 +122,7 @@ export function NotifyBox({ source = 'download' }) {
           <label className="nw-vh" htmlFor={`nb-${source}`} style={{ position: 'absolute', left: -9999 }}>Your email address</label>
           <input id={`nb-${source}`} className="nw-in" type="email" inputMode="email" autoComplete="email" placeholder="Your email address" value={f.email} onChange={(e) => f.setEmail(e.target.value)} required style={{ flex: '1 1 200px', width: 'auto' }} />
           <Honeypot value={f.hp} onChange={f.setHp} />
-          <button className="nw-btn l" type="submit" disabled={f.state === 'loading'}>{f.state === 'loading' ? 'Joining...' : 'Tell me when it is live'}</button>
+          <button className="nw-btn nw-l" type="submit" disabled={f.state === 'loading'}>{f.state === 'loading' ? 'Joining...' : 'Tell me when it is live'}</button>
         </form>
       )}
       {f.state !== 'idle' && f.state !== 'loading' && f.state !== 'ok' && <Status state={f.state} />}
