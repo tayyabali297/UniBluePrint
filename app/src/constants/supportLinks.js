@@ -1,0 +1,61 @@
+// Support services shown in Campus Connect, for each kind of community.
+//
+// Student: your college's own student services, plus SUSI and the in-app Wellbeing page.
+// Apprentice: the National Apprenticeship Office, your training provider, Wellbeing.
+// Worker: employment rights, the Workplace Relations Commission, money advice, Wellbeing.
+//
+// Every web link is an official site. Your own college or training provider has no single
+// fixed page we can trust, so for those the link opens a search for that name. A search
+// never goes out of date. Plain copy, no prices, no promises.
+
+const search = (name, words) => `https://www.google.com/search?q=${encodeURIComponent(`${name} ${words}`)}`
+
+export const WELLBEING_ROW = {
+  key: 'wellbeing',
+  label: 'Wellbeing and helplines',
+  hint: 'Free Irish supports, in the app',
+  route: 'LifestyleWellbeing',
+}
+
+// userType is the profile's user_type. institution is the member's campus,
+// training provider or industry, if they set one. short is its display name.
+export function supportFor(userType, institution, short) {
+  const name = (short || institution || '').trim()
+
+  if (userType === 'apprentice') {
+    return {
+      sub: 'Help for apprentices, and national supports.',
+      rows: [
+        { key: 'nao', label: 'Apprenticeship support', hint: 'apprenticeship.ie', url: 'https://www.apprenticeship.ie' },
+        name
+          ? { key: 'provider', label: `Support at ${name}`, hint: 'Opens a search for their page', url: search(name, 'student support') }
+          : { key: 'etb', label: 'Your training provider', hint: 'etbi.ie', url: 'https://www.etbi.ie' },
+        WELLBEING_ROW,
+      ],
+    }
+  }
+
+  if (userType === 'worker') {
+    return {
+      sub: 'Help at work and with money, and national supports.',
+      rows: [
+        { key: 'rights', label: 'Your employment rights', hint: 'citizensinformation.ie', url: 'https://www.citizensinformation.ie' },
+        { key: 'wrc', label: 'Workplace Relations Commission', hint: 'workplacerelations.ie', url: 'https://www.workplacerelations.ie' },
+        { key: 'mabs', label: 'Money advice (MABS)', hint: 'mabs.ie', url: 'https://www.mabs.ie' },
+        WELLBEING_ROW,
+      ],
+    }
+  }
+
+  // Students and gap year members.
+  return {
+    sub: name ? `Help at ${name}, and national supports.` : 'Help at your college, and national supports.',
+    rows: [
+      name
+        ? { key: 'college', label: `Student services at ${name}`, hint: 'Opens a search for their page', url: search(name, 'student services') }
+        : { key: 'college', label: 'Find your college student services', hint: 'Add your college in Settings', url: search('Irish college', 'student services') },
+      { key: 'susi', label: 'Student grants (SUSI)', hint: 'susi.ie', url: 'https://www.susi.ie' },
+      WELLBEING_ROW,
+    ],
+  }
+}
