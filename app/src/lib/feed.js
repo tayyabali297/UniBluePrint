@@ -169,6 +169,7 @@ export async function fetchComments(postId) {
     .select('*')
     .eq('post_id', postId)
     .order('created_at', { ascending: true })
+    .limit(500) // a guard, so one very busy post cannot load without end
   if (error) throw error
   return data || []
 }
@@ -235,6 +236,7 @@ export async function fetchSavedPostsWithData(userId) {
     .select('post_id, created_at, feed_posts(*)')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
+    .limit(200) // the newest 200 saves. Each one brings the whole post with it.
   if (error) throw error
   return (data || [])
     .filter(row => row.feed_posts)

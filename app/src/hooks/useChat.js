@@ -153,7 +153,9 @@ export function useChat({
           setMessages(prev => {
             // Deduplicate — our own sent message may already be in state via optimistic update
             if (prev.some(m => m.id === payload.new.id)) return prev
-            return [...prev, payload.new]
+            // Keep the newest 300 in memory. A busy room open for a long time would otherwise only ever grow.
+            const next = [...prev, payload.new]
+            return next.length > 300 ? next.slice(-300) : next
           })
         }
       )
