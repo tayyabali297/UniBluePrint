@@ -814,6 +814,9 @@ function TurnPage({ page, index, total, active, near, turnX, navigation, onJump,
 
   const pageStyle = useAnimatedStyle(() => {
     const p = turnX.value / W - index // 0 when this page is the open one
+    // A page that is out of sight needs no turning. Skipping the maths for it means only the two or
+    // three pages in view are worked on each frame, not all of them.
+    if (p <= -1 || p >= 0.5) return { opacity: 0 }
     const angle = interpolate(p, [0, 1], [0, -180], Extrapolation.CLAMP)
     return {
       zIndex: total - index,
@@ -960,9 +963,16 @@ export default function WeeklyBlueprintScreen({ navigation }) {
     const sub = AccessibilityInfo.addEventListener?.('reduceMotionChanged', v => setReduce(!!v))
     return () => { alive = false; sub?.remove?.() }
   }, [])
+  // The scroll handler runs every frame of a swipe. It only calls back into the JS side when the
+  // page number actually changes, which cuts about 60 calls a second down to one per page.
+  const lastTurnPage = useSharedValue(-1)
   const turnScroll = useAnimatedScrollHandler(e => {
     turnX.value = e.contentOffset.x
-    runOnJS(setPageIndex)(Math.round(e.contentOffset.x / SCREEN_W))
+    const pg = Math.round(e.contentOffset.x / SCREEN_W)
+    if (pg !== lastTurnPage.value) {
+      lastTurnPage.value = pg
+      runOnJS(setPageIndex)(pg)
+    }
   })
 
   useEffect(() => {
