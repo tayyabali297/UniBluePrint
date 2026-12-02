@@ -1,4 +1,4 @@
-import { memo, useRef } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import {
   View,
   Text,
@@ -84,10 +84,23 @@ const SoonCard = memo(function SoonCard({ partner, width, first }) {
   )
 })
 
+// Each card draws about 30 small logo pictures for its faint pattern. Mounting 25 or more
+// cards in one go blocks the screen and can make iOS close the app, so the stack builds
+// in small batches: the first few cards at once, then a few more every moment after.
+const FIRST_CARDS = 6
+const MORE_CARDS = 4
+const BATCH_MS = 140
+
 function Stack({ items, getCfg, width, hiddenId, wallet, onOpen }) {
+  const [count, setCount] = useState(FIRST_CARDS)
+  useEffect(() => {
+    if (count >= items.length) return undefined
+    const t = setTimeout(() => setCount(c => c + MORE_CARDS), BATCH_MS)
+    return () => clearTimeout(t)
+  }, [count, items.length])
   return (
     <View>
-      {items.map((p, i) => (
+      {items.slice(0, count).map((p, i) => (
         <StackCard
           key={p.id}
           partner={p}
