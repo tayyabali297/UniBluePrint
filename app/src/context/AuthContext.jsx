@@ -33,6 +33,8 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null)
   const [profileLoading, setProfileLoading] = useState(true)
   const subChannelRef = useRef(null)
+  // The person the roles, profile and live connection were last loaded for.
+  const loadedForRef = useRef(null)
 
   async function loadRolesAndSubscription(userId) {
     if (!userId) {
@@ -100,14 +102,24 @@ export function AuthProvider({ children }) {
       .subscribe()
   }
 
+  // Loads everything about one person, once. The sign in listener below fires on every token
+  // refresh, which happens each time the app comes to the front. That is not a new person, so
+  // nothing reloads and the live connection is not rebuilt. Without this, every return to the
+  // app re-asked the server for the same roles and profile and re-subscribed.
+  function loadFor(userId) {
+    if (loadedForRef.current === userId) return
+    loadedForRef.current = userId
+    loadRolesAndSubscription(userId)
+    loadProfile(userId)
+    watchSubscriptionChanges(userId)
+  }
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null)
       setLoading(false)
       if (session?.user) {
-        loadRolesAndSubscription(session.user.id)
-        loadProfile(session.user.id)
-        watchSubscriptionChanges(session.user.id)
+        loadFor(session.user.id)
       } else {
         setProfileLoading(false)
         setSubscriptionLoading(false)
@@ -122,12 +134,18 @@ export function AuthProvider({ children }) {
     })
 
     const { data: { subscription: authSub } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
+      // A refresh hands back a new copy of the same person. Keep the one we have when nothing about
+      // them changed, so the whole app does not redraw every time it comes to the front.
+      setUser(prev => {
+        const next = session?.user ?? null
+        if (prev && next && prev.id === next.id && prev.updated_at === next.updated_at
+          && prev.email_confirmed_at === next.email_confirmed_at && prev.email === next.email) return prev
+        return next
+      })
       if (session?.user) {
-        loadRolesAndSubscription(session.user.id)
-        loadProfile(session.user.id)
-        watchSubscriptionChanges(session.user.id)
+        loadFor(session.user.id)
       } else {
+        loadedForRef.current = null
         setRoles([])
         setSubscription(null)
         setSubscriptionLoading(false)
