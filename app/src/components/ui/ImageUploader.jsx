@@ -19,9 +19,15 @@
 
 import { useState } from 'react'
 import {
-  View, Text, TouchableOpacity, Image, StyleSheet,
-  ActivityIndicator, Alert, Platform,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+  Alert,
+  Platform,
 } from 'react-native'
+import Image from './Img'
 import * as ImagePicker from 'expo-image-picker'
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator'
 import { Camera, Upload, X, RefreshCw } from 'lucide-react-native'

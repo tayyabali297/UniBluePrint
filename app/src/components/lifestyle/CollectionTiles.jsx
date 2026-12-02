@@ -21,7 +21,14 @@
  * what actually separates a Collection item from the full Explore roster.
  */
 import { useRef, useEffect } from 'react'
-import { View, Text, TouchableOpacity, StyleSheet, Animated, Image } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Animated,
+} from 'react-native'
+import Image from '../ui/Img'
 import {
   ShoppingBag, Sparkles, UtensilsCrossed, Wrench, Camera as CameraIcon,
 } from 'lucide-react-native'

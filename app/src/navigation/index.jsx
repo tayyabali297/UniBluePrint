@@ -431,6 +431,9 @@ function MainTabsInner() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
+        // Suspend a tab's screen once you leave it, so Home's feed and photos stop
+        // working in the background while you sit on another tab. Its state is kept.
+        freezeOnBlur: true,
         tabBarStyle: {
           backgroundColor: themeColors.surface,
           borderTopColor: themeColors.border,

@@ -1,8 +1,17 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import {
-  View, Text, ScrollView, TouchableOpacity, Linking, Image,
-  Animated, Dimensions, StyleSheet, Platform, AccessibilityInfo,
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Linking,
+  Animated,
+  Dimensions,
+  StyleSheet,
+  Platform,
+  AccessibilityInfo,
 } from 'react-native'
+import Image from '../components/ui/Img'
 import Reanimated, {
   useSharedValue, useAnimatedScrollHandler, useAnimatedStyle, interpolate, Extrapolation, runOnJS,
 } from 'react-native-reanimated'

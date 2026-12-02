@@ -1,7 +1,14 @@
 import { useState, useRef } from 'react'
 import {
-  View, Text, Image, TouchableOpacity, StyleSheet, Modal, ScrollView, useWindowDimensions,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  ScrollView,
+  useWindowDimensions,
 } from 'react-native'
+import Image from '../ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { X } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'

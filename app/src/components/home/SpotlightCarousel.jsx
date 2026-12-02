@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useIsFocused } from '@react-navigation/native'
 import { View, Text, TouchableOpacity, ScrollView, Platform, StyleSheet } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 import { ChevronRight } from 'lucide-react-native'
@@ -172,8 +173,9 @@ export default function SpotlightCarousel({ slides, onSlidePress }) {
 
   // Auto-advance, paused while the user has a finger on the carousel — a
   // manual swipe always wins, per spec ("manual swipe override").
+  const isFocused = useIsFocused()
   useEffect(() => {
-    if (slides.length < 2 || containerWidth === 0) return
+    if (!isFocused || slides.length < 2 || containerWidth === 0) return
     const id = setInterval(() => {
       if (interactingRef.current) return
       const next = (indexRef.current + 1) % slides.length
@@ -182,7 +184,7 @@ export default function SpotlightCarousel({ slides, onSlidePress }) {
       setActiveIndex(next)
     }, AUTO_ADVANCE_MS)
     return () => clearInterval(id)
-  }, [slides.length, containerWidth])
+  }, [isFocused, slides.length, containerWidth])
 
   function goTo(i) {
     indexRef.current = i

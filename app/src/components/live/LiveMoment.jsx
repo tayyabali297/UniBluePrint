@@ -1,4 +1,8 @@
-import { View, Image, StyleSheet } from 'react-native'
+import {
+  View,
+  StyleSheet,
+} from 'react-native'
+import Image from '../ui/Img'
 import { Camera } from 'lucide-react-native'
 import { radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'

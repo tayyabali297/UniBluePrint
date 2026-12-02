@@ -1,4 +1,11 @@
-import { View, Text, Image, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  StyleSheet,
+} from 'react-native'
+import Image from '../ui/Img'
 import { Plus, X, ChevronLeft, ChevronRight } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'

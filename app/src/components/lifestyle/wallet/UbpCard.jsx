@@ -1,5 +1,12 @@
 import { memo, useState } from 'react'
-import { View, Text, Image, Pressable, Platform, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  Pressable,
+  Platform,
+  StyleSheet,
+} from 'react-native'
+import Image from '../../ui/Img'
 import { ChevronRight } from 'lucide-react-native'
 import { fonts } from '../../../constants/theme'
 import { NameWithTick } from '../../ui/VerifiedTick'

@@ -1,4 +1,10 @@
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native'
+import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Compass, ChevronRight } from 'lucide-react-native'
 import { fonts, shadows } from '../../constants/theme'

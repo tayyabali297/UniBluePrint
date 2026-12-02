@@ -1,7 +1,14 @@
 import { useState, useEffect } from 'react'
 import {
-  ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Share, Image,
+  ScrollView,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  Share,
 } from 'react-native'
+import Image from '../components/ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   GraduationCap, Briefcase, Hammer, Pencil, Bookmark, Eye, Gift, Shield, Radio,

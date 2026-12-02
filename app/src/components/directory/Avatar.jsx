@@ -1,4 +1,8 @@
-import { View, Text, Image } from 'react-native'
+import {
+  View,
+  Text,
+} from 'react-native'
+import Image from '../ui/Img'
 import { fonts } from '../../constants/theme'
 import { avatarColorFor, initialsFor } from './helpers'
 

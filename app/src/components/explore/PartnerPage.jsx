@@ -1,4 +1,10 @@
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native'
+import Image from '../ui/Img'
 import { ExternalLink } from 'lucide-react-native'
 import { ToolScreen, Card, openLink } from './ToolBits'
 import { fonts } from '../../constants/theme'

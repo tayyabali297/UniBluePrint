@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { View, Text, Image, ScrollView } from 'react-native'
+import {
+  View,
+  Text,
+  ScrollView,
+} from 'react-native'
+import Image from '../ui/Img'
 import { useTheme } from '../../context/ThemeContext'
 import { fonts } from '../../constants/theme'
 

@@ -1,5 +1,13 @@
 import { memo, useRef, useState } from 'react'
-import { View, Text, Image, Pressable, Animated, Platform, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  Pressable,
+  Animated,
+  Platform,
+  StyleSheet,
+} from 'react-native'
+import Image from '../../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Heart } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'

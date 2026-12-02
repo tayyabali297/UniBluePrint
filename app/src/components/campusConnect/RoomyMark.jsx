@@ -1,4 +1,7 @@
-import { Image, View } from 'react-native'
+import {
+  View,
+} from 'react-native'
+import Image from '../ui/Img'
 import { ROOMY } from '../../constants/partnerBrands'
 
 // Roomy.ie partner logo (square, from app/assets/partners/roomy/logo.png).

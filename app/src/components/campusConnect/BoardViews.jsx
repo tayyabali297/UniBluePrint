@@ -1,5 +1,14 @@
 import { useState, useMemo } from 'react'
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Image, StyleSheet, useWindowDimensions } from 'react-native'
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+} from 'react-native'
+import Image from '../ui/Img'
 import { Clock, MapPin, Search, Flag, MessageCircle, Trash2, CalendarPlus, Image as ImageIcon, UserX } from 'lucide-react-native'
 import { Card, Chip, Pill, Stamp, EmptyNote, PrimaryButton, useTone } from './CampusKit'
 import Sheet from './Sheet'

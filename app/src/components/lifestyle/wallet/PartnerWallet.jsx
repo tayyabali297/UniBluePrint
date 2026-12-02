@@ -1,5 +1,14 @@
 import { memo, useRef } from 'react'
-import { View, Text, Image, Pressable, ScrollView, Platform, StyleSheet, useWindowDimensions } from 'react-native'
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  Platform,
+  StyleSheet,
+  useWindowDimensions,
+} from 'react-native'
+import Image from '../../ui/Img'
 import { fonts } from '../../../constants/theme'
 import { useTheme } from '../../../context/ThemeContext'
 import { maskComingSoonName } from '../../../data/lifestylePartners'

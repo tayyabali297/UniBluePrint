@@ -1,5 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { View, Image, Animated, Easing, StyleSheet } from 'react-native'
+import {
+  View,
+  Animated,
+  Easing,
+  StyleSheet,
+} from 'react-native'
+import Image from './Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import { radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'

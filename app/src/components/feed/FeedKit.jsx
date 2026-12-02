@@ -1,7 +1,14 @@
 import { memo, useState, useRef, useEffect } from 'react'
 import {
-  View, Text, TouchableOpacity, StyleSheet, Image, Modal, Linking, ScrollView,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  Linking,
+  ScrollView,
 } from 'react-native'
+import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Smile, ExternalLink, Users, MessageCircle, Send, Bookmark, Play, Plus, Video, Image as ImageIcon, Flame, WifiOff, RotateCcw, MessageSquareQuote } from 'lucide-react-native'
 import { fonts, radius, spacing, shadows, sheen } from '../../constants/theme'

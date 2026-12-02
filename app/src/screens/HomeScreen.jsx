@@ -795,6 +795,10 @@ export default function HomeScreen({ navigation }) {
                 contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}
                 showsVerticalScrollIndicator={false}
                 removeClippedSubviews={Platform.OS !== 'web'}
+                initialNumToRender={4}
+                maxToRenderPerBatch={3}
+                windowSize={5}
+                updateCellsBatchingPeriod={80}
               />
             )}
           </View>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
+import { useIsFocused } from '@react-navigation/native'
 import { View, FlatList, AccessibilityInfo, StyleSheet } from 'react-native'
 import { PartnerCard } from './ExploreParts'
 import { STRIP_PARTNERS, LIFESTYLE_STRIP_IDS } from '../../constants/exploreCatalog'
@@ -63,8 +64,9 @@ export default function PartnerStrip({ onOpen }) {
     return () => { alive = false }
   }, [])
 
+  const isFocused = useIsFocused()
   useEffect(() => {
-    if (reduceMotion || items.length < 2) return undefined
+    if (!isFocused || reduceMotion || items.length < 2) return undefined
     const id = setInterval(() => {
       if (Date.now() < pausedUntil.current) return
       const next = (index.current + 1) % items.length
@@ -73,7 +75,7 @@ export default function PartnerStrip({ onOpen }) {
       listRef.current?.scrollToOffset({ offset: next * STEP, animated: true })
     }, EVERY_MS)
     return () => clearInterval(id)
-  }, [reduceMotion, items.length])
+  }, [isFocused, reduceMotion, items.length])
 
   const onDrag = useCallback(() => { pausedUntil.current = Date.now() + PAUSE_MS }, [])
   const onSettle = useCallback(e => {

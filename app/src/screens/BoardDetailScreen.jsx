@@ -30,9 +30,20 @@
  */
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import {
-  View, Text, TouchableOpacity, TextInput, ScrollView, StyleSheet,
-  ActivityIndicator, Alert, Modal, Image, Linking, KeyboardAvoidingView, Platform,
+  View,
+  Text,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+  StyleSheet,
+  ActivityIndicator,
+  Alert,
+  Modal,
+  Linking,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native'
+import Image from '../components/ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Plus, MessageSquare, Flag, Trash2, ThumbsUp, ExternalLink,

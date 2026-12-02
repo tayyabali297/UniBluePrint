@@ -34,7 +34,16 @@
  * re-derived, so this shows the same upgrade prompt instead of a code.
  */
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Pressable, Image, ActivityIndicator } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  Pressable,
+  ActivityIndicator,
+} from 'react-native'
+import Image from '../ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { X, Timer, RotateCcw } from 'lucide-react-native'
 import VerifiedBadge from '../ui/VerifiedBadge'

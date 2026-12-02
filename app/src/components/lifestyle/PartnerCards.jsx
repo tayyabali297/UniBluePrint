@@ -10,7 +10,19 @@
  */
 import { useState, useEffect, useRef } from 'react'
 import { PictureSwiper } from './PartnerPicture'
-import { View, Text, TouchableOpacity, StyleSheet, Linking, Image, Modal, Pressable, ScrollView, Platform, useWindowDimensions } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Linking,
+  Modal,
+  Pressable,
+  ScrollView,
+  Platform,
+  useWindowDimensions,
+} from 'react-native'
+import Image from '../ui/Img'
 import { getCardConfig } from '../../data/partnerCards'
 
 // On iPhone and Android the offer is shown as the card label (a percentage or plain words),

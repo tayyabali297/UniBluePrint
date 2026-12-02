@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native'
+import Image from '../ui/Img'
 import * as Clipboard from 'expo-clipboard'
 import { Copy, Check } from 'lucide-react-native'
 import { fonts, shadows } from '../../constants/theme'

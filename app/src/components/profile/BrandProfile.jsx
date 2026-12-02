@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { View, Text, Image, Pressable, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+} from 'react-native'
+import Image from '../ui/Img'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { NameWithTick } from '../ui/VerifiedTick'

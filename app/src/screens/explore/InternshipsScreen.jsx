@@ -1,4 +1,10 @@
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native'
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native'
+import Image from '../../components/ui/Img'
 import { Mail, ChevronRight, GraduationCap, Briefcase } from 'lucide-react-native'
 import { ToolScreen, Card, Btn, LinkRow, openLink } from '../../components/explore/ToolBits'
 import { SCOUT } from '../../constants/partnerBrands'

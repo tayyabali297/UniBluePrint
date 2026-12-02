@@ -1,8 +1,15 @@
 import { Component, useState, useRef, useEffect } from 'react'
 import {
-  View, Text, ScrollView, TouchableOpacity, Image, Linking, Share,
-  StyleSheet, useWindowDimensions,
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Linking,
+  Share,
+  StyleSheet,
+  useWindowDimensions,
 } from 'react-native'
+import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import * as Clipboard from 'expo-clipboard'
 import {

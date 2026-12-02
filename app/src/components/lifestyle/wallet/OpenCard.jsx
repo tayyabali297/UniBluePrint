@@ -1,8 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  View, Text, Image, ScrollView, Pressable, Animated, PanResponder, Platform, Linking, Share,
-  StyleSheet, useWindowDimensions,
+  View,
+  Text,
+  ScrollView,
+  Pressable,
+  Animated,
+  PanResponder,
+  Platform,
+  Linking,
+  Share,
+  StyleSheet,
+  useWindowDimensions,
 } from 'react-native'
+import Image from '../../ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { X, RotateCcw, MapPin, Send, Flag, Check, Maximize2, ChevronRight } from 'lucide-react-native'
 import { fonts } from '../../../constants/theme'
