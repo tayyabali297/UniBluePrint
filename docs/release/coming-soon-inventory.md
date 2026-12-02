@@ -1,5 +1,7 @@
 # Coming soon inventory (app)
 
+> Update, 1 December 2026: every "coming soon" label in this list is behind the app flag `coming_soon_tiles` (see `app/src/constants/comingSoon.js`). The flag is OFF in the live database, so none of these show to members or to store reviewers. Turn it on only when you want them back.
+
 Every place in `app/src` that still tells the user something is "coming soon", "soon" or a placeholder. This file lists them only. Nothing here was changed. The Explore catalogue and the Kobo partner card were cleaned up separately and are not listed.
 
 Line numbers are for the tree at the time of writing. Stores reject placeholder features, so each row needs a founder decision: remove it, build it, or hide it for launch.

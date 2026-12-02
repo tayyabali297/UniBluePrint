@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Armchair, Car, CalendarDays, GraduationCap, Search, Users, Plus, Ticket, ChevronRight,
-  Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText,
+  Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText, ShieldCheck, ExternalLink,
 } from 'lucide-react-native'
 
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
@@ -19,6 +19,8 @@ import SlowLoad from '../components/ui/SlowLoad'
 import { useUserType } from '../hooks/useUserType'
 import { usePriorityEnabled } from '../hooks/useAppFlags'
 import { fonts } from '../constants/theme'
+import { supportFor } from '../constants/supportLinks'
+import { openLink } from '../components/explore/ToolBits'
 import { priorityColors, priorityFonts } from '../constants/priorityTheme'
 
 // Campus Connect hub (founder pick r3-11 A). Your own community in the same
@@ -68,6 +70,7 @@ export default function CampusConnectScreen({ navigation }) {
     : (userType === 'apprentice' ? 'Your apprentice group' : 'Your industry group')
 
   const boardTiles = HUB_BOARDS.map(b => ({ ...b, sub: countLine(counts[b.key]) }))
+  const support = supportFor(userType, campus.institution, campus.short)
 
   return (
     <View style={[s.screen, { backgroundColor: colors.background }]}>
@@ -108,6 +111,34 @@ export default function CampusConnectScreen({ navigation }) {
               <Text style={[s.resSub, { color: colors.textSecondary }]}>Notes, past papers and links. Add your own.</Text>
             </View>
             <ChevronRight size={20} color={colors.textSecondary} strokeWidth={1.8} />
+          </Card>
+
+          <Card style={s.supportCard}>
+            <View style={s.supportHead}>
+              <View style={[s.resIcon, { backgroundColor: tint }]}><ShieldCheck size={20} color={accent} strokeWidth={1.8} /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={[s.resTitle, { color: colors.textPrimary }]}>Support services</Text>
+                <Text style={[s.resSub, { color: colors.textSecondary }]}>{support.sub}</Text>
+              </View>
+            </View>
+            {support.rows.map(r => (
+              <TouchableOpacity
+                key={r.key}
+                style={[s.supportRow, { borderTopColor: colors.border }]}
+                onPress={() => (r.route ? navigation.navigate(r.route) : openLink(r.url))}
+                activeOpacity={0.8}
+                accessibilityRole={r.route ? 'button' : 'link'}
+                accessibilityLabel={r.route ? r.label : `${r.label}. Opens in your browser.`}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.supportLabel, { color: colors.textPrimary }]}>{r.label}</Text>
+                  {!!r.hint && <Text style={[s.resSub, { color: colors.textSecondary }]}>{r.hint}</Text>}
+                </View>
+                {r.route
+                  ? <ChevronRight size={18} color={colors.textSecondary} strokeWidth={1.8} />
+                  : <ExternalLink size={16} color={colors.textSecondary} strokeWidth={1.8} />}
+              </TouchableOpacity>
+            ))}
           </Card>
 
           <SectionRow title="Boards" action="All 14" onAction={() => navigation.navigate('CampusBoards')} />
@@ -175,6 +206,10 @@ const s = StyleSheet.create({
   resIcon: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   resTitle: { fontFamily: fonts.sansSemiBold, fontSize: 16, lineHeight: 22 },
   resSub: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, marginTop: 2 },
+  supportCard: { marginTop: 10, paddingBottom: 4 },
+  supportHead: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingBottom: 12 },
+  supportRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth },
+  supportLabel: { fontFamily: fonts.sansSemiBold, fontSize: 15, lineHeight: 21 },
   community: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 12 },
   communityText: { fontFamily: fonts.sans, fontSize: 14, flexShrink: 1 },
   body: { paddingHorizontal: 16 },
