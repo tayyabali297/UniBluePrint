@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useIsFocused } from '@react-navigation/native'
 import { View, Text, TouchableOpacity, StyleSheet, Platform, Linking, ActivityIndicator } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { CameraView, useCameraPermissions } from 'expo-camera'
@@ -41,6 +42,9 @@ export default function LiveCaptureScreen({ navigation }) {
   const [flash, setFlash] = useState(false)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState(null)
+  // The camera only runs while this screen is the one showing. When the next screen opens on
+  // top, the camera used to keep running behind it, using memory, heat and battery.
+  const isFocused = useIsFocused()
 
   const close = () => navigation.goBack()
 
@@ -129,14 +133,16 @@ export default function LiveCaptureScreen({ navigation }) {
 
   return (
     <View style={[s.screen, { backgroundColor: '#0B0F18' }]}>
-      <CameraView
-        ref={camRef}
-        style={StyleSheet.absoluteFill}
-        facing={facing}
-        flash={flash ? 'on' : 'off'}
-        mode="picture"
-        mute
-      />
+      {isFocused && (
+        <CameraView
+          ref={camRef}
+          style={StyleSheet.absoluteFill}
+          facing={facing}
+          flash={flash ? 'on' : 'off'}
+          mode="picture"
+          mute
+        />
+      )}
       <View style={s.scrimTop} pointerEvents="none" />
       <View style={s.scrimBottom} pointerEvents="none" />
 
