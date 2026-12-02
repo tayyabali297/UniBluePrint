@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, Linking, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
@@ -111,6 +111,11 @@ export default function LifestyleScreen({ navigation, route }) {
       })
     } catch { fallback() }
   }
+  // The same function every time. The cards compare their props to decide whether to redraw, and
+  // a new function on every render made all of them redraw on every keystroke and every tap.
+  const openCardRef = useRef(openCard)
+  openCardRef.current = openCard
+  const stableOpenCard = useCallback((p, r) => openCardRef.current(p, r), [])
 
   // A highlight arriving from a deep link (a Home Spotlight card, a coach cross-link,
   // a partner profile's deal card) opens that partner's card in the wallet.
@@ -239,7 +244,7 @@ export default function LifestyleScreen({ navigation, route }) {
           </TouchableOpacity>
         )}
 
-        <PartnerSpotlightStrip updates={updates} getCfg={getCfg} onOpen={openCard} />
+        <PartnerSpotlightStrip updates={updates} getCfg={getCfg} onOpen={stableOpenCard} />
 
         {visiblePartners.length === 0 && comingSoonOn === false ? (
           <Text style={styles.empty}>No partners match. Try another word or category.</Text>
@@ -251,7 +256,7 @@ export default function LifestyleScreen({ navigation, route }) {
           getCfg={getCfg}
           wallet={wallet}
           hiddenId={open?.id}
-          onOpen={openCard}
+          onOpen={stableOpenCard}
           ubp={filter === 'all' && !q && ubpCardVisible() ? { partner: UBP_CARD_PARTNER, cfg: getCfg(UBP_CARD_PARTNER), onPress: () => navigation.navigate('Pricing') } : null}
         />
 
