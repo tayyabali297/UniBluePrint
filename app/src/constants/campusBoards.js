@@ -427,8 +427,12 @@ const ANONYMIZED_BOARD_FEED_RPC = {
 // RPC for the 4 anonymous-capable tables above, or a plain ordered select
 // for everything else. Always returns `{ data, error }`, like a normal
 // supabase-js query.
+// Only the newest rows are read. A board used to load every row it had ever had and draw them all,
+// which grows without end as the community does. All four feeds are already newest first.
+export const BOARD_ROW_LIMIT = 100
+
 export async function readBoardRows(supabase, table) {
   const rpcName = ANONYMIZED_BOARD_FEED_RPC[table]
-  if (rpcName) return supabase.rpc(rpcName)
-  return supabase.from(table).select('*').order('created_at', { ascending: false })
+  if (rpcName) return supabase.rpc(rpcName).limit(BOARD_ROW_LIMIT)
+  return supabase.from(table).select('*').order('created_at', { ascending: false }).limit(BOARD_ROW_LIMIT)
 }
