@@ -116,10 +116,16 @@ export default function FeaturedCoaches({ coaches, onOpen }) {
         contentContainerStyle={{ paddingHorizontal: side, columnGap: gap }}
         accessibilityLabel="Featured coaches, swipe sideways"
       >
+        {/* Only the card on screen and the ones beside it are built. Each holds a large
+            portrait photo, and building every coach at once uses a lot of memory. */}
         {coaches.map((c, i) => (
-          <View key={c.id} style={{ opacity: i === index ? 1 : 0.72 }}>
-            <CoachHeroCard coach={c} width={cardW} onPress={() => onOpen(c)} />
-          </View>
+          Math.abs(i - index) <= 2 ? (
+            <View key={c.id} style={{ opacity: i === index ? 1 : 0.72 }}>
+              <CoachHeroCard coach={c} width={cardW} onPress={() => onOpen(c)} />
+            </View>
+          ) : (
+            <View key={c.id} style={{ width: cardW }} />
+          )
         ))}
       </ScrollView>
 

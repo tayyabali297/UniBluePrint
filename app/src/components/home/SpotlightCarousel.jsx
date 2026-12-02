@@ -179,7 +179,8 @@ export default function SpotlightCarousel({ slides, onSlidePress }) {
     const id = setInterval(() => {
       if (interactingRef.current) return
       const next = (indexRef.current + 1) % slides.length
-      scrollRef.current?.scrollTo({ x: next * containerWidth, animated: true })
+      // Going back to the first slide jumps, so it does not sweep across the empty ones.
+      scrollRef.current?.scrollTo({ x: next * containerWidth, animated: next !== 0 })
       indexRef.current = next
       setActiveIndex(next)
     }, AUTO_ADVANCE_MS)
@@ -215,13 +216,19 @@ export default function SpotlightCarousel({ slides, onSlidePress }) {
             onMomentumScrollEnd={onMomentumEnd}
             style={styles.scroller}
           >
-            {slides.map(slide => (
-              <Slide
-                key={slide.id}
-                slide={slide}
-                width={containerWidth}
-                onPress={() => onSlidePress(slide)}
-              />
+            {/* Only the slide on screen and its neighbours are built. A slide can hold a
+                whole discount card, and building all of them at once uses a lot of memory. */}
+            {slides.map((slide, i) => (
+              Math.abs(i - activeIndex) <= 1 ? (
+                <Slide
+                  key={slide.id}
+                  slide={slide}
+                  width={containerWidth}
+                  onPress={() => onSlidePress(slide)}
+                />
+              ) : (
+                <View key={slide.id} style={{ width: containerWidth }} />
+              )
             ))}
           </ScrollView>
 
