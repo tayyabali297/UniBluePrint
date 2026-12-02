@@ -193,6 +193,9 @@ export default function HomeScreen({ navigation }) {
   const [loadingMore, setLoadingMore]       = useState(false)
   const [hasMoreFeed, setHasMoreFeed]       = useState(true)
   const loadingMoreRef = useRef(false)
+  // True once a feed is on screen. Coming back to Home then refreshes it quietly, without
+  // swapping the list for a spinner. Swapping it threw away every post and picture each time.
+  const hasPostsRef = useRef(false)
   const [buzzWindow, setBuzzWindow]         = useState(DEFAULT_BUZZ_WINDOW)
   const [buzzingHighlight, setBuzzingHighlight] = useState(null)
   const [placement, setPlacement]           = useState(null)
@@ -218,12 +221,13 @@ export default function HomeScreen({ navigation }) {
   }, [user?.id, buzzWindow])
 
   async function loadFeed() {
-    setLoadingFeed(true)
+    if (!hasPostsRef.current) setLoadingFeed(true)
     setHasMoreFeed(true)
     setFeedFailed(false)
     try {
       const posts = await fetchFeedPage({ limit: FEED_PAGE_SIZE })
       setFeedPosts(posts)
+      hasPostsRef.current = posts.length > 0
       setHasMoreFeed(posts.length === FEED_PAGE_SIZE)
       const [reactions, savedIds] = await Promise.all([
         fetchMyReactions(posts.map(p => p.id), user.id),
@@ -231,7 +235,7 @@ export default function HomeScreen({ navigation }) {
       ])
       setMyReactions(reactions)
       setSavedPostIds(new Set(savedIds))
-    } catch { setFeedFailed(true) }
+    } catch { if (!hasPostsRef.current) setFeedFailed(true) }
     finally { setLoadingFeed(false) }
   }
 
