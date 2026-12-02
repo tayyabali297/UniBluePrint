@@ -13,6 +13,7 @@ import { rankDirectoryCandidates } from '../../lib/directoryRanking'
 
 const POPULAR_TAG_LIMIT = 8
 const RPC_FETCH_LIMIT = 24
+const DIRECTORY_MAX = 300
 
 const PREDEFINED_LABEL_BY_LOWER = new Map(INTERESTS.map(i => [i.label.toLowerCase(), i.label]))
 
@@ -65,7 +66,9 @@ export function useDirectoryData() {
         const { data, error: err } = await supabase.rpc('get_directory_profiles')
         if (cancelled) return
         if (err) setError(true)
-        setCandidates(data || [])
+        // Cap how many members are held and ranked on the phone. The list comes whole from the
+        // server, so a big community would otherwise fill memory.
+        setCandidates((data || []).slice(0, DIRECTORY_MAX))
       } catch {
         if (!cancelled) { setError(true); setCandidates([]) }
       } finally {
