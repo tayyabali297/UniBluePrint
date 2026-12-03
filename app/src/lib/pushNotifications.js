@@ -76,21 +76,51 @@ function platformKey() {
 // (same best-effort stance the server side already takes: the dispatch
 // trigger swallows its own errors rather than ever blocking a notification
 // insert).
-async function fetchAndRegisterTokenAsync() {
-  try {
-    // No projectId passed — getExpoPushTokenAsync resolves it itself from
-    // app.json's extra.eas.projectId (the EAS project id already set there).
-    const { data: token } = await Notifications.getExpoPushTokenAsync()
-    if (!token) return false
+//
+// Three guards stop a feedback loop that froze and then killed the iPhone
+// build (Sentry: ~100 getExpoPushToken requests in under half a second, then
+// an app hang and a watchdog kill). On iOS every native device-token request
+// makes the OS register again, and that fires addPushTokenListener. The
+// listener used to ask for the token again, which fired the listener again.
+//   1. One registration at a time (registrationInFlight).
+//   2. The listener hands over the device token it was given, so asking for
+//      the Expo token does not hit the native layer a second time.
+//   3. A device token that was already handled is ignored.
+let registrationInFlight = null
+let lastHandledDeviceToken = null
+// Set while signing out so the token listener cannot re-register this device
+// for the account that is leaving.
+let pushSuspended = false
 
-    const { error } = await supabase.rpc('register_push_token', {
-      p_token: token,
-      p_platform: platformKey(),
-    })
-    return !error
-  } catch {
-    return false
-  }
+function deviceTokenKey(devicePushToken) {
+  const data = devicePushToken?.data
+  if (!data) return null
+  return typeof data === 'string' ? data : JSON.stringify(data)
+}
+
+function fetchAndRegisterTokenAsync(devicePushToken) {
+  if (registrationInFlight) return registrationInFlight
+  registrationInFlight = (async () => {
+    try {
+      // No projectId passed — getExpoPushTokenAsync resolves it itself from
+      // app.json's extra.eas.projectId (the EAS project id already set there).
+      const { data: token } = await Notifications.getExpoPushTokenAsync(
+        devicePushToken ? { devicePushToken } : undefined,
+      )
+      if (!token) return false
+
+      const { error } = await supabase.rpc('register_push_token', {
+        p_token: token,
+        p_platform: platformKey(),
+      })
+      return !error
+    } catch {
+      return false
+    } finally {
+      registrationInFlight = null
+    }
+  })()
+  return registrationInFlight
 }
 
 // Call once the person is settled in the main app (see AppShell). Prompts
@@ -99,6 +129,7 @@ async function fetchAndRegisterTokenAsync() {
 // first-launch tour". A denial is respected silently: no retry, no nag.
 export async function requestAndRegisterAsync(userId) {
   if (!userId) return
+  pushSuspended = false
   // Web push needs a VAPID/service-worker setup this app doesn't have yet —
   // skip asking there rather than prompting into a flow that can't deliver.
   if (Platform.OS === 'web') return
@@ -153,6 +184,7 @@ export async function requestAndRegisterAsync(userId) {
 // account so it stops getting that account's notifications. Never throws.
 export async function unregisterPushTokenAsync() {
   if (Platform.OS === 'web' || !Device.isDevice) return
+  pushSuspended = true
   try {
     const { data: token } = await Notifications.getExpoPushTokenAsync()
     if (!token) return
@@ -180,8 +212,15 @@ export async function reRegisterIfAlreadyGrantedAsync(userId) {
 // change, since getExpoPushTokenAsync() internally reads the now-current
 // device token under the hood. No permission check needed here: the device
 // token changing at all implies permission was already granted.
-export async function onDeviceTokenChangedAsync(userId) {
-  if (!userId || Platform.OS === 'web') return
+export async function onDeviceTokenChangedAsync(userId, devicePushToken) {
+  if (!userId || Platform.OS === 'web' || pushSuspended) return
+  // A registration is already running and will pick this token up.
+  if (registrationInFlight) return
+  const key = deviceTokenKey(devicePushToken)
+  // Same device token as last time: nothing changed, so do nothing. This is
+  // what ends the loop described above.
+  if (key && key === lastHandledDeviceToken) return
+  if (key) lastHandledDeviceToken = key
   await ensureAndroidChannelAsync()
-  await fetchAndRegisterTokenAsync()
+  await fetchAndRegisterTokenAsync(devicePushToken)
 }

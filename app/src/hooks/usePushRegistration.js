@@ -44,8 +44,11 @@ export function usePushRegistration() {
 
     // The rarer in-session case: Expo rolls the underlying device token
     // while the app is already open and foregrounded.
-    const tokenSub = Notifications.addPushTokenListener(() => {
-      onDeviceTokenChangedAsync(userId)
+    // The listener is handed the new device token. Pass it on so the Expo
+    // token is derived from it and the native layer is not asked again, which
+    // on iOS fires this same listener again (a loop that froze the app).
+    const tokenSub = Notifications.addPushTokenListener(devicePushToken => {
+      onDeviceTokenChangedAsync(userId, devicePushToken)
     })
 
     return () => {
